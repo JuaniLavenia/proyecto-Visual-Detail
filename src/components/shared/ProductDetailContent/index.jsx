@@ -3,7 +3,7 @@ import useSWR from "swr";
 import Swal from "sweetalert2";
 import api from "../../../lib/api";
 import { productImageUrl } from "../../../lib/product-image";
-import { formatPrice } from "../../../lib/pricing";
+import { formatPrice, canSeeWholesalePrice } from "../../../lib/pricing";
 import { useProductActions } from "../../../hooks/useProductActions";
 import useAuthStore from "../../../stores/useAuthStore";
 import { CART_STOCK_LIMIT_MESSAGE } from "../../../lib/cart-favorites-api";
@@ -23,6 +23,7 @@ function notify(icon, title, timer = 1500) {
  */
 function ProductDetailContent({ productId, titleId, onBackToCatalog }) {
   const token = useAuthStore((state) => state.token);
+  const role = useAuthStore((state) => state.role);
   const [imageError, setImageError] = useState(false);
   const {
     isAddingToCart,
@@ -170,7 +171,7 @@ function ProductDetailContent({ productId, titleId, onBackToCatalog }) {
 
         {/* Prices: retail and wholesale, as on the catalog card */}
         <div className="mb-6">
-          {product.precioMayorista ? (
+          {canSeeWholesalePrice(role) && product.precioMayorista ? (
             <div className="flex items-baseline gap-4">
               <div>
                 <p className="text-white/50 text-xs mb-1">Por Menor</p>

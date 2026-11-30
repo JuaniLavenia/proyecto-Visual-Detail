@@ -10,6 +10,7 @@ import {
 } from "../../lib/cart-favorites-api";
 import Swal from "sweetalert2";
 import useAuthStore from "../../stores/useAuthStore";
+import { canSeeWholesalePrice } from "../../lib/pricing";
 import {
   Heart,
   Trash,
@@ -27,6 +28,7 @@ import "./index.css";
 function Favoritos() {
   const userId = useAuthStore((state) => state.userId);
   const isLoggedIn = useAuthStore((state) => Boolean(state.token));
+  const role = useAuthStore((state) => state.role);
   const [favorites, setFavorites] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [imageErrors, setImageErrors] = useState({});
@@ -277,7 +279,7 @@ function Favoritos() {
                             <span className="text-green-400 font-bold text-lg">
                               ${product.price?.toLocaleString("es-AR")}
                             </span>
-                            {product.precioMayorista && (
+                            {canSeeWholesalePrice(role) && product.precioMayorista && (
                               <span className="text-white/40 text-xs">
                                 Mayorista: $
                                 {product.precioMayorista?.toLocaleString(

@@ -9,7 +9,7 @@ import {
   removeCartProduct,
   setCartProductQuantity,
 } from "../../lib/cart-favorites-api";
-import { getUnitPrice } from "../../lib/pricing";
+import { getUnitPrice, canSeeWholesalePrice } from "../../lib/pricing";
 import { productImageUrl } from "../../lib/product-image";
 import Swal from "sweetalert2";
 import CheckoutPhoneField from "./CheckoutPhoneField";
@@ -435,8 +435,8 @@ function Carrito() {
                             <span className="text-green-400 font-bold text-lg">
                               ${unitPrice(item).toLocaleString("es-AR")}
                             </span>
-                            {/* A mayorista already sees the wholesale price above */}
-                            {role !== "mayorista" &&
+                            {/* Reference for admins only: a mayorista already sees it above */}
+                            {canSeeWholesalePrice(role) && role !== "mayorista" &&
                               typeof item.product.precioMayorista ===
                                 "number" && (
                               <span className="text-white/30 text-xs">

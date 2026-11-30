@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import "./index.css";
 import { useProductActions } from "../../../hooks/useProductActions";
 import useAuthStore from "../../../stores/useAuthStore";
+import { canSeeWholesalePrice } from "../../../lib/pricing";
 import { productImageUrl } from "../../../lib/product-image";
 import { toast } from "../../common/SimpleDialog";
 import { CART_STOCK_LIMIT_MESSAGE } from "../../../lib/cart-favorites-api";
@@ -165,7 +166,7 @@ function CardProductos({
 
         {/* Price - Mostrar según role del usuario */}
         <div className="product-card-price">
-          {precioMayorista ? (
+          {canSeeWholesalePrice(role) && precioMayorista ? (
             <div className="flex items-baseline gap-4">
               <div>
                 <p className="text-white/50 text-xs mb-1">Por Menor</p>

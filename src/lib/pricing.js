@@ -12,6 +12,14 @@ export function getUnitPrice(product, role) {
 }
 
 /**
+ * Whether a role may see the wholesale price. Mirrors the backend rule:
+ * only mayoristas and admins receive `precioMayorista` from the API.
+ */
+export function canSeeWholesalePrice(role) {
+  return role === "mayorista" || role === "admin";
+}
+
+/**
  * Money in the es-AR format used across the app ("$1.234"), or "—" when the
  * amount is missing (legacy orders have no prices).
  */

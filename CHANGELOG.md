@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.3.0...v1.3.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **products:** show wholesale price only to mayorista and admin ([#36](https://github.com/JuaniLavenia/proyecto-Visual-Detail/issues/36)) ([9899f82](https://github.com/JuaniLavenia/proyecto-Visual-Detail/commit/9899f825f50b31e7dcad5d4b8cc0e7f3dcf36254))
+
 ## [1.3.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.2.1...v1.3.0) (2026-11-22)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.4.0...v1.5.0) (2026-12-10)
+
+
+### Features
+
+* **pos:** sales mode entry with seller PIN and admin sellers screen ([#41](https://github.com/JuaniLavenia/proyecto-Visual-Detail/issues/41)) ([487cf2b](https://github.com/JuaniLavenia/proyecto-Visual-Detail/commit/487cf2bc491b38d8eaa787412dae916fd4dee8fb))
+
 ## [1.4.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.3.1...v1.4.0) (2026-12-10)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.5.1...v1.6.0) (2026-12-10)
+
+
+### Features
+
+* **pos:** pantalla de venta con ticket ([#45](https://github.com/JuaniLavenia/proyecto-Visual-Detail/issues/45)) ([f289c8f](https://github.com/JuaniLavenia/proyecto-Visual-Detail/commit/f289c8fb469e400670d8afd7290898d51a00f3b4))
+
 ## [1.5.1](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.5.0...v1.5.1) (2026-12-10)
 
 

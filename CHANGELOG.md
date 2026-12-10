@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.5.0...v1.5.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* título de Vendedores bajo el header y botón "Guardar contraseña" ([#43](https://github.com/JuaniLavenia/proyecto-Visual-Detail/issues/43)) ([bc645d0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/commit/bc645d03f6e105dd78064ad1b123b031a1c75bf7))
+
 ## [1.5.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.4.0...v1.5.0) (2026-12-10)
 
 

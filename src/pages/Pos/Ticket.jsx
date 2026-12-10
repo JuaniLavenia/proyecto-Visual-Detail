@@ -1,0 +1,120 @@
+import PropTypes from "prop-types";
+import { formatPrice } from "../../lib/pricing";
+import { paymentLabel } from "../../lib/pos-api";
+
+const NOT_AN_INVOICE = "Comprobante no válido como factura";
+
+const formatDate = (date) =>
+  new Date(date).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
+
+/** Plain-text ticket for WhatsApp */
+export function ticketText(venta, sucursal) {
+  const lines = venta.lineas.map(
+    (linea) =>
+      `${linea.cantidad} x ${linea.nombre}${linea.capacity ? ` ${linea.capacity}` : ""} — ${formatPrice(linea.subtotal)}`,
+  );
+  return [
+    `Visual Detail — ${sucursal?.nombre || "Local"}`,
+    `Venta #${venta.numeroVenta} — ${formatDate(venta.createdAt)}`,
+    `Atendió: ${venta.vendedorNombre}`,
+    "",
+    ...lines,
+    "",
+    `Total: ${formatPrice(venta.total)}`,
+    `Pago: ${paymentLabel(venta.medioPago)}`,
+    "",
+    NOT_AN_INVOICE,
+    "¡Gracias por tu compra!",
+  ].join("\n");
+}
+
+/**
+ * On-screen ticket of a store sale. The `.pos-ticket` block is the only
+ * thing printed (80 mm layout, see index.css) for a future ticket printer.
+ */
+export default function Ticket({ venta, sucursal, onNewSale }) {
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(ticketText(venta, sucursal))}`;
+
+  return (
+    <section aria-labelledby="ticket-title" className="max-w-md mx-auto">
+      <article className="pos-ticket bg-white text-gray-900 rounded-2xl p-6 font-mono text-sm shadow-xl">
+        <header className="text-center border-b border-dashed border-gray-400 pb-3 mb-3">
+          <p className="text-lg font-bold">Visual Detail</p>
+          <p>{sucursal?.nombre}</p>
+          <h1 id="ticket-title" className="font-bold mt-2">
+            Venta #{venta.numeroVenta}
+          </h1>
+          <p>{formatDate(venta.createdAt)}</p>
+          <p>Atendió: {venta.vendedorNombre}</p>
+        </header>
+
+        <table className="w-full">
+          <caption className="sr-only">Productos vendidos</caption>
+          <thead>
+            <tr className="text-left">
+              <th scope="col">Producto</th>
+              <th scope="col" className="text-right">
+                Importe
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {venta.lineas.map((linea) => (
+              <tr key={String(linea.producto)} className="align-top">
+                <td className="py-1 pr-2">
+                  {linea.cantidad} x {linea.nombre}
+                  {linea.capacity ? ` ${linea.capacity}` : ""}
+                  {linea.cantidad > 1 && (
+                    <span className="block text-gray-500">{formatPrice(linea.precioUnitario)} c/u</span>
+                  )}
+                </td>
+                <td className="py-1 text-right whitespace-nowrap">{formatPrice(linea.subtotal)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <footer className="border-t border-dashed border-gray-400 mt-3 pt-3">
+          <p className="flex justify-between text-base font-bold">
+            <span>Total</span>
+            <span>{formatPrice(venta.total)}</span>
+          </p>
+          <p>Pago: {paymentLabel(venta.medioPago)}</p>
+          <p className="text-center mt-3">{NOT_AN_INVOICE}</p>
+          <p className="text-center">¡Gracias por tu compra!</p>
+        </footer>
+      </article>
+
+      <div className="pos-ticket-actions grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="min-h-12 px-4 rounded-xl flex items-center justify-center font-semibold bg-green-600 hover:bg-green-500 text-white"
+        >
+          Enviar por WhatsApp
+        </a>
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="min-h-12 px-4 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20 text-white"
+        >
+          Imprimir
+        </button>
+        <button
+          type="button"
+          onClick={onNewSale}
+          className="min-h-12 px-4 rounded-xl font-semibold bg-blue-600 hover:bg-blue-500 text-white"
+        >
+          Nueva venta
+        </button>
+      </div>
+    </section>
+  );
+}
+
+Ticket.propTypes = {
+  venta: PropTypes.object.isRequired,
+  sucursal: PropTypes.shape({ nombre: PropTypes.string }),
+  onNewSale: PropTypes.func.isRequired,
+};

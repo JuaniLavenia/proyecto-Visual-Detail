@@ -36,3 +36,35 @@ dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
 }
+
+/* Sales mode: payment radios in the brand blue */
+.pos-payment {
+  accent-color: #3b82f6;
+}
+
+/* Sales mode ticket: print only the ticket, laid out for an 80 mm ticket
+   printer (no printer yet; ready for one) */
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 4mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .pos-ticket,
+  .pos-ticket * {
+    visibility: visible;
+  }
+  .pos-ticket {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: 72mm;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: #000;
+    background: #fff;
+  }
+}

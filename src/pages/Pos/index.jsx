@@ -3,11 +3,12 @@ import useAuthStore from "../../stores/useAuthStore";
 import usePosStore from "../../stores/usePosStore";
 import { getPosSession, listStoreSellers } from "../../lib/pos-api";
 import PinDialog from "./PinDialog";
+import SaleScreen from "./SaleScreen";
 
 /**
  * Sales mode for the store account. First "who is selling?": the seller
- * taps their name and enters their PIN. The sales screen itself comes in a
- * later unit; for now the active seller is shown and can be switched.
+ * taps their name and enters their PIN; then the sales screen, where every
+ * sale records that seller. The seller can be switched at any time.
  */
 export default function PosPage() {
   const logoutWithApi = useAuthStore((state) => state.logoutWithApi);
@@ -99,16 +100,14 @@ export default function PosPage() {
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto p-4 sm:p-8">
+      <main className="max-w-6xl mx-auto p-4 sm:p-8">
         {sellerToken && vendedor ? (
-          <section aria-labelledby="pos-ready" className="text-center py-16">
-            <h1 id="pos-ready" className="text-3xl font-bold mb-3">
-              Hola, {vendedor.nombre}
-            </h1>
-            <p className="text-white/70">La pantalla de venta va a estar disponible muy pronto.</p>
-          </section>
+          <>
+            <h1 className="sr-only">Nueva venta</h1>
+            <SaleScreen sellerToken={sellerToken} sucursal={sucursal} onSellerRejected={clearSeller} />
+          </>
         ) : (
-          <section aria-labelledby="pos-who">
+          <section aria-labelledby="pos-who" className="max-w-3xl mx-auto">
             <h1 id="pos-who" className="text-3xl font-bold mb-6 text-center">
               ¿Quién atiende?
             </h1>

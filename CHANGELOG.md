@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.3.1...v1.4.0) (2026-12-10)
+
+
+### Features
+
+* **cart:** explain out-of-stock and concurrent-write orders at checkout ([#39](https://github.com/JuaniLavenia/proyecto-Visual-Detail/issues/39)) ([1377389](https://github.com/JuaniLavenia/proyecto-Visual-Detail/commit/1377389b62d1dc7c54e06510b4ccbf1f596539c7))
+
 ## [1.3.1](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.3.0...v1.3.1) (2026-11-30)
 
 

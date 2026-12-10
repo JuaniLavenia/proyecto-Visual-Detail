@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.6.1...v1.7.0) (2026-12-10)
+
+
+### Features
+
+* **pos:** elegir o registrar el cliente de la venta ([#49](https://github.com/JuaniLavenia/proyecto-Visual-Detail/issues/49)) ([8c56d9d](https://github.com/JuaniLavenia/proyecto-Visual-Detail/commit/8c56d9d487cfb620a99e38131715b133cd1b7e3c))
+
 ## [1.6.1](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.6.0...v1.6.1) (2026-12-10)
 
 

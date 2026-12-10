@@ -92,6 +92,9 @@ function rejectBadRequest(res) {
  * `productos` is [{ productId, cantidad }]: the backend looks each product
  * up, snapshots its name and the unit price for the buyer role, and rejects
  * unknown products with 400 PRODUCT_NOT_FOUND. The client never sends prices.
+ * The order reserves its stock: when a line does not fit it rejects with
+ * 409 OUT_OF_STOCK (message names each product and what is left) and
+ * nothing is created, the cart included.
  * `telefono` is sent only when given; otherwise the backend uses the
  * profile phone and rejects with PHONE_REQUIRED when there is none.
  * Resolves to the created order (lines { producto, nombre, cantidad, precio },

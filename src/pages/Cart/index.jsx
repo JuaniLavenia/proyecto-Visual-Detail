@@ -285,6 +285,22 @@ function Carrito() {
         return;
       }
 
+      if (error?.code === "OUT_OF_STOCK") {
+        // Not enough stock for some lines: no order was created and the cart
+        // was kept. The message names each product and how many are left.
+        setShowModal(false);
+        Swal.fire({
+          icon: "warning",
+          title: "Sin stock suficiente",
+          text:
+            error.message ||
+            "Uno de los productos no tiene stock suficiente. Ajustá las cantidades",
+          confirmButtonColor: "#eab308",
+        });
+        fetchCartItems();
+        return;
+      }
+
       if (error?.code === "PRODUCT_NOT_FOUND") {
         // A product in the cart no longer exists: reload the cart so the
         // customer sees what is still available.

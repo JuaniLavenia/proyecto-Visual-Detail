@@ -14,6 +14,7 @@ import { toast } from './components/common/SimpleDialog';
 import useAuthStore, { syncAuthAcrossTabs } from './stores/useAuthStore';
 import useCartStore from './stores/useCartStore';
 import useFavoritesStore from './stores/useFavoritesStore';
+import usePosStore from './stores/usePosStore';
 import {
   onAuthTokenRefreshed,
   offAuthTokenRefreshed,
@@ -98,6 +99,8 @@ function App() {
 
       useCartStore.getState().clearCart();
       useFavoritesStore.getState().clearFavorites();
+      // The active seller belongs to the session that just ended
+      usePosStore.getState().clearSeller();
       toast(
         FORCED_LOGOUT_MESSAGES[endReason] ||
           FORCED_LOGOUT_MESSAGES[SessionEndReasons.EXPIRED],

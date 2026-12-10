@@ -17,6 +17,7 @@ export function ticketText(venta, sucursal) {
     `Visual Detail — ${sucursal?.nombre || "Local"}`,
     `Venta #${venta.numeroVenta} — ${formatDate(venta.createdAt)}`,
     `Atendió: ${venta.vendedorNombre}`,
+    `Cliente: ${venta.clienteNombre || "Consumidor final"}`,
     "",
     ...lines,
     "",
@@ -46,6 +47,7 @@ export default function Ticket({ venta, sucursal, onNewSale }) {
           </h1>
           <p>{formatDate(venta.createdAt)}</p>
           <p>Atendió: {venta.vendedorNombre}</p>
+          <p>Cliente: {venta.clienteNombre || "Consumidor final"}</p>
         </header>
 
         <table className="w-full">

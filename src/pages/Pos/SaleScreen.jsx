@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { formatPrice } from "../../lib/pricing";
-import { createSale, listPosCatalog, PAYMENT_METHODS } from "../../lib/pos-api";
+import { createSale, listPosCatalog, PAYMENT_METHODS, unitPriceFor } from "../../lib/pos-api";
 import { searchProducts } from "../../lib/pos-search";
+import ClientPicker from "./ClientPicker";
 import Ticket from "./Ticket";
 
 const QTY_BUTTON =
@@ -23,6 +24,8 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
   const [query, setQuery] = useState("");
   const [lines, setLines] = useState([]);
   const [medioPago, setMedioPago] = useState("");
+  // null = consumidor final (retail prices)
+  const [cliente, setCliente] = useState(null);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [venta, setVenta] = useState(null);
@@ -66,7 +69,8 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
 
   const results = useMemo(() => searchProducts(catalog, query), [catalog, query]);
   const stockById = useMemo(() => new Map(catalog.map((p) => [p._id, p.stock])), [catalog]);
-  const total = lines.reduce((sum, line) => sum + line.price * line.cantidad, 0);
+  const priceOf = (product) => unitPriceFor(product, cliente);
+  const total = lines.reduce((sum, line) => sum + priceOf(line) * line.cantidad, 0);
 
   const addProduct = (product) => {
     setError("");
@@ -114,6 +118,7 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
       const sale = await createSale(sellerToken, {
         lineas: lines.map((line) => ({ productId: line._id, cantidad: line.cantidad })),
         medioPago,
+        clienteId: cliente?._id,
       });
       setVenta(sale);
     } catch (err) {
@@ -130,6 +135,7 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
     setVenta(null);
     setLines([]);
     setMedioPago("");
+    setCliente(null);
     setQuery("");
     setError("");
     loadCatalog();
@@ -204,7 +210,7 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
                     {product.stock > 0 ? `Stock: ${product.stock}` : "Sin stock"}
                   </span>
                 </span>
-                <span className="font-semibold whitespace-nowrap">{formatPrice(product.price)}</span>
+                <span className="font-semibold whitespace-nowrap">{formatPrice(priceOf(product))}</span>
               </button>
             </li>
           ))}
@@ -216,6 +222,15 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
         <h2 id={`${searchId}-sale`} className="text-xl font-semibold mb-3">
           Venta actual
         </h2>
+        <ClientPicker
+          sellerToken={sellerToken}
+          cliente={cliente}
+          onChange={(selected) => {
+            setCliente(selected);
+            setError("");
+          }}
+          onSellerRejected={onSellerRejected}
+        />
         {lines.length === 0 ? (
           <p className="text-white/60">Todavía no agregaste productos.</p>
         ) : (
@@ -227,7 +242,7 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
                   <div className="min-w-0">
                     <p className="font-medium">{line.name}</p>
                     <p className="text-sm text-white/60">
-                      {formatPrice(line.price)} c/u · {formatPrice(line.price * line.cantidad)}
+                      {formatPrice(priceOf(line))} c/u · {formatPrice(priceOf(line) * line.cantidad)}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">

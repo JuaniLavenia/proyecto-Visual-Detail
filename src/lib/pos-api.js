@@ -81,7 +81,7 @@ export const PAYMENT_METHODS = [
 export const paymentLabel = (value) =>
   PAYMENT_METHODS.find((method) => method.value === value)?.label || value;
 
-/** Whole catalog with the store stock: [{ _id, name, price, capacity, stock }] */
+/** Whole catalog with the store stock: [{ _id, name, price, precioMayorista, capacity, stock }] */
 export async function listPosCatalog(sellerToken) {
   const res = await api.get("/api/pos/productos", withSeller(sellerToken));
   return res.data?.data || [];
@@ -89,15 +89,60 @@ export async function listPosCatalog(sellerToken) {
 
 /**
  * Records a sale: lines are { productId, cantidad }; prices come from the
- * server. Rejects with code OUT_OF_STOCK (409, the message names each
+ * server (wholesale for a mayorista client). Without clienteId the sale is
+ * for consumidor final; an unknown client rejects with CLIENT_NOT_FOUND. Rejects with code OUT_OF_STOCK (409, the message names each
  * product and what is left), WRITE_CONFLICT (409) or SELLER_REQUIRED (403).
  */
-export async function createSale(sellerToken, { lineas, medioPago }) {
+export async function createSale(sellerToken, { lineas, medioPago, clienteId }) {
+  const body = { lineas, medioPago, ...(clienteId && { clienteId }) };
   const res = rejectValidationError(
-    await api.post("/api/pos/ventas", { lineas, medioPago }, {
+    await api.post("/api/pos/ventas", body, {
       ...ACCEPT_VALIDATION_ERRORS,
       ...withSeller(sellerToken),
     }),
   );
+  return res.data?.data;
+}
+
+// ---------- clients ----------
+
+/**
+ * Price that applies to a product for a client: wholesale for a mayorista
+ * when the product has one, retail otherwise (the server applies the same
+ * rule; this is only the preview).
+ */
+export const unitPriceFor = (product, cliente) =>
+  cliente?.role === "mayorista" && typeof product.precioMayorista === "number"
+    ? product.precioMayorista
+    : product.price;
+
+export const clientRoleLabel = (role) => (role === "mayorista" ? "Mayorista" : "Minorista");
+
+/** Active clients matching name, email or phone: [{ _id, name, phone, role }] */
+export async function searchClients(sellerToken, q, { signal } = {}) {
+  const res = await api.get("/api/pos/clientes", { ...withSeller(sellerToken), params: { q }, signal });
+  return res.data?.data || [];
+}
+
+/**
+ * Registers a new client (always minorista) and mails them an invite.
+ * Resolves to { cliente, inviteSent }. When the email already belongs to a
+ * client it rejects with code CLIENT_EXISTS and `cliente` (to offer it).
+ */
+export async function createClient(sellerToken, { name, phone, email }) {
+  const res = rejectValidationError(
+    await api.post("/api/pos/clientes", { name, phone, email }, {
+      ...withSeller(sellerToken),
+      validateStatus: (status) => (status >= 200 && status < 300) || status === 400 || status === 409,
+    }),
+  );
+  if (res.status === 409) {
+    const error = res.data?.error || {};
+    throw Object.assign(new Error(error.message || "Ese email ya está registrado"), {
+      status: 409,
+      code: error.code,
+      cliente: error.details?.cliente || null,
+    });
+  }
   return res.data?.data;
 }

@@ -113,7 +113,7 @@ function ResetPassword() {
       } else {
         Swal.fire({
           icon: "error",
-          title: "No se pudo restablecer la contraseña",
+          title: "No se pudo guardar la contraseña",
           text: isRateLimitError(err)
             ? RATE_LIMIT_MESSAGE
             : err?.code === "USER_INACTIVE"
@@ -230,7 +230,7 @@ function ResetPassword() {
                     Guardando...
                   </>
                 ) : (
-                  "Restablecer contraseña"
+                  "Guardar contraseña"
                 )}
               </button>
             </form>

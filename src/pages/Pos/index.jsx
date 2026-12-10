@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import useAuthStore from "../../stores/useAuthStore";
 import usePosStore from "../../stores/usePosStore";
 import { getPosSession, listStoreSellers } from "../../lib/pos-api";
@@ -11,6 +12,7 @@ import SaleScreen from "./SaleScreen";
  * sale records that seller. The seller can be switched at any time.
  */
 export default function PosPage() {
+  const navigate = useNavigate();
   const logoutWithApi = useAuthStore((state) => state.logoutWithApi);
   const { sellerToken, vendedor, setSeller, clearSeller } = usePosStore();
 
@@ -66,6 +68,8 @@ export default function PosPage() {
   const handleLogout = () => {
     clearSeller();
     logoutWithApi();
+    // /venta does not exist outside the store account: go to the shop home
+    navigate("/", { replace: true });
   };
 
   return (

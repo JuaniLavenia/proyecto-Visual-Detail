@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.1](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.6.0...v1.6.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **pos:** go to the home page after logging out of the sales mode ([d192f21](https://github.com/JuaniLavenia/proyecto-Visual-Detail/commit/d192f21c364443e45b78938efc65f2e19bca74ee))
+* **pos:** volver a la home al cerrar sesión en el modo venta ([#47](https://github.com/JuaniLavenia/proyecto-Visual-Detail/issues/47)) ([d192f21](https://github.com/JuaniLavenia/proyecto-Visual-Detail/commit/d192f21c364443e45b78938efc65f2e19bca74ee))
+
 ## [1.6.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.5.1...v1.6.0) (2026-12-10)
 
 

@@ -43,7 +43,16 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
     setLoading(true);
     setCatalogError("");
     try {
-      setCatalog(await listPosCatalog(sellerToken));
+      const fresh = await listPosCatalog(sellerToken);
+      setCatalog(fresh);
+      // Keep the current sale within the stock just read (lines left
+      // without stock are dropped; the error message already named them)
+      const stock = new Map(fresh.map((p) => [p._id, p.stock]));
+      setLines((current) =>
+        current
+          .map((line) => ({ ...line, cantidad: Math.min(line.cantidad, stock.get(line._id) ?? 0) }))
+          .filter((line) => line.cantidad > 0),
+      );
     } catch (err) {
       setCatalogError(handleApiError(err, "No se pudieron cargar los productos"));
     } finally {

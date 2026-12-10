@@ -66,3 +66,38 @@ export async function updateSeller(id, changes) {
   );
   return res.data?.data;
 }
+
+// ---------- sales (store account + active seller) ----------
+
+// Payment methods of v1, in the order the screen shows them
+export const PAYMENT_METHODS = [
+  { value: "efectivo", label: "Efectivo" },
+  { value: "transferencia", label: "Transferencia" },
+  { value: "debito", label: "Débito" },
+  { value: "credito", label: "Crédito" },
+  { value: "mercadopago", label: "Mercado Pago" },
+];
+
+export const paymentLabel = (value) =>
+  PAYMENT_METHODS.find((method) => method.value === value)?.label || value;
+
+/** Whole catalog with the store stock: [{ _id, name, price, capacity, stock }] */
+export async function listPosCatalog(sellerToken) {
+  const res = await api.get("/api/pos/productos", withSeller(sellerToken));
+  return res.data?.data || [];
+}
+
+/**
+ * Records a sale: lines are { productId, cantidad }; prices come from the
+ * server. Rejects with code OUT_OF_STOCK (409, the message names each
+ * product and what is left), WRITE_CONFLICT (409) or SELLER_REQUIRED (403).
+ */
+export async function createSale(sellerToken, { lineas, medioPago }) {
+  const res = rejectValidationError(
+    await api.post("/api/pos/ventas", { lineas, medioPago }, {
+      ...ACCEPT_VALIDATION_ERRORS,
+      ...withSeller(sellerToken),
+    }),
+  );
+  return res.data?.data;
+}

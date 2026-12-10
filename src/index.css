@@ -26,3 +26,13 @@
     cursor: pointer;
   }
 }
+
+/* Modal dialogs: scroll over the backdrop or inside the dialog must not
+   scroll the page behind it (no overflow lock on html/body needed) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

@@ -117,7 +117,8 @@ function Login() {
       });
 
       setLoginData({ email: "", password: "" });
-      navigate("/");
+      // A store account only uses the sales mode
+      navigate(roleUsuario === "sucursal" ? "/venta" : "/");
     } catch (err) {
       setErrors(getFieldErrors(err, loginData));
       Swal.fire({

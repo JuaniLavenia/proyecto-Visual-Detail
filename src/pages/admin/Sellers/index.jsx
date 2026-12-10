@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import PropTypes from "prop-types";
+import { Link } from "react-router-dom";
+import { ArrowLeft } from "../../../components/common/Icons";
 import { createSeller, listSellers, updateSeller } from "../../../lib/pos-api";
 import { toast } from "../../../components/common/SimpleDialog";
 
@@ -215,13 +217,23 @@ export default function AdminSellers() {
 
   return (
     <div className="min-h-screen bg-gray-950 pt-20 lg:pt-24 pb-12 text-white">
-      <div className="max-w-4xl mx-auto px-4">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <div>
-            <h1 className="text-3xl font-bold">Vendedores</h1>
-            <p className="text-white/60">
-              Quienes atienden en el local. Eligen su nombre y su PIN al entrar al modo venta.
-            </p>
+      {/* Same title band as the other admin screens (clears the fixed header) */}
+      <div className="bg-gradient-to-b from-gray-900 to-gray-950 border-b border-white/5">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <Link
+              to="/adm/dashboard"
+              aria-label="Volver al panel"
+              className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </Link>
+            <div>
+              <h1 className="text-2xl lg:text-3xl font-bold">Vendedores</h1>
+              <p className="text-white/50 mt-1">
+                Quienes atienden en el local. Eligen su nombre y su PIN al entrar al modo venta.
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -231,6 +243,9 @@ export default function AdminSellers() {
             Nuevo vendedor
           </button>
         </div>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
         {loading && <p className="text-white/70">Cargando...</p>}
         {!loading && loadError && (

@@ -6,18 +6,18 @@ import api from "./api";
  * { type, message, status, code, ... }.
  */
 
-export const USER_ROLES = ["minorista", "mayorista", "admin"];
+export const USER_ROLES = ["minorista", "mayorista", "admin", "sucursal"];
 export const USER_STATUSES = ["active", "inactive"];
 export const USER_SORTS = ["newest", "email"];
 
 // Validation errors answer 400 with { error: { message, code, details } }.
 // Mutations accept the 400 here and reject with the same fields as
 // handleError(), so screens can show the message and per-field details.
-const ACCEPT_VALIDATION_ERRORS = {
+export const ACCEPT_VALIDATION_ERRORS = {
   validateStatus: (status) => (status >= 200 && status < 300) || status === 400,
 };
 
-function rejectValidationError(res) {
+export function rejectValidationError(res) {
   if (res.status !== 400) return res;
   const body = res.data || {};
   const details = Array.isArray(body.error?.details) ? body.error.details : [];

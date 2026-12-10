@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from 'react';
 import {
   Routes,
   Route,
+  Navigate,
   matchPath,
   useLocation,
   useNavigate,
@@ -45,6 +46,8 @@ const AdminUsers = lazy(() => import('./pages/admin/Users'));
 const AdminTaxonomy = lazy(() => import('./pages/admin/Taxonomy'));
 const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'));
 const AdminOrders = lazy(() => import('./pages/admin/Orders'));
+const AdminSellers = lazy(() => import('./pages/admin/Sellers'));
+const PosPage = lazy(() => import('./pages/Pos'));
 
 // Layout components
 const Header = lazy(() => import('./components/layout/Header'));
@@ -65,6 +68,7 @@ function PageLoader() {
 function App() {
   const navigate = useNavigate();
   const location = useLocation();
+  const isStoreAccount = useAuthStore((state) => Boolean(state.token) && state.role === 'sucursal');
 
   // Product details open as a modal over the page they were opened from
   // (`backgroundLocation`, set by the product card). A direct visit to a
@@ -112,6 +116,20 @@ function App() {
     };
   }, [navigate]);
 
+  // A store account only uses the sales mode: no shop header, footer or pages
+  if (isStoreAccount) {
+    return (
+      <ErrorBoundary>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/venta" element={<PosPage />} />
+            <Route path="*" element={<Navigate to="/venta" replace />} />
+          </Routes>
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
   return (
     <ErrorBoundary>
       <Suspense fallback={<PageLoader />}>
@@ -143,6 +161,7 @@ function App() {
               <Route path="/adm/productos/create" element={<ProductCreate />} />
               <Route path="/adm/usuarios" element={<AdminUsers />} />
               <Route path="/adm/taxonomia" element={<AdminTaxonomy />} />
+              <Route path="/adm/vendedores" element={<AdminSellers />} />
             </Route>
           </Routes>
 

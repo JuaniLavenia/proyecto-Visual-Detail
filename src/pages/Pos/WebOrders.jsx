@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useState } from "react";
 import PropTypes from "prop-types";
 import { formatPrice } from "../../lib/pricing";
+import { deliveryLabel, formatAddress } from "../../lib/delivery";
 import { listWebOrders } from "../../lib/pos-api";
 import CloseOrderDialog from "./CloseOrderDialog";
 
@@ -110,6 +111,12 @@ export default function WebOrders({ sellerToken, onApiError, onOrderClosed }) {
                   {overdue && <span className="sr-only"> (demorado)</span>}
                 </p>
               </div>
+              <p>
+                <strong className="font-semibold">{deliveryLabel(order.tipoEntrega)}</strong>
+                {order.tipoEntrega === "envio" && order.direccionEnvio && (
+                  <span className="block text-white/80">{formatAddress(order.direccionEnvio)}</span>
+                )}
+              </p>
               {order.telefono && (
                 <a href={`tel:${order.telefono}`} className="text-blue-300 underline w-fit">
                   {order.telefono}

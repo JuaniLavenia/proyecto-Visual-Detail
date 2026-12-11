@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import {
   OrderCustomer,
+  OrderDelivery,
   OrderPhoneLink,
   OrderProducts,
   OrderStatusBadge,
@@ -54,6 +55,7 @@ function OrdersList({ orders, busyId, onStatusChange }) {
                   </td>
                   <td className="px-4 py-3.5">
                     <OrderProducts productos={order.productos} compact />
+                    <OrderDelivery order={order} compact />
                   </td>
                   <td className="px-4 py-3.5">
                     <OrderTotal total={order.total} />
@@ -112,6 +114,7 @@ function OrdersList({ orders, busyId, onStatusChange }) {
             <div className="mb-3">
               <p className="text-white/50 text-xs mb-1">Productos</p>
               <OrderProducts productos={order.productos} />
+              <OrderDelivery order={order} />
               <div className="flex items-baseline justify-between gap-3 mt-2 pt-2 border-t border-white/5">
                 <span className="text-white/50 text-xs">Total</span>
                 <OrderTotal total={order.total} />

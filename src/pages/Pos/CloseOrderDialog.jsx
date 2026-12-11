@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { formatPrice } from "../../lib/pricing";
+import { parseShippingCost, formatAddress } from "../../lib/delivery";
 import { closeWebOrder, PAYMENT_METHODS } from "../../lib/pos-api";
 
 /**
@@ -12,7 +13,9 @@ export default function CloseOrderDialog({ pedido, sellerToken, onClosed, onApiE
   const dialogRef = useRef(null);
   const titleId = useId();
   const errorId = useId();
+  const shippingId = useId();
   const [medioPago, setMedioPago] = useState("");
+  const [shippingText, setShippingText] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -21,12 +24,17 @@ export default function CloseOrderDialog({ pedido, sellerToken, onClosed, onApiE
     if (!dialog) return;
     if (pedido) {
       setMedioPago("");
+      setShippingText("");
       setError("");
       if (!dialog.open) dialog.showModal();
     } else if (dialog.open) {
       dialog.close();
     }
   }, [pedido]);
+
+  const isDelivery = pedido?.tipoEntrega === "envio";
+  // The cost is set by hand when the order is closed; empty = no charge
+  const shipping = isDelivery ? parseShippingCost(shippingText) : { value: 0, error: "" };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -35,10 +43,15 @@ export default function CloseOrderDialog({ pedido, sellerToken, onClosed, onApiE
       setError("Elegí el medio de pago");
       return;
     }
+    if (shipping.error) {
+      setError(`Costo de envío: ${shipping.error}`);
+      document.getElementById(shippingId)?.focus();
+      return;
+    }
     setSubmitting(true);
     setError("");
     try {
-      const venta = await closeWebOrder(sellerToken, pedido._id, medioPago);
+      const venta = await closeWebOrder(sellerToken, pedido._id, medioPago, isDelivery ? shipping.value : undefined);
       onClosed(venta, pedido);
     } catch (err) {
       // Closed or cancelled by someone else: the list is out of date
@@ -72,9 +85,42 @@ export default function CloseOrderDialog({ pedido, sellerToken, onClosed, onApiE
               </li>
             ))}
           </ul>
+          {isDelivery && (
+            <div className="mb-4 rounded-xl bg-white/5 border border-white/10 p-3">
+              <p className="font-semibold">Envío a domicilio</p>
+              <p className="text-white/80 mb-3">{formatAddress(pedido.direccionEnvio)}</p>
+              <label htmlFor={shippingId} className="block text-white/80 mb-1">
+                Costo de envío (opcional)
+              </label>
+              <input
+                id={shippingId}
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                value={shippingText}
+                onChange={(e) => {
+                  setShippingText(e.target.value);
+                  setError("");
+                }}
+                placeholder="Ej: 1500"
+                aria-invalid={shipping.error ? "true" : "false"}
+                aria-describedby={`${shippingId}-help`}
+                className="w-full min-h-14 px-4 text-lg rounded-xl bg-gray-800 border border-white/30 focus-visible:outline-3 focus-visible:outline-blue-400"
+              />
+              <p id={`${shippingId}-help`} className="text-white/60 text-sm mt-1">
+                {shipping.error || "Si lo dejás vacío, no se cobra envío."}
+              </p>
+            </div>
+          )}
+          {isDelivery && shipping.value > 0 && (
+            <p className="flex justify-between text-white/80 mb-1">
+              <span>Envío</span>
+              <span>{formatPrice(shipping.value)}</span>
+            </p>
+          )}
           <p className="flex justify-between text-xl font-bold mb-5">
             <span>Total</span>
-            <span>{formatPrice(pedido.total)}</span>
+            <span>{formatPrice(pedido.total + (shipping.value || 0))}</span>
           </p>
 
           <fieldset aria-describedby={errorId}>
@@ -123,7 +169,7 @@ export default function CloseOrderDialog({ pedido, sellerToken, onClosed, onApiE
               disabled={submitting}
               className="flex-1 min-h-12 px-4 rounded-xl font-semibold bg-blue-600 hover:bg-blue-500 disabled:opacity-50"
             >
-              {submitting ? "Cerrando..." : "Cobrado y entregado"}
+              {submitting ? "Cerrando..." : isDelivery ? "Cobrado, queda para enviar" : "Cobrado y entregado"}
             </button>
           </div>
         </form>
@@ -137,6 +183,12 @@ CloseOrderDialog.propTypes = {
     _id: PropTypes.string.isRequired,
     numeroPedido: PropTypes.number,
     clienteNombre: PropTypes.string,
+    tipoEntrega: PropTypes.oneOf(["retiro", "envio"]),
+    direccionEnvio: PropTypes.shape({
+      calle: PropTypes.string,
+      ciudad: PropTypes.string,
+      indicaciones: PropTypes.string,
+    }),
     productos: PropTypes.arrayOf(
       PropTypes.shape({ nombre: PropTypes.string, cantidad: PropTypes.number, precio: PropTypes.number }),
     ).isRequired,

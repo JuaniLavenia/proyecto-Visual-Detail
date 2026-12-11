@@ -97,12 +97,19 @@ function rejectBadRequest(res) {
  * nothing is created, the cart included.
  * `telefono` is sent only when given; otherwise the backend uses the
  * profile phone and rejects with PHONE_REQUIRED when there is none.
+ * `tipoEntrega` is "retiro" (default) or "envio". For "envio" the backend
+ * needs an address: `direccion` ({ calle, ciudad, indicaciones? }) is sent
+ * only when typed, and it also becomes the profile address; without it the
+ * profile one is used and ADDRESS_REQUIRED rejects when there is none. The
+ * shipping cost is never sent: it is agreed later and set at the store.
  * Resolves to the created order (lines { producto, nombre, cantidad, precio },
- * `total` and the normalized `telefono`).
+ * `total`, the normalized `telefono`, `tipoEntrega` and `direccionEnvio`).
  */
-export async function createOrder({ productos, telefono }) {
+export async function createOrder({ productos, telefono, tipoEntrega, direccion }) {
   const body = { productos };
   if (telefono) body.telefono = telefono;
+  if (tipoEntrega) body.tipoEntrega = tipoEntrega;
+  if (direccion) body.direccion = direccion;
   const res = rejectBadRequest(
     await api.post("/api/pedidos", body, ACCEPT_BAD_REQUEST),
   );

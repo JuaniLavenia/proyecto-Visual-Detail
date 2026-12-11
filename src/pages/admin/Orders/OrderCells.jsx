@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import { Clock, Check, Close, WhatsApp } from "../../../components/common/Icons";
 import { ORDER_STATUSES } from "../../../lib/orders-api";
 import { formatPrice } from "../../../lib/pricing";
+import { deliveryLabel, formatAddress } from "../../../lib/delivery";
 import { getOrderPhone, getWhatsAppUrl } from "./order-format";
 
 const STATUS_BADGES = {
@@ -37,6 +38,14 @@ const orderShape = PropTypes.shape({
   total: PropTypes.number,
   // Id of the store sale that closed the order (sales mode), or null
   venta: PropTypes.string,
+  // Orders from before deliveries have none of these: they are pickups
+  tipoEntrega: PropTypes.oneOf(["retiro", "envio"]),
+  direccionEnvio: PropTypes.shape({
+    calle: PropTypes.string,
+    ciudad: PropTypes.string,
+    indicaciones: PropTypes.string,
+  }),
+  costoEnvio: PropTypes.number,
   usuario: PropTypes.shape({
     email: PropTypes.string,
     name: PropTypes.string,
@@ -169,6 +178,37 @@ export function OrderProducts({ productos, compact }) {
 
 OrderProducts.propTypes = {
   productos: PropTypes.arrayOf(productLineShape),
+  compact: PropTypes.bool,
+};
+
+// How the client gets the order: pickup, or delivery with its address and the
+// shipping cost once set (it is agreed and typed when closing at the store)
+export function OrderDelivery({ order, compact }) {
+  const isDelivery = order.tipoEntrega === "envio";
+  return (
+    <div className={`text-sm mt-1 ${compact ? "max-w-xs" : ""}`}>
+      <span className={isDelivery ? "text-sky-300 font-medium" : "text-white/50"}>
+        {deliveryLabel(order.tipoEntrega)}
+      </span>
+      {isDelivery && order.direccionEnvio && (
+        <span
+          className={`block text-white/70 ${compact ? "truncate" : "break-words"}`}
+          title={formatAddress(order.direccionEnvio)}
+        >
+          {formatAddress(order.direccionEnvio)}
+        </span>
+      )}
+      {isDelivery && order.costoEnvio > 0 && (
+        <span className="block text-white/50">
+          Envío: {formatPrice(order.costoEnvio)}
+        </span>
+      )}
+    </div>
+  );
+}
+
+OrderDelivery.propTypes = {
+  order: orderShape.isRequired,
   compact: PropTypes.bool,
 };
 

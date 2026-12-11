@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { formatPrice } from "../../lib/pricing";
+import AddressFields from "../../components/shared/AddressFields";
+import {
+  EMPTY_ADDRESS,
+  addressToForm,
+  parseShippingCost,
+  validateAddress,
+} from "../../lib/delivery";
 import { createSale, listPosCatalog, PAYMENT_METHODS, unitPriceFor } from "../../lib/pos-api";
 import { searchProducts } from "../../lib/pos-search";
 import ClientPicker from "./ClientPicker";
@@ -14,8 +21,9 @@ const QTY_BUTTON =
  * method and charge. Prices shown here are only a preview: the server
  * prices the sale and checks the stock again.
  */
-export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) {
+export default function SaleScreen({ sellerToken, sucursal, onSellerRejected, onSaleCreated }) {
   const searchId = useId();
+  const deliveryId = useId();
   const searchRef = useRef(null);
 
   const [catalog, setCatalog] = useState([]);
@@ -29,6 +37,15 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [venta, setVenta] = useState(null);
+  // "Para enviar": the sale is a delivery to an address, with an optional
+  // shipping cost typed by hand. The address is prefilled from the client's
+  // profile (a copy: the store never writes a client's profile) until the
+  // seller types over it.
+  const [paraEnviar, setParaEnviar] = useState(false);
+  const [addressForm, setAddressForm] = useState(EMPTY_ADDRESS);
+  const [addressFrom, setAddressFrom] = useState(null); // "client" | "typed" | null
+  const [addressErrors, setAddressErrors] = useState({});
+  const [shippingText, setShippingText] = useState("");
 
   // A rejected seller (expired, deactivated) asks for the PIN again
   const handleApiError = useCallback(
@@ -70,7 +87,37 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
   const results = useMemo(() => searchProducts(catalog, query), [catalog, query]);
   const stockById = useMemo(() => new Map(catalog.map((p) => [p._id, p.stock])), [catalog]);
   const priceOf = (product) => unitPriceFor(product, cliente);
-  const total = lines.reduce((sum, line) => sum + priceOf(line) * line.cantidad, 0);
+  const subtotal = lines.reduce((sum, line) => sum + priceOf(line) * line.cantidad, 0);
+  const shipping = paraEnviar ? parseShippingCost(shippingText) : { value: 0, error: "" };
+  const total = subtotal + (shipping.value || 0);
+
+  const selectClient = (selected) => {
+    setCliente(selected);
+    setError("");
+    // Replace an address that came from the previous client, never one typed
+    if (addressFrom !== "typed") {
+      setAddressForm(selected?.direccion ? addressToForm(selected.direccion) : EMPTY_ADDRESS);
+      setAddressFrom(selected?.direccion ? "client" : null);
+      setAddressErrors({});
+    }
+  };
+
+  const toggleParaEnviar = (checked) => {
+    setParaEnviar(checked);
+    setError("");
+    setAddressErrors({});
+    // First time on with a client that has an address: prefill it
+    if (checked && !addressFrom && cliente?.direccion) {
+      setAddressForm(addressToForm(cliente.direccion));
+      setAddressFrom("client");
+    }
+  };
+
+  const changeAddress = (field, value) => {
+    setAddressForm((current) => ({ ...current, [field]: value }));
+    setAddressFrom("typed");
+    if (addressErrors[field]) setAddressErrors((current) => ({ ...current, [field]: "" }));
+  };
 
   const addProduct = (product) => {
     setError("");
@@ -112,6 +159,22 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
       setError("Elegí el medio de pago");
       return;
     }
+    let entrega;
+    if (paraEnviar) {
+      const checked = validateAddress(addressForm);
+      if (Object.keys(checked.errors).length > 0) {
+        setAddressErrors(checked.errors);
+        setError("Completá la dirección del envío");
+        document.getElementById(`${deliveryId}-${checked.errors.calle ? "calle" : "ciudad"}`)?.focus();
+        return;
+      }
+      if (shipping.error) {
+        setError(`Costo de envío: ${shipping.error}`);
+        document.getElementById(`${deliveryId}-costo`)?.focus();
+        return;
+      }
+      entrega = { direccion: checked.address };
+    }
     setSubmitting(true);
     setError("");
     try {
@@ -119,8 +182,11 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
         lineas: lines.map((line) => ({ productId: line._id, cantidad: line.cantidad })),
         medioPago,
         clienteId: cliente?._id,
+        entrega,
+        costoEnvio: entrega ? shipping.value : undefined,
       });
       setVenta(sale);
+      onSaleCreated?.(sale);
     } catch (err) {
       const message = handleApiError(err, "No se pudo registrar la venta");
       setError(message);
@@ -136,6 +202,11 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
     setLines([]);
     setMedioPago("");
     setCliente(null);
+    setParaEnviar(false);
+    setAddressForm(EMPTY_ADDRESS);
+    setAddressFrom(null);
+    setAddressErrors({});
+    setShippingText("");
     setQuery("");
     setError("");
     loadCatalog();
@@ -225,10 +296,7 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
         <ClientPicker
           sellerToken={sellerToken}
           cliente={cliente}
-          onChange={(selected) => {
-            setCliente(selected);
-            setError("");
-          }}
+          onChange={selectClient}
           onSellerRejected={onSellerRejected}
         />
         {lines.length === 0 ? (
@@ -281,6 +349,67 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
         )}
 
         <fieldset className="mt-5">
+          <legend className="text-white/80 mb-2">Entrega</legend>
+          <label
+            className={`min-h-12 px-3 flex items-center gap-3 rounded-xl border cursor-pointer ${
+              paraEnviar ? "border-blue-400 bg-blue-500/10" : "border-white/20 bg-white/5"
+            }`}
+          >
+            <input
+              type="checkbox"
+              checked={paraEnviar}
+              onChange={(e) => toggleParaEnviar(e.target.checked)}
+              aria-controls={`${deliveryId}-panel`}
+              className="w-6 h-6"
+            />
+            <span>
+              Para enviar
+              <span className="block text-sm text-white/60">
+                {paraEnviar ? "Queda en Envíos pendientes hasta que se entregue" : "Si no, se lo lleva ahora"}
+              </span>
+            </span>
+          </label>
+          <div id={`${deliveryId}-panel`} hidden={!paraEnviar} className="mt-3 space-y-3">
+            {paraEnviar && (
+              <>
+                <AddressFields
+                  idPrefix={deliveryId}
+                  value={addressForm}
+                  errors={addressErrors}
+                  autofill={false}
+                  variant="pos"
+                  onChange={changeAddress}
+                  onSubmit={() => document.getElementById(`${deliveryId}-costo`)?.focus()}
+                />
+                <div>
+                  <label htmlFor={`${deliveryId}-costo`} className="block text-white/70 mb-1">
+                    Costo de envío (opcional)
+                  </label>
+                  <input
+                    id={`${deliveryId}-costo`}
+                    type="text"
+                    inputMode="decimal"
+                    autoComplete="off"
+                    value={shippingText}
+                    onChange={(e) => {
+                      setShippingText(e.target.value);
+                      setError("");
+                    }}
+                    placeholder="Ej: 1500"
+                    aria-invalid={shipping.error ? "true" : "false"}
+                    aria-describedby={`${deliveryId}-costo-help`}
+                    className="w-full min-h-14 px-4 text-lg rounded-xl bg-gray-800 border border-white/30 focus-visible:outline-3 focus-visible:outline-blue-400"
+                  />
+                  <p id={`${deliveryId}-costo-help`} className={shipping.error ? "text-red-400 mt-1" : "text-white/60 text-sm mt-1"}>
+                    {shipping.error || "Si lo dejás vacío, no se cobra envío."}
+                  </p>
+                </div>
+              </>
+            )}
+          </div>
+        </fieldset>
+
+        <fieldset className="mt-5">
           <legend className="text-white/80 mb-2">Medio de pago</legend>
           <div className="pos-payment grid grid-cols-2 sm:grid-cols-3 gap-2">
             {PAYMENT_METHODS.map((method) => (
@@ -307,6 +436,13 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
           </div>
         </fieldset>
 
+        {paraEnviar && shipping.value > 0 && (
+          <p className="flex justify-between mt-4 text-white/80">
+            <span>Envío</span>
+            <span>{formatPrice(shipping.value)}</span>
+          </p>
+        )}
+
         <p role="alert" className="min-h-6 mt-4 text-red-400">
           {error}
         </p>
@@ -327,4 +463,6 @@ SaleScreen.propTypes = {
   sellerToken: PropTypes.string.isRequired,
   sucursal: PropTypes.shape({ nombre: PropTypes.string }),
   onSellerRejected: PropTypes.func.isRequired,
+  // Called with the saved sale (e.g. to refresh the pending deliveries)
+  onSaleCreated: PropTypes.func,
 };

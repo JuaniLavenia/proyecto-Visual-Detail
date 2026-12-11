@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.7.0...v1.8.0) (2026-12-11)
+
+
+### Features
+
+* **pos:** entregar pedidos web desde el modo venta ([#51](https://github.com/JuaniLavenia/proyecto-Visual-Detail/issues/51)) ([7fcf062](https://github.com/JuaniLavenia/proyecto-Visual-Detail/commit/7fcf0624b5181de45f35f05d311d1a5004e3a21b))
+
 ## [1.7.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.6.1...v1.7.0) (2026-12-10)
 
 

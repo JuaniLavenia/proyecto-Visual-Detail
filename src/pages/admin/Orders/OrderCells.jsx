@@ -35,6 +35,8 @@ const orderShape = PropTypes.shape({
   telefono: PropTypes.string,
   productos: PropTypes.arrayOf(productLineShape),
   total: PropTypes.number,
+  // Id of the store sale that closed the order (sales mode), or null
+  venta: PropTypes.string,
   usuario: PropTypes.shape({
     email: PropTypes.string,
     name: PropTypes.string,
@@ -112,6 +114,11 @@ export function OrderStatusSelect({
   onChange,
   className = "",
 }) {
+  // Closed at the store with a sale: the backend refuses any status change
+  // (409 ORDER_CLOSED_AT_STORE), so there is nothing to choose
+  if (order.venta) {
+    return <span className={`text-sm text-white/60 ${className}`}>Cerrado en el local</span>;
+  }
   return (
     <select
       value={order.estado || "Pendiente"}

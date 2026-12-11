@@ -142,7 +142,7 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected }) 
   };
 
   if (venta) {
-    return <Ticket venta={venta} sucursal={sucursal} onNewSale={startNewSale} />;
+    return <Ticket venta={venta} sucursal={sucursal} telefono={cliente?.phone} onNewSale={startNewSale} />;
   }
 
   return (

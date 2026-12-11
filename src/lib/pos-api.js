@@ -104,6 +104,35 @@ export async function createSale(sellerToken, { lineas, medioPago, clienteId }) 
   return res.data?.data;
 }
 
+// ---------- web orders ----------
+
+/**
+ * Pending web orders to hand over at this store, oldest first:
+ * [{ _id, numeroPedido, fecha, clienteNombre, telefono, productos: [{ nombre, cantidad, precio }], total }].
+ * Only the main store gets them (web orders reserve stock there).
+ */
+export async function listWebOrders(sellerToken) {
+  const res = await api.get("/api/pos/pedidos", withSeller(sellerToken));
+  return res.data?.data || [];
+}
+
+/**
+ * Closes a web order at the store: it becomes Completado and a sale with
+ * the order's prices records the payment. Stock is not taken again (the
+ * order already reserved it). Resolves to the sale. Rejects with code
+ * ORDER_NOT_PENDING, ORDER_CHANGED or ORDER_NOT_CLOSABLE (409), or
+ * SELLER_REQUIRED (403).
+ */
+export async function closeWebOrder(sellerToken, pedidoId, medioPago) {
+  const res = rejectValidationError(
+    await api.post(`/api/pos/pedidos/${encodeURIComponent(pedidoId)}/cerrar`, { medioPago }, {
+      ...ACCEPT_VALIDATION_ERRORS,
+      ...withSeller(sellerToken),
+    }),
+  );
+  return res.data?.data;
+}
+
 // ---------- clients ----------
 
 /**

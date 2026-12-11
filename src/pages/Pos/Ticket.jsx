@@ -7,8 +7,17 @@ const NOT_AN_INVOICE = "Comprobante no válido como factura";
 const formatDate = (date) =>
   new Date(date).toLocaleString("es-AR", { dateStyle: "short", timeStyle: "short" });
 
+/**
+ * wa.me link: straight to the client's chat when their phone is known
+ * (stored as "+549..."; wa.me wants digits only), otherwise the contact picker.
+ */
+export function whatsappLink(text, telefono) {
+  const digits = typeof telefono === "string" ? telefono.replace(/\D/g, "") : "";
+  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+}
+
 /** Plain-text ticket for WhatsApp */
-export function ticketText(venta, sucursal) {
+export function ticketText(venta, sucursal, { numeroPedido } = {}) {
   const lines = venta.lineas.map(
     (linea) =>
       `${linea.cantidad} x ${linea.nombre}${linea.capacity ? ` ${linea.capacity}` : ""} — ${formatPrice(linea.subtotal)}`,
@@ -16,6 +25,7 @@ export function ticketText(venta, sucursal) {
   return [
     `Visual Detail — ${sucursal?.nombre || "Local"}`,
     `Venta #${venta.numeroVenta} — ${formatDate(venta.createdAt)}`,
+    ...(numeroPedido ? [`Pedido web #${numeroPedido}`] : []),
     `Atendió: ${venta.vendedorNombre}`,
     `Cliente: ${venta.clienteNombre || "Consumidor final"}`,
     "",
@@ -33,8 +43,8 @@ export function ticketText(venta, sucursal) {
  * On-screen ticket of a store sale. The `.pos-ticket` block is the only
  * thing printed (80 mm layout, see index.css) for a future ticket printer.
  */
-export default function Ticket({ venta, sucursal, onNewSale }) {
-  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(ticketText(venta, sucursal))}`;
+export default function Ticket({ venta, sucursal, telefono, numeroPedido, onNewSale }) {
+  const whatsappUrl = whatsappLink(ticketText(venta, sucursal, { numeroPedido }), telefono);
 
   return (
     <section aria-labelledby="ticket-title" className="max-w-md mx-auto">
@@ -45,6 +55,7 @@ export default function Ticket({ venta, sucursal, onNewSale }) {
           <h1 id="ticket-title" className="font-bold mt-2">
             Venta #{venta.numeroVenta}
           </h1>
+          {numeroPedido && <p>Pedido web #{numeroPedido}</p>}
           <p>{formatDate(venta.createdAt)}</p>
           <p>Atendió: {venta.vendedorNombre}</p>
           <p>Cliente: {venta.clienteNombre || "Consumidor final"}</p>
@@ -118,5 +129,9 @@ export default function Ticket({ venta, sucursal, onNewSale }) {
 Ticket.propTypes = {
   venta: PropTypes.object.isRequired,
   sucursal: PropTypes.shape({ nombre: PropTypes.string }),
+  // The client's phone, to send the ticket straight to their chat
+  telefono: PropTypes.string,
+  // Set when the sale closed a web order
+  numeroPedido: PropTypes.number,
   onNewSale: PropTypes.func.isRequired,
 };

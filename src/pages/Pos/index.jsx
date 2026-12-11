@@ -5,6 +5,8 @@ import usePosStore from "../../stores/usePosStore";
 import { getPosSession, listStoreSellers } from "../../lib/pos-api";
 import PinDialog from "./PinDialog";
 import SaleScreen from "./SaleScreen";
+import Ticket from "./Ticket";
+import WebOrders from "./WebOrders";
 
 /**
  * Sales mode for the store account. First "who is selling?": the seller
@@ -21,6 +23,24 @@ export default function PosPage() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [choosing, setChoosing] = useState(null);
+  // Ticket of a web order just closed: { venta, numeroPedido, telefono }
+  const [webTicket, setWebTicket] = useState(null);
+
+  // A rejected seller (expired, deactivated) asks for the PIN again
+  const handleApiError = useCallback(
+    (err, fallback) => {
+      if (err?.code === "SELLER_REQUIRED") {
+        clearSeller();
+        return "";
+      }
+      return err?.message || fallback;
+    },
+    [clearSeller],
+  );
+
+  const handleOrderClosed = useCallback((venta, pedido) => {
+    setWebTicket({ venta, numeroPedido: pedido.numeroPedido, telefono: pedido.telefono });
+  }, []);
 
   const loadSellers = useCallback(async () => {
     setLoading(true);
@@ -108,7 +128,21 @@ export default function PosPage() {
         {sellerToken && vendedor ? (
           <>
             <h1 className="sr-only">Nueva venta</h1>
-            <SaleScreen sellerToken={sellerToken} sucursal={sucursal} onSellerRejected={clearSeller} />
+            {webTicket ? (
+              <Ticket
+                venta={webTicket.venta}
+                sucursal={sucursal}
+                numeroPedido={webTicket.numeroPedido}
+                telefono={webTicket.telefono ?? undefined}
+                onNewSale={() => setWebTicket(null)}
+              />
+            ) : (
+              <WebOrders sellerToken={sellerToken} onApiError={handleApiError} onOrderClosed={handleOrderClosed} />
+            )}
+            {/* Kept mounted under a web order ticket so a sale in progress is not lost */}
+            <div hidden={Boolean(webTicket)}>
+              <SaleScreen sellerToken={sellerToken} sucursal={sucursal} onSellerRejected={clearSeller} />
+            </div>
           </>
         ) : (
           <section aria-labelledby="pos-who" className="max-w-3xl mx-auto">

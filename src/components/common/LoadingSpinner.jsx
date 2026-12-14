@@ -6,7 +6,7 @@ import PropTypes from 'prop-types';
  * @param {string} color - Color del spinner (tailwind)
  * @param {string} text - Texto opcional debajo del spinner
  */
-export default function LoadingSpinner({ size = 'md', color = 'text-blue-600', text }) {
+export default function LoadingSpinner({ size = 'md', color = 'text-accent', text }) {
   const sizeClasses = {
     sm: 'w-4 h-4 border-2',
     md: 'w-8 h-8 border-2',
@@ -27,7 +27,7 @@ export default function LoadingSpinner({ size = 'md', color = 'text-blue-600', t
         aria-label="Cargando"
       />
       {text && (
-        <span className="text-sm text-gray-500">{text}</span>
+        <span className="text-sm text-muted">{text}</span>
       )}
     </div>
   );

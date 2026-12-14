@@ -4,25 +4,25 @@ import { ADDRESS_LIMITS } from "../../lib/delivery";
 const VARIANTS = {
   // Shop (checkout, profile): same look as the phone field
   shop: {
-    label: "block text-white/70 text-sm mb-1",
+    label: "block text-muted text-sm mb-1",
     input:
-      "w-full min-w-0 px-4 py-2.5 bg-gray-800/50 border rounded-xl text-white placeholder-white/30 focus:outline-none focus:bg-gray-800 transition-colors disabled:opacity-50",
+      "w-full min-w-0 px-4 py-2.5 bg-raised/50 border rounded-xl text-white placeholder-muted focus:outline-none focus:bg-raised transition-colors disabled:opacity-50",
     error: "text-red-400 text-xs mt-1",
-    help: "text-white/40 text-xs mt-1",
+    help: "text-muted text-xs mt-1",
   },
   // Sales mode: large touch targets
   pos: {
-    label: "block text-white/70 mb-1",
+    label: "block text-muted mb-1",
     input:
-      "w-full min-h-14 px-4 text-lg rounded-xl bg-gray-800 border focus-visible:outline-3 focus-visible:outline-blue-400 disabled:opacity-50",
+      "w-full min-h-14 px-4 text-lg rounded-xl bg-raised border focus-visible:outline-3 focus-visible:outline-blue-400 disabled:opacity-50",
     error: "text-red-400 mt-1",
-    help: "text-white/60 text-sm mt-1",
+    help: "text-muted text-sm mt-1",
   },
 };
 
 const borderFor = (variant, hasError) => {
   if (hasError) return "border-red-500/60";
-  return variant === "pos" ? "border-white/30" : "border-white/10 focus:border-yellow-500/50";
+  return variant === "pos" ? "border-line-strong" : "border-line focus:border-accent/50";
 };
 
 /**

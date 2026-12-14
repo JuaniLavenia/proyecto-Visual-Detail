@@ -13,14 +13,12 @@ import { listAdminOrders, updateOrderStatus } from "../../../lib/orders-api";
 import OrdersList from "./OrdersList";
 import { describeOrder } from "./order-format";
 import {
-  ACCENT_COLOR,
   PAGE_SIZE,
   SEARCH_DEBOUNCE_MS,
   SEARCH_MAX_LENGTH,
   STATUS_CONFIRMATIONS,
   STATUS_FILTERS,
 } from "./constants";
-import "../Products/index.css";
 
 function AdminOrders() {
   const token = useAuthStore((state) => state.token);
@@ -150,7 +148,6 @@ function AdminOrders() {
         icon: "error",
         title: "No se pudo actualizar el estado",
         text: error?.message || "Intentá de nuevo.",
-        confirmButtonColor: ACCENT_COLOR,
       });
     } finally {
       setBusyId(null);
@@ -162,7 +159,7 @@ function AdminOrders() {
   const renderResults = () => {
     if (isFirstLoad) {
       return (
-        <div className="flex items-center justify-center gap-3 py-20 text-white/50">
+        <div className="flex items-center justify-center gap-3 py-20 text-muted">
           <Spinner className="w-5 h-5 animate-spin" />
           Cargando pedidos...
         </div>
@@ -172,14 +169,14 @@ function AdminOrders() {
     if (loadError) {
       return (
         <div className="text-center py-20" role="alert">
-          <h3 className="text-xl font-semibold text-white mb-2">
+          <h3 className="text-xl font-semibold text-fg mb-2">
             No se pudieron cargar los pedidos
           </h3>
-          <p className="text-white/50 mb-6">{loadError}</p>
+          <p className="text-muted mb-6">{loadError}</p>
           <button
             type="button"
             onClick={reload}
-            className="px-4 py-2 rounded-lg bg-yellow-500 text-gray-900 font-medium hover:bg-yellow-400 transition-colors"
+            className="px-4 py-2 rounded-lg bg-accent text-on-accent font-medium hover:bg-accent-hover transition-colors"
           >
             Reintentar
           </button>
@@ -190,12 +187,12 @@ function AdminOrders() {
     if (orders.length === 0) {
       return (
         <div
-          className={`bg-gray-900/30 border border-white/5 rounded-2xl p-12 text-center transition-opacity ${
+          className={`bg-surface border border-line rounded-xl p-12 text-center transition-opacity ${
             loading ? "opacity-50" : ""
           }`}
         >
-          <Package className="w-12 h-12 text-white/20 mx-auto mb-4" />
-          <h3 className="text-xl font-semibold text-white mb-2">
+          <Package className="w-12 h-12 text-muted mx-auto mb-4" />
+          <h3 className="text-xl font-semibold text-fg mb-2">
             {hasFilters
               ? "No hay pedidos que coincidan con los filtros"
               : "Todavía no hay pedidos"}
@@ -204,7 +201,7 @@ function AdminOrders() {
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-4 px-4 py-2 rounded-lg border border-yellow-500/30 text-yellow-400 hover:bg-yellow-500/10 text-sm transition-colors"
+              className="mt-4 px-4 py-2 rounded-lg bg-raised hover:bg-line border border-line-strong text-fg text-sm transition-colors"
             >
               Limpiar filtros
             </button>
@@ -235,23 +232,23 @@ function AdminOrders() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 pt-20 lg:pt-24 pb-12">
+    <div className="min-h-screen bg-canvas pt-20 lg:pt-24 pb-12">
       {/* Header */}
-      <div className="bg-gradient-to-b from-gray-900 to-gray-950 border-b border-white/5">
+      <div className="bg-surface border-b border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center gap-4">
             <Link
               to="/adm/dashboard"
               aria-label="Volver al panel"
-              className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+              className="p-2 text-muted hover:text-fg hover:bg-raised rounded-lg transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <div>
-              <h1 className="text-2xl lg:text-3xl font-bold text-white">
+              <h1 className="text-2xl lg:text-3xl font-bold text-fg">
                 Gestión de Pedidos
               </h1>
-              <p className="text-white/50 mt-1 flex items-center gap-2">
+              <p className="text-muted mt-1 flex items-center gap-2">
                 {total === null
                   ? "Cargando..."
                   : `${total} pedido${total !== 1 ? "s" : ""}${
@@ -275,7 +272,7 @@ function AdminOrders() {
         {/* Filters */}
         <div className="mb-6 flex flex-col md:flex-row gap-4">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white/30 pointer-events-none" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none" />
             <input
               type="search"
               value={searchInput}
@@ -283,7 +280,7 @@ function AdminOrders() {
               maxLength={SEARCH_MAX_LENGTH}
               placeholder="Buscar por N° de pedido, teléfono, email o nombre..."
               aria-label="Buscar pedidos por número, teléfono, email o nombre"
-              className="w-full pl-10 pr-4 py-2.5 bg-gray-800/50 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-yellow-500/50"
+              className="w-full pl-10 pr-4 py-2.5 bg-raised border border-line rounded-lg text-fg placeholder-muted focus:outline-none focus:border-accent"
             />
           </div>
 
@@ -300,8 +297,8 @@ function AdminOrders() {
                 aria-pressed={estado === option.value}
                 className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
                   estado === option.value
-                    ? "bg-yellow-500 text-black"
-                    : "bg-gray-800 text-white/70 hover:bg-gray-700"
+                    ? "bg-fg text-canvas"
+                    : "bg-raised text-muted hover:bg-line"
                 }`}
               >
                 {option.label}

@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
 import useAuthStore from "../../stores/useAuthStore";
 import useCartStore from "../../stores/useCartStore";
@@ -30,36 +30,67 @@ import {
   Tag,
 } from "../common/Icons";
 
-const NAV_ITEM_CLASS =
-  "flex items-center px-4 py-2.5 text-white no-underline hover:text-white hover:bg-white/10 rounded-xl transition-all duration-200 cursor-pointer";
+const NAV_ITEM_BASE =
+  "flex items-center px-3 py-2.5 no-underline hover:text-fg hover:bg-raised rounded-lg transition-colors duration-200 cursor-pointer";
+const NAV_ITEM_CLASS = `${NAV_ITEM_BASE} text-muted`;
+// Current page: brighter label on a raised chip, icon in the accent.
+const NAV_ITEM_ACTIVE_CLASS = `${NAV_ITEM_BASE} text-fg bg-raised`;
 
-function NavItemContent({ icon, children }) {
+// compact: desktop bar between lg and xl shows icons only; the label stays
+// for screen readers and comes back at xl, where the full bar fits.
+function NavItemContent({ icon, children, compact = false, active = false }) {
   return (
     <>
-      <span className="flex-shrink-0">{icon}</span>
-      <span className="ml-2 font-medium">{children}</span>
+      <span className={`flex-shrink-0 ${active ? "text-accent" : ""}`}>
+        {icon}
+      </span>
+      {compact ? (
+        <>
+          <span className="sr-only xl:hidden">{children}</span>
+          <span className="hidden xl:inline ml-2 font-medium whitespace-nowrap">
+            {children}
+          </span>
+        </>
+      ) : (
+        <span className="ml-2 font-medium whitespace-nowrap">{children}</span>
+      )}
     </>
   );
 }
 
 // Navigation entry: a real link, so it can be opened in a new tab.
-function NavItem({ to, icon, children, onClick }) {
+function NavItem({ to, icon, children, onClick, compact = false }) {
   return (
-    <Link to={to} className={NAV_ITEM_CLASS} onClick={onClick}>
-      <NavItemContent icon={icon}>{children}</NavItemContent>
-    </Link>
+    <NavLink
+      to={to}
+      end={to === "/"}
+      className={({ isActive }) =>
+        isActive ? NAV_ITEM_ACTIVE_CLASS : NAV_ITEM_CLASS
+      }
+      onClick={onClick}
+      title={compact ? children : undefined}
+    >
+      {({ isActive }) => (
+        <NavItemContent icon={icon} compact={compact} active={isActive}>
+          {children}
+        </NavItemContent>
+      )}
+    </NavLink>
   );
 }
 
 // Action entry styled like a navigation item (e.g. logging out).
-function NavButton({ icon, children, onClick, className = "" }) {
+function NavButton({ icon, children, onClick, className = "", compact = false }) {
   return (
     <button
       type="button"
       className={`${NAV_ITEM_CLASS} ${className}`.trim()}
       onClick={onClick}
+      title={compact ? children : undefined}
     >
-      <NavItemContent icon={icon}>{children}</NavItemContent>
+      <NavItemContent icon={icon} compact={compact}>
+        {children}
+      </NavItemContent>
     </button>
   );
 }
@@ -83,6 +114,7 @@ function Header() {
   const dropdownRef = useRef(null);
 
   const navigate = useNavigate();
+  const isAdminPage = useLocation().pathname.startsWith("/adm");
 
   const handleLogout = () => {
     logoutWithApi();
@@ -148,8 +180,8 @@ function Header() {
           transition-all duration-300
           ${
             isScrolled
-              ? "bg-gray-900/95 backdrop-blur-xl shadow-2xl border-b border-white/10"
-              : "bg-gradient-to-b from-gray-900/90 to-gray-900/70 backdrop-blur-sm"
+              ? "bg-canvas/95 backdrop-blur-xl border-b border-line"
+              : "bg-canvas/80 backdrop-blur-sm border-b border-transparent"
           }
         `}
       >
@@ -166,22 +198,23 @@ function Header() {
 
             {/* Desktop Navigation - Center */}
             <div className="hidden lg:flex items-center space-x-1">
-              <NavItem to="/" icon={<Home className="w-6 h-6" />}>
+              <NavItem compact to="/" icon={<Home className="w-6 h-6" />}>
                 Inicio
               </NavItem>
-              <NavItem to="/productos" icon={<Grid className="w-6 h-6" />}>
+              <NavItem compact to="/productos" icon={<Grid className="w-6 h-6" />}>
                 Productos
               </NavItem>
-              <NavItem to="/ubicacion" icon={<Location className="w-6 h-6" />}>
+              <NavItem compact to="/ubicacion" icon={<Location className="w-6 h-6" />}>
                 Ubicación
               </NavItem>
-              <NavItem to="/contactanos" icon={<Contact className="w-6 h-6" />}>
+              <NavItem compact to="/contactanos" icon={<Contact className="w-6 h-6" />}>
                 Contacto
               </NavItem>
 
               {isLoggedIn ? (
                 <>
                   <NavButton
+                    compact
                     onClick={() => {
                       handleLogout();
                       navigate("/");
@@ -193,22 +226,25 @@ function Header() {
                   {isAdmin && (
                     <div className="relative" ref={dropdownRef}>
                       <button
-                        className="flex items-center px-4 py-2.5 text-white no-underline hover:text-white hover:bg-white/10 rounded-xl transition-all duration-200 cursor-pointer"
+                        className={isAdminPage ? NAV_ITEM_ACTIVE_CLASS : NAV_ITEM_CLASS}
                         onClick={() => setAdminDropdownOpen(!adminDropdownOpen)}
                       >
-                        <Settings className="w-6 h-6" />
-                        <span className="ml-2 font-medium">Admin</span>
+                        <Settings
+                          className={`w-6 h-6 ${isAdminPage ? "text-accent" : ""}`}
+                        />
+                        <span className="sr-only xl:hidden">Admin</span>
+                        <span className="hidden xl:inline ml-2 font-medium">Admin</span>
                         <ChevronDown
                           className={`w-4 h-4 ml-1 transition-transform ${adminDropdownOpen ? "rotate-180" : ""}`}
                         />
                       </button>
                       {/* Admin Dropdown */}
                       <div
-                        className={`absolute right-0 mt-2 w-48 bg-gray-800 border border-white/10 rounded-xl shadow-xl overflow-hidden z-50 transition-all ${adminDropdownOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}
+                        className={`absolute right-0 mt-2 w-52 bg-surface border border-line rounded-xl shadow-xl shadow-black/40 overflow-hidden z-50 transition-all ${adminDropdownOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}
                       >
                         <Link
                           to="/adm/dashboard"
-                          className="flex items-center px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                          className="flex items-center px-4 py-3 text-muted hover:text-fg hover:bg-raised transition-colors"
                           onClick={() => setAdminDropdownOpen(false)}
                         >
                           <Package className="w-5 h-5 mr-2" />
@@ -216,7 +252,7 @@ function Header() {
                         </Link>
                         <Link
                           to="/adm/pedidos"
-                          className="flex items-center px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                          className="flex items-center px-4 py-3 text-muted hover:text-fg hover:bg-raised transition-colors"
                           onClick={() => setAdminDropdownOpen(false)}
                         >
                           <Dollar className="w-5 h-5 mr-2" />
@@ -224,7 +260,7 @@ function Header() {
                         </Link>
                         <Link
                           to="/adm/productos"
-                          className="flex items-center px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                          className="flex items-center px-4 py-3 text-muted hover:text-fg hover:bg-raised transition-colors"
                           onClick={() => setAdminDropdownOpen(false)}
                         >
                           <Grid className="w-5 h-5 mr-2" />
@@ -232,7 +268,7 @@ function Header() {
                         </Link>
                         <Link
                           to="/adm/usuarios"
-                          className="flex items-center px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                          className="flex items-center px-4 py-3 text-muted hover:text-fg hover:bg-raised transition-colors"
                           onClick={() => setAdminDropdownOpen(false)}
                         >
                           <Users className="w-5 h-5 mr-2" />
@@ -240,7 +276,7 @@ function Header() {
                         </Link>
                         <Link
                           to="/adm/taxonomia"
-                          className="flex items-center px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                          className="flex items-center px-4 py-3 text-muted hover:text-fg hover:bg-raised transition-colors"
                           onClick={() => setAdminDropdownOpen(false)}
                         >
                           <Tag className="w-5 h-5 mr-2" />
@@ -248,7 +284,7 @@ function Header() {
                         </Link>
                         <Link
                           to="/adm/vendedores"
-                          className="flex items-center px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                          className="flex items-center px-4 py-3 text-muted hover:text-fg hover:bg-raised transition-colors"
                           onClick={() => setAdminDropdownOpen(false)}
                         >
                           <Users className="w-5 h-5 mr-2" />
@@ -256,7 +292,7 @@ function Header() {
                         </Link>
                         <Link
                           to="/adm/resumen"
-                          className="flex items-center px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                          className="flex items-center px-4 py-3 text-muted hover:text-fg hover:bg-raised transition-colors"
                           onClick={() => setAdminDropdownOpen(false)}
                         >
                           <Dollar className="w-5 h-5 mr-2" />
@@ -264,7 +300,7 @@ function Header() {
                         </Link>
                         <Link
                           to="/adm/entregas"
-                          className="flex items-center px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                          className="flex items-center px-4 py-3 text-muted hover:text-fg hover:bg-raised transition-colors"
                           onClick={() => setAdminDropdownOpen(false)}
                         >
                           <Location className="w-5 h-5 mr-2" />
@@ -275,14 +311,14 @@ function Header() {
                   )}
                 </>
               ) : (
-                <NavItem to="/login" icon={<User className="w-6 h-6" />}>
+                <NavItem compact to="/login" icon={<User className="w-6 h-6" />}>
                   Iniciar Sesión
                 </NavItem>
               )}
             </div>
 
             {/* Right Side - Actions */}
-            <div className="flex items-center space-x-2 lg:space-x-4">
+            <div className="flex items-center space-x-2 lg:space-x-3">
               {/* Search Bar - Desktop */}
               <form
                 onSubmit={handleSearchSubmit}
@@ -294,12 +330,12 @@ function Header() {
                     placeholder="Buscar productos..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-40 lg:w-56 pl-4 pr-10 py-2 bg-gray-800/50 border border-white/10 rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-yellow-500/50"
+                    className="w-40 xl:w-48 pl-4 pr-10 py-2 bg-surface border border-line rounded-lg text-fg placeholder-muted focus:outline-none focus:border-accent"
                   />
                   <button
                     type="submit"
                     aria-label="Buscar"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-white/70 hover:text-yellow-400 transition-colors"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-muted hover:text-fg transition-colors"
                   >
                     <Search className="w-5 h-5" />
                   </button>
@@ -311,11 +347,11 @@ function Header() {
                 {/* Cart */}
                 <Link
                   to="/carrito"
-                  className="relative p-2.5 text-white/80 hover:text-yellow-400 hover:bg-white/10 rounded-full transition-all"
+                  className="relative p-2.5 bg-accent text-on-accent hover:bg-accent-hover rounded-lg transition-colors"
                 >
                   <ShoppingCart className="w-6 h-6" />
                   {cartItems.length > 0 && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-bold flex items-center justify-center rounded-full">
+                    <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 bg-fg text-canvas text-xs font-semibold flex items-center justify-center rounded-full">
                       {cartItems.reduce(
                         (acc, item) => acc + (item.quantity || 1),
                         0,
@@ -332,11 +368,11 @@ function Header() {
                 {/* Favorites */}
                 <Link
                   to="/favoritos"
-                  className="relative p-2.5 text-white/80 hover:text-red-500 hover:bg-white/10 rounded-full transition-all"
+                  className="relative p-2.5 text-fg border border-line hover:bg-raised rounded-lg transition-colors"
                 >
                   <Heart className="w-6 h-6" />
                   {favoriteItems.length > 0 && (
-                    <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-bold flex items-center justify-center rounded-full">
+                    <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 bg-fg text-canvas text-xs font-semibold flex items-center justify-center rounded-full">
                       {favoriteItems.length > 9 ? "9+" : favoriteItems.length}
                     </span>
                   )}
@@ -346,7 +382,7 @@ function Header() {
                 {isLoggedIn && (
                   <Link
                     to="/perfil"
-                    className="p-2.5 text-white/80 hover:text-blue-400 hover:bg-white/10 rounded-full transition-all"
+                    className="p-2.5 text-fg border border-line hover:bg-raised rounded-lg transition-colors"
                   >
                     <User className="w-6 h-6" />
                   </Link>
@@ -358,7 +394,7 @@ function Header() {
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
                 aria-expanded={mobileMenuOpen}
-                className="lg:hidden p-2.5 text-white/80 hover:text-white hover:bg-white/10 rounded-full transition-all"
+                className="lg:hidden p-2.5 text-fg hover:bg-raised rounded-lg transition-colors"
               >
                 {mobileMenuOpen ? (
                   <Close className="w-6 h-6" />
@@ -370,9 +406,9 @@ function Header() {
           </div>
 
           {/* Payment Info Bar */}
-          <div className="hidden lg:flex items-center justify-center py-2 border-t border-white/10">
-            <CreditCard className="w-6 h-6" />
-            <span className="ml-2 text-sm text-white/70">
+          <div className="hidden lg:flex items-center justify-center py-2 border-t border-line">
+            <CreditCard className="w-5 h-5 text-muted" />
+            <span className="ml-2 text-sm text-muted">
               Aceptamos todos los medios de pago: Efectivo, Crédito, Débito y
               Mercado Pago
             </span>
@@ -382,7 +418,7 @@ function Header() {
         {/* Mobile Menu Dropdown */}
         <div
           className={`
-            lg:hidden absolute top-full left-0 right-0 bg-gray-900/98 backdrop-blur-xl border-t border-white/10 transition-all duration-300 overflow-hidden
+            lg:hidden absolute top-full left-0 right-0 bg-canvas/98 backdrop-blur-xl border-t border-line transition-all duration-300 overflow-hidden
             ${mobileMenuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"}
           `}
           // Keep the collapsed menu out of the tab order (React 18 needs a string for inert)
@@ -397,9 +433,9 @@ function Header() {
                   placeholder="Buscar productos..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/50 focus:outline-none focus:bg-white/20 focus:border-yellow-400"
+                  className="w-full pl-10 pr-4 py-3 bg-surface border border-line rounded-lg text-fg placeholder-muted focus:outline-none focus:border-accent"
                 />
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted">
                   <Search className="w-5 h-5" />
                 </span>
               </div>
@@ -434,7 +470,7 @@ function Header() {
               Contacto
             </NavItem>
 
-            <div className="border-t border-white/10 my-2" />
+            <div className="border-t border-line my-2" />
 
             {isLoggedIn ? (
               <>
@@ -451,8 +487,8 @@ function Header() {
                 </NavButton>
                 {isAdmin && (
                   <>
-                    <div className="border-t border-white/10 my-2" />
-                    <div className="px-4 py-2 text-xs font-semibold text-white/30 uppercase tracking-wider">
+                    <div className="border-t border-line my-2" />
+                    <div className="px-4 py-2 text-xs font-semibold text-muted uppercase tracking-wider">
                       Panel Admin
                     </div>
                     <NavItem

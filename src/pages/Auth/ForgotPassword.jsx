@@ -49,34 +49,35 @@ function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 pt-20 lg:pt-36 pb-12 flex items-center justify-center px-4">
-      <div className="fixed inset-0 bg-gradient-to-b from-gray-950/90 via-gray-950/95 to-gray-950/90" />
+    <div className="min-h-screen bg-canvas pt-20 lg:pt-36 pb-12 flex items-center justify-center px-4">
+      <div className="fixed inset-0 bg-canvas/90" />
 
       <div className="relative w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-white">
+          <h1 className="text-3xl font-bold text-fg">
             Recuperar contraseña
           </h1>
-          <p className="text-white/50 mt-2">
+          <div className="w-12 h-1 bg-accent mx-auto mt-3 rounded-full" aria-hidden="true" />
+          <p className="text-muted mt-2">
             Ingresá tu email y te enviamos un link para restablecerla
           </p>
         </div>
 
-        <div className="bg-gray-900/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl">
+        <div className="bg-surface border border-line rounded-xl p-8">
           {successMessage ? (
             <div className="space-y-6 text-center">
-              <div className="mx-auto w-14 h-14 rounded-full bg-yellow-500/10 flex items-center justify-center text-yellow-400">
+              <div className="mx-auto w-14 h-14 rounded-full bg-accent/10 flex items-center justify-center text-accent">
                 <Mail className="w-7 h-7" />
               </div>
-              <p className="text-white/80" role="status">
+              <p className="text-fg" role="status">
                 {successMessage}
               </p>
-              <p className="text-white/40 text-sm">
+              <p className="text-muted text-sm">
                 Revisá también la carpeta de spam. El link vence en 15 minutos.
               </p>
               <Link
                 to="/login"
-                className="block w-full py-3.5 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold rounded-xl transition-all duration-200"
+                className="block w-full py-3.5 bg-accent hover:bg-accent-hover text-on-accent font-semibold rounded-lg transition-colors duration-200"
               >
                 Volver a iniciar sesión
               </Link>
@@ -86,7 +87,7 @@ function ForgotPassword() {
               <div>
                 <label
                   htmlFor="forgot-email"
-                  className="block text-white/70 text-sm mb-2"
+                  className="block text-muted text-sm mb-2"
                 >
                   Email
                 </label>
@@ -102,11 +103,11 @@ function ForgotPassword() {
                     }}
                     placeholder="tu@email.com"
                     autoComplete="email"
-                    className={`w-full px-4 py-3 bg-gray-800/50 border rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-yellow-500/50 focus:bg-gray-800 transition-colors ${
-                      error ? "border-red-500" : "border-white/10"
+                    className={`w-full px-4 py-3 bg-raised border rounded-lg text-fg placeholder-muted focus:outline-none focus:border-accent transition-colors ${
+                      error ? "border-red-500" : "border-line"
                     }`}
                   />
-                  <div className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30">
+                  <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted">
                     <Mail className="w-5 h-5" />
                   </div>
                 </div>
@@ -120,7 +121,7 @@ function ForgotPassword() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3.5 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-yellow-500/25 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-accent hover:bg-accent-hover text-on-accent font-semibold rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isLoading ? (
                   <>
@@ -138,7 +139,7 @@ function ForgotPassword() {
         <div className="text-center mt-6">
           <Link
             to="/login"
-            className="text-white/40 hover:text-white/60 text-sm transition-colors inline-flex items-center gap-2"
+            className="text-muted hover:text-muted text-sm transition-colors inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             Volver a iniciar sesión

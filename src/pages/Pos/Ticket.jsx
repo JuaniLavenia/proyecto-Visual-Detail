@@ -120,21 +120,21 @@ export default function Ticket({ venta, sucursal, telefono, numeroPedido, onNewS
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="min-h-12 px-4 rounded-xl flex items-center justify-center font-semibold bg-green-600 hover:bg-green-500 text-white"
+          className="min-h-12 px-4 rounded-lg flex items-center justify-center font-semibold bg-green-700 hover:bg-green-600 text-white"
         >
           Enviar por WhatsApp
         </a>
         <button
           type="button"
           onClick={() => window.print()}
-          className="min-h-12 px-4 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20 text-white"
+          className="min-h-12 px-4 rounded-lg bg-raised hover:bg-line border border-line-strong text-fg"
         >
           Imprimir
         </button>
         <button
           type="button"
           onClick={onNewSale}
-          className="min-h-12 px-4 rounded-xl font-semibold bg-blue-600 hover:bg-blue-500 text-white"
+          className="min-h-12 px-4 rounded-lg font-semibold bg-accent hover:bg-accent-hover text-on-accent"
         >
           {doneLabel}
         </button>

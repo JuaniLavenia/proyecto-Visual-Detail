@@ -35,16 +35,16 @@ function CheckoutDeliveryField({
 
   return (
     <fieldset className="mt-3 min-w-0" disabled={disabled}>
-      <legend className="text-white/70 text-sm mb-2">¿Cómo lo recibís?</legend>
+      <legend className="text-muted text-sm mb-2">¿Cómo lo recibís?</legend>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {OPTIONS.map((option) => (
           <label
             key={option}
-            className={`min-h-11 px-3 py-2 flex items-center gap-2 rounded-xl border cursor-pointer text-sm ${
+            className={`min-h-11 px-3 py-2 flex items-center gap-2 rounded-lg border cursor-pointer text-sm ${
               tipoEntrega === option
-                ? "border-yellow-500/60 bg-yellow-500/10 text-white"
-                : "border-white/10 bg-gray-800/30 text-white/70 hover:bg-gray-800/50"
+                ? "border-fg bg-raised text-fg"
+                : "border-line bg-surface text-muted hover:bg-raised"
             }`}
           >
             <input
@@ -53,7 +53,7 @@ function CheckoutDeliveryField({
               value={option}
               checked={tipoEntrega === option}
               onChange={() => onTipoChange(option)}
-              className="w-4 h-4 accent-yellow-500"
+              className="w-4 h-4 accent-accent"
             />
             {DELIVERY_TYPES[option]}
           </label>
@@ -62,11 +62,11 @@ function CheckoutDeliveryField({
 
       {tipoEntrega === "envio" && (
         <div className="mt-3">
-          <p className="text-yellow-400/90 text-xs mb-3">{SHIPPING_TO_AGREE}</p>
+          <p className="text-muted text-xs mb-3">{SHIPPING_TO_AGREE}</p>
 
           {checking ? (
-            <div className="p-3 bg-gray-800/30 rounded-xl">
-              <p className="text-white/50 text-sm">Verificando tu dirección...</p>
+            <div className="p-3 bg-raised rounded-lg">
+              <p className="text-muted text-sm">Verificando tu dirección...</p>
             </div>
           ) : showForm ? (
             <div>
@@ -75,7 +75,7 @@ function CheckoutDeliveryField({
                   <button
                     type="button"
                     onClick={onCancelEdit}
-                    className="text-white/50 hover:text-white text-xs"
+                    className="text-muted hover:text-fg text-xs"
                   >
                     Usar {formatAddress(storedAddress)}
                   </button>
@@ -94,23 +94,23 @@ function CheckoutDeliveryField({
                   {serverError}
                 </p>
               ) : (
-                <p className="text-white/40 text-xs mt-2">
+                <p className="text-muted text-xs mt-2">
                   Queda guardada en tu perfil para tus próximos pedidos.
                 </p>
               )}
             </div>
           ) : (
-            <div className="p-3 bg-gray-800/30 rounded-xl flex items-center justify-between gap-3">
-              <p className="text-white/70 text-sm min-w-0">
+            <div className="p-3 bg-raised rounded-lg flex items-center justify-between gap-3">
+              <p className="text-muted text-sm min-w-0">
                 Lo enviamos a{" "}
-                <span className="text-white font-medium break-words">
+                <span className="text-fg font-medium break-words">
                   {formatAddress(storedAddress)}
                 </span>
               </p>
               <button
                 type="button"
                 onClick={onEdit}
-                className="text-yellow-400 hover:text-yellow-300 text-sm font-medium shrink-0"
+                className="text-muted hover:text-fg underline text-sm font-medium shrink-0"
               >
                 Cambiar
               </button>

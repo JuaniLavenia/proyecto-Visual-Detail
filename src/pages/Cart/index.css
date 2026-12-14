@@ -1,9 +1,1 @@
-/* Cart page specific overrides - mostly handled by Tailwind in JSX */
-/* Keep this minimal since most styles are inline with Tailwind classes */
-
-@media (max-width: 640px) {
-  /* Ensure scrollable modal items on small screens */
-  .cart-modal-scroll {
-    max-height: 40vh;
-  }
-}
+/* Cart page: styles handled by Tailwind in JSX */

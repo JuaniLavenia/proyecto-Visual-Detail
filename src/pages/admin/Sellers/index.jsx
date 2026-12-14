@@ -8,8 +8,8 @@ import { toast } from "../../../components/common/SimpleDialog";
 
 const PIN_PATTERN = /^\d{4,6}$/;
 const INPUT_CLASS =
-  "w-full min-h-12 px-4 rounded-xl bg-gray-800 border border-white/30 text-white focus-visible:outline-3 focus-visible:outline-blue-400";
-const BUTTON_CLASS = "min-h-12 px-4 rounded-xl font-medium disabled:opacity-50";
+  "w-full min-h-12 px-4 rounded-lg bg-raised border border-line-strong text-fg focus-visible:outline-3 focus-visible:outline-accent";
+const BUTTON_CLASS = "min-h-12 px-4 rounded-lg font-medium disabled:opacity-50";
 
 const isLocked = (seller) => seller.bloqueadoHasta && new Date(seller.bloqueadoHasta) > new Date();
 
@@ -79,7 +79,7 @@ function SellerDialog({ seller, open, onClose, onSaved }) {
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={onClose}
-      className="m-auto p-0 rounded-2xl border border-white/10 bg-gray-900 text-white max-w-md w-full shadow-2xl backdrop:bg-black/70"
+      className="m-auto p-0 rounded-xl border border-line bg-surface text-fg max-w-md w-full shadow-2xl backdrop:bg-black/70"
     >
       <form onSubmit={handleSubmit} noValidate className="p-6 space-y-5">
         <h1 id={titleId} className="text-xl font-bold">
@@ -87,7 +87,7 @@ function SellerDialog({ seller, open, onClose, onSaved }) {
         </h1>
 
         <div className="space-y-1">
-          <label htmlFor={`${titleId}-nombre`} className="block text-white/80">
+          <label htmlFor={`${titleId}-nombre`} className="block text-fg">
             Nombre <span aria-hidden="true">*</span>
           </label>
           <input
@@ -109,7 +109,7 @@ function SellerDialog({ seller, open, onClose, onSaved }) {
         </div>
 
         <div className="space-y-1">
-          <label htmlFor={`${titleId}-pin`} className="block text-white/80">
+          <label htmlFor={`${titleId}-pin`} className="block text-fg">
             {isEdit ? "PIN nuevo (opcional, 4 a 6 números)" : "PIN (4 a 6 números)"}
             {!isEdit && <span aria-hidden="true"> *</span>}
           </label>
@@ -129,7 +129,7 @@ function SellerDialog({ seller, open, onClose, onSaved }) {
             aria-describedby={`${titleId}-pin-help ${titleId}-pin-error`}
             className={INPUT_CLASS}
           />
-          <p id={`${titleId}-pin-help`} className="text-sm text-white/60">
+          <p id={`${titleId}-pin-help`} className="text-sm text-muted">
             {isEdit
               ? "Dejalo vacío para no cambiarlo. Un PIN nuevo también lo desbloquea."
               : "El vendedor lo usa para entrar al modo venta."}
@@ -147,14 +147,14 @@ function SellerDialog({ seller, open, onClose, onSaved }) {
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            className={`${BUTTON_CLASS} flex-1 bg-white/10 border border-white/20 hover:bg-white/20`}
+            className={`${BUTTON_CLASS} flex-1 bg-raised border border-line-strong hover:bg-line`}
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={saving}
-            className={`${BUTTON_CLASS} flex-1 font-semibold bg-blue-600 hover:bg-blue-500`}
+            className={`${BUTTON_CLASS} flex-1 font-semibold bg-accent hover:bg-accent-hover text-on-accent`}
           >
             {saving ? "Guardando..." : isEdit ? "Guardar cambios" : "Crear vendedor"}
           </button>
@@ -237,21 +237,21 @@ export default function AdminSellers() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 pt-20 lg:pt-24 pb-12 text-white">
+    <div className="min-h-screen bg-canvas pt-20 lg:pt-24 pb-12 text-fg">
       {/* Same title band as the other admin screens (clears the fixed header) */}
-      <div className="bg-gradient-to-b from-gray-900 to-gray-950 border-b border-white/5">
+      <div className="bg-surface border-b border-line">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <Link
               to="/adm/dashboard"
               aria-label="Volver al panel"
-              className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+              className="p-2 text-muted hover:text-fg hover:bg-raised rounded-lg transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <div>
               <h1 className="text-2xl lg:text-3xl font-bold">Vendedores</h1>
-              <p className="text-white/50 mt-1">
+              <p className="text-muted mt-1">
                 Quienes atienden en el local. Eligen su nombre y su PIN al entrar al modo venta.
               </p>
             </div>
@@ -259,7 +259,7 @@ export default function AdminSellers() {
           <button
             type="button"
             onClick={() => setDialog({ open: true, seller: null })}
-            className={`${BUTTON_CLASS} bg-blue-600 hover:bg-blue-500 font-semibold`}
+            className={`${BUTTON_CLASS} bg-accent hover:bg-accent-hover text-on-accent font-semibold`}
           >
             Nuevo vendedor
           </button>
@@ -268,17 +268,17 @@ export default function AdminSellers() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
-        {loading && <p className="text-white/70">Cargando...</p>}
+        {loading && <p className="text-muted">Cargando...</p>}
         {!loading && loadError && (
           <div role="alert">
             <p className="text-red-400 mb-3">{loadError}</p>
-            <button type="button" onClick={load} className={`${BUTTON_CLASS} bg-white/10 border border-white/20`}>
+            <button type="button" onClick={load} className={`${BUTTON_CLASS} bg-raised border border-line-strong`}>
               Reintentar
             </button>
           </div>
         )}
         {!loading && !loadError && sellers.length === 0 && (
-          <p className="text-white/70">Todavía no hay vendedores.</p>
+          <p className="text-muted">Todavía no hay vendedores.</p>
         )}
         {!loading && !loadError && sellers.length > 0 && (
           <ul className="space-y-3">
@@ -288,18 +288,18 @@ export default function AdminSellers() {
               return (
                 <li
                   key={seller._id}
-                  className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-gray-900/50 border border-white/5"
+                  className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-surface border border-line"
                 >
                   <div>
-                    <p className={`text-lg font-semibold ${seller.activo ? "" : "text-white/50"}`}>
+                    <p className={`text-lg font-semibold ${seller.activo ? "" : "text-muted"}`}>
                       {seller.nombre}
                       {isMine && (
-                        <span className="ml-2 align-middle text-sm font-medium px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-200">
+                        <span className="ml-2 align-middle text-sm font-medium px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400">
                           Sos vos
                         </span>
                       )}
                     </p>
-                    <p className="text-sm text-white/60">
+                    <p className="text-sm text-muted">
                       {seller.activo ? "Activo" : "Desactivado"}
                       {isLocked(seller) && ` · PIN bloqueado hasta las ${formatTime(seller.bloqueadoHasta)}`}
                       {isOthers && " · Vinculado a otro usuario del admin"}
@@ -312,7 +312,7 @@ export default function AdminSellers() {
                         type="button"
                         onClick={() => toggleMine(seller, isMine)}
                         disabled={busyId === seller._id}
-                        className={`${BUTTON_CLASS} bg-white/10 border border-white/20 hover:bg-white/20`}
+                        className={`${BUTTON_CLASS} bg-raised border border-line-strong hover:bg-line`}
                       >
                         {isMine ? "No soy yo" : "Soy yo"}
                       </button>
@@ -320,7 +320,7 @@ export default function AdminSellers() {
                     <button
                       type="button"
                       onClick={() => setDialog({ open: true, seller })}
-                      className={`${BUTTON_CLASS} bg-white/10 border border-white/20 hover:bg-white/20`}
+                      className={`${BUTTON_CLASS} bg-raised border border-line-strong hover:bg-line`}
                     >
                       {isLocked(seller) ? "Editar / desbloquear" : "Editar"}
                     </button>
@@ -328,7 +328,7 @@ export default function AdminSellers() {
                       type="button"
                       onClick={() => toggleActive(seller)}
                       disabled={busyId === seller._id}
-                      className={`${BUTTON_CLASS} bg-white/10 border border-white/20 hover:bg-white/20`}
+                      className={`${BUTTON_CLASS} bg-raised border border-line-strong hover:bg-line`}
                     >
                       {seller.activo ? "Desactivar" : "Activar"}
                     </button>

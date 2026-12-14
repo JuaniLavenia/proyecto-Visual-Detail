@@ -13,11 +13,11 @@ const BASE_BUTTON =
   "inline-flex items-center justify-center gap-2 rounded-lg border text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
 
 const TONES = {
-  neutral: "border-white/10 text-white/70 hover:bg-white/10 hover:text-white",
-  warning: "border-orange-500/30 text-orange-400 hover:bg-orange-500/10",
-  success: "border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10",
+  neutral: "border-line text-muted hover:bg-raised hover:text-fg",
+  warning: "border-amber-500/30 text-amber-400 hover:bg-amber-500/10",
+  success: "border-green-500/30 text-green-400 hover:bg-green-500/10",
   danger: "border-red-500/30 text-red-400 hover:bg-red-500/10",
-  accent: "border-yellow-500/30 text-yellow-400 hover:bg-yellow-500/10",
+  accent: "border-line-strong text-fg hover:bg-raised",
 };
 
 // compact: icon-only buttons (desktop table); otherwise labelled (mobile

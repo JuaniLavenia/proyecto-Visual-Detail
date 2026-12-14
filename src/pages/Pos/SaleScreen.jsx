@@ -14,7 +14,7 @@ import ClientPicker from "./ClientPicker";
 import Ticket from "./Ticket";
 
 const QTY_BUTTON =
-  "min-w-12 min-h-12 rounded-xl text-xl font-bold bg-white/10 border border-white/20 hover:bg-white/20 disabled:opacity-40";
+  "min-w-12 min-h-12 rounded-lg text-xl font-bold bg-raised border border-line-strong hover:bg-line disabled:opacity-40";
 
 /**
  * Sales screen: search the catalog, build the ticket, choose the payment
@@ -224,7 +224,7 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected, on
           Productos
         </h2>
         <search>
-          <label htmlFor={searchId} className="block text-white/70 mb-1">
+          <label htmlFor={searchId} className="block text-muted mb-1">
             Buscar por nombre
           </label>
           <input
@@ -247,10 +247,10 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected, on
               }
             }}
             aria-describedby={`${searchId}-status`}
-            className="w-full min-h-14 px-4 text-lg rounded-xl bg-gray-800 border border-white/30 focus-visible:outline-3 focus-visible:outline-blue-400"
+            className="w-full min-h-14 px-4 text-lg rounded-lg bg-raised border border-line-strong focus-visible:outline-3 focus-visible:outline-accent"
           />
         </search>
-        <p id={`${searchId}-status`} role="status" className="min-h-6 mt-2 text-sm text-white/60">
+        <p id={`${searchId}-status`} role="status" className="min-h-6 mt-2 text-sm text-muted">
           {loading
             ? "Cargando productos..."
             : query.trim()
@@ -260,7 +260,7 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected, on
         {catalogError && (
           <div role="alert" className="mt-2">
             <p className="text-red-400">{catalogError}</p>
-            <button type="button" onClick={loadCatalog} className="mt-2 min-h-12 px-4 rounded-xl bg-white/10 border border-white/20">
+            <button type="button" onClick={loadCatalog} className="mt-2 min-h-12 px-4 rounded-lg bg-raised border border-line-strong">
               Reintentar
             </button>
           </div>
@@ -272,11 +272,11 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected, on
                 type="button"
                 onClick={() => addProduct(product)}
                 disabled={product.stock <= 0}
-                className="w-full min-h-14 px-4 py-2 flex items-center justify-between gap-3 text-left rounded-xl bg-gray-900 border border-white/10 hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full min-h-14 px-4 py-2 flex items-center justify-between gap-3 text-left rounded-lg bg-surface border border-line hover:bg-line disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <span>
                   <span className="block font-medium">{product.name}</span>
-                  <span className="block text-sm text-white/60">
+                  <span className="block text-sm text-muted">
                     {product.capacity ? `${product.capacity} · ` : ""}
                     {product.stock > 0 ? `Stock: ${product.stock}` : "Sin stock"}
                   </span>
@@ -289,7 +289,7 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected, on
       </section>
 
       {/* Current sale */}
-      <section aria-labelledby={`${searchId}-sale`} className="lg:sticky lg:top-4 self-start rounded-2xl bg-gray-900 border border-white/10 p-4">
+      <section aria-labelledby={`${searchId}-sale`} className="lg:sticky lg:top-4 self-start rounded-xl bg-surface border border-line p-4">
         <h2 id={`${searchId}-sale`} className="text-xl font-semibold mb-3">
           Venta actual
         </h2>
@@ -300,16 +300,16 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected, on
           onSellerRejected={onSellerRejected}
         />
         {lines.length === 0 ? (
-          <p className="text-white/60">Todavía no agregaste productos.</p>
+          <p className="text-muted">Todavía no agregaste productos.</p>
         ) : (
           <ul className="space-y-3">
             {lines.map((line) => {
               const max = stockById.get(line._id) ?? line.cantidad;
               return (
-                <li key={line._id} className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <li key={line._id} className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
                   <div className="min-w-0">
                     <p className="font-medium">{line.name}</p>
-                    <p className="text-sm text-white/60">
+                    <p className="text-sm text-muted">
                       {formatPrice(priceOf(line))} c/u · {formatPrice(priceOf(line) * line.cantidad)}
                     </p>
                   </div>
@@ -337,7 +337,7 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected, on
                     <button
                       type="button"
                       onClick={() => removeLine(line._id)}
-                      className="min-h-12 px-3 rounded-xl text-red-300 hover:bg-red-500/10"
+                      className="min-h-12 px-3 rounded-lg text-red-400 hover:bg-red-500/10"
                     >
                       Quitar
                     </button>
@@ -349,10 +349,10 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected, on
         )}
 
         <fieldset className="mt-5">
-          <legend className="text-white/80 mb-2">Entrega</legend>
+          <legend className="text-fg mb-2">Entrega</legend>
           <label
-            className={`min-h-12 px-3 flex items-center gap-3 rounded-xl border cursor-pointer ${
-              paraEnviar ? "border-blue-400 bg-blue-500/10" : "border-white/20 bg-white/5"
+            className={`min-h-12 px-3 flex items-center gap-3 rounded-lg border cursor-pointer ${
+              paraEnviar ? "border-accent bg-accent/10" : "border-line-strong bg-raised"
             }`}
           >
             <input
@@ -364,7 +364,7 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected, on
             />
             <span>
               Para enviar
-              <span className="block text-sm text-white/60">
+              <span className="block text-sm text-muted">
                 {paraEnviar ? "Queda en Envíos pendientes hasta que se entregue" : "Si no, se lo lleva ahora"}
               </span>
             </span>
@@ -382,7 +382,7 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected, on
                   onSubmit={() => document.getElementById(`${deliveryId}-costo`)?.focus()}
                 />
                 <div>
-                  <label htmlFor={`${deliveryId}-costo`} className="block text-white/70 mb-1">
+                  <label htmlFor={`${deliveryId}-costo`} className="block text-muted mb-1">
                     Costo de envío (opcional)
                   </label>
                   <input
@@ -398,9 +398,9 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected, on
                     placeholder="Ej: 1500"
                     aria-invalid={shipping.error ? "true" : "false"}
                     aria-describedby={`${deliveryId}-costo-help`}
-                    className="w-full min-h-14 px-4 text-lg rounded-xl bg-gray-800 border border-white/30 focus-visible:outline-3 focus-visible:outline-blue-400"
+                    className="w-full min-h-14 px-4 text-lg rounded-lg bg-raised border border-line-strong focus-visible:outline-3 focus-visible:outline-accent"
                   />
-                  <p id={`${deliveryId}-costo-help`} className={shipping.error ? "text-red-400 mt-1" : "text-white/60 text-sm mt-1"}>
+                  <p id={`${deliveryId}-costo-help`} className={shipping.error ? "text-red-400 mt-1" : "text-muted text-sm mt-1"}>
                     {shipping.error || "Si lo dejás vacío, no se cobra envío."}
                   </p>
                 </div>
@@ -410,13 +410,13 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected, on
         </fieldset>
 
         <fieldset className="mt-5">
-          <legend className="text-white/80 mb-2">Medio de pago</legend>
-          <div className="pos-payment grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <legend className="text-fg mb-2">Medio de pago</legend>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {PAYMENT_METHODS.map((method) => (
               <label
                 key={method.value}
-                className={`min-h-12 px-3 flex items-center gap-2 rounded-xl border cursor-pointer ${
-                  medioPago === method.value ? "border-blue-400 bg-blue-500/10" : "border-white/20 bg-white/5"
+                className={`min-h-12 px-3 flex items-center gap-2 rounded-lg border cursor-pointer ${
+                  medioPago === method.value ? "border-accent bg-accent/10" : "border-line-strong bg-raised"
                 }`}
               >
                 <input
@@ -437,7 +437,7 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected, on
         </fieldset>
 
         {paraEnviar && shipping.value > 0 && (
-          <p className="flex justify-between mt-4 text-white/80">
+          <p className="flex justify-between mt-4 text-fg">
             <span>Envío</span>
             <span>{formatPrice(shipping.value)}</span>
           </p>
@@ -450,7 +450,7 @@ export default function SaleScreen({ sellerToken, sucursal, onSellerRejected, on
         <button
           type="submit"
           disabled={submitting}
-          className="w-full min-h-14 mt-2 rounded-xl text-xl font-bold bg-blue-600 hover:bg-blue-500 disabled:opacity-50"
+          className="w-full min-h-14 mt-2 rounded-lg text-xl font-bold bg-accent hover:bg-accent-hover text-on-accent disabled:opacity-50"
         >
           {submitting ? "Registrando..." : `Cobrar ${formatPrice(total)}`}
         </button>

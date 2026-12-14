@@ -15,6 +15,7 @@ import {
 import AddressFields from "../../../components/shared/AddressFields";
 import useAuthStore from "../../../stores/useAuthStore";
 import { LogOut, Pencil, User } from "lucide-react";
+import { Exclamation } from "../../../components/common/Icons";
 
 const userFetcher = (url) => api.get(url).then((res) => res.data.data.usuario);
 
@@ -66,8 +67,8 @@ function validateProfile({ name, phone, address }, storedAddress) {
 }
 
 const InfoRow = ({ label, children }) => (
-  <div className="flex flex-col gap-1 py-3 border-b border-white/5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-    <span className="text-white/50 shrink-0">{label}</span>
+  <div className="flex flex-col gap-1 py-3 border-b border-line sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+    <span className="text-muted shrink-0">{label}</span>
     <div className="min-w-0 sm:text-right">{children}</div>
   </div>
 );
@@ -193,9 +194,9 @@ const PersonalInfoTab = () => {
   if (isLoading) {
     return (
       <div className="space-y-4">
-        <div className="h-12 bg-gray-800/50 rounded-xl animate-pulse" />
-        <div className="h-12 bg-gray-800/50 rounded-xl animate-pulse" />
-        <div className="h-12 bg-gray-800/50 rounded-xl animate-pulse" />
+        <div className="h-12 bg-raised rounded-lg animate-pulse" />
+        <div className="h-12 bg-raised rounded-lg animate-pulse" />
+        <div className="h-12 bg-raised rounded-lg animate-pulse" />
       </div>
     );
   }
@@ -203,11 +204,11 @@ const PersonalInfoTab = () => {
   if (error) {
     return (
       <div className="text-center py-12">
-        <div className="text-5xl mb-4">⚠️</div>
-        <h3 className="text-lg font-semibold text-white mb-2">{error}</h3>
+        <div className="flex justify-center mb-4 text-muted"><Exclamation width="48px" height="48px" strokeWidth="1.5" /></div>
+        <h3 className="text-lg font-semibold text-fg mb-2">{error}</h3>
         <button
           onClick={fetchUserInfo}
-          className="mt-4 px-6 py-2 bg-yellow-500 text-gray-900 font-semibold rounded-lg hover:bg-yellow-400"
+          className="mt-4 px-6 py-2 min-h-11 bg-accent text-on-accent font-semibold rounded-lg hover:bg-accent-hover"
         >
           Reintentar
         </button>
@@ -218,8 +219,13 @@ const PersonalInfoTab = () => {
   if (!userInfo) {
     return (
       <div className="text-center py-12">
-        <div className="text-5xl mb-4">👤</div>
-        <h3 className="text-lg font-semibold text-white mb-2">
+        <div
+          className="w-16 h-16 mx-auto mb-4 bg-accent/10 rounded-full flex items-center justify-center text-accent"
+          aria-hidden="true"
+        >
+          <User className="w-8 h-8" />
+        </div>
+        <h3 className="text-lg font-semibold text-fg mb-2">
           Cargando información...
         </h3>
       </div>
@@ -227,34 +233,35 @@ const PersonalInfoTab = () => {
   }
 
   const inputClass = (hasError) =>
-    `w-full min-w-0 px-4 py-2.5 bg-gray-800/50 border rounded-xl text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-yellow-500/50 disabled:opacity-50 ${
-      hasError ? "border-red-500/50" : "border-white/10"
+    `w-full min-w-0 px-4 py-2.5 bg-raised border rounded-lg text-fg placeholder-muted focus:outline-none focus:border-accent disabled:opacity-50 ${
+      hasError ? "border-red-500/50" : "border-line"
     }`;
 
   return (
     <div className="space-y-6">
-      <h2 className="text-xl font-semibold text-white mb-6">
+      <h2 className="text-xl font-semibold text-fg mb-6">
         Información Personal
+        <span className="block mt-2 w-10 h-0.5 bg-accent rounded-full" aria-hidden="true" />
       </h2>
 
       {/* User Info Card */}
-      <div className="bg-gray-800/30 border border-white/5 rounded-xl p-4 sm:p-6">
+      <div className="bg-surface border border-line rounded-xl p-4 sm:p-6">
         <div className="flex items-center gap-4 mb-6">
-          <div className="w-16 h-16 shrink-0 bg-yellow-500/20 rounded-full flex items-center justify-center text-yellow-400">
+          <div className="w-16 h-16 shrink-0 bg-accent/10 rounded-full flex items-center justify-center text-accent">
             <User className="w-8 h-8" />
           </div>
           <div className="min-w-0">
-            <h3 className="text-white font-semibold text-lg truncate">
+            <h3 className="text-fg font-semibold text-lg truncate">
               {userInfo.name || userInfo.email}
             </h3>
-            <p className="text-white/50 text-sm">Usuario registrado</p>
+            <p className="text-muted text-sm">Usuario registrado</p>
           </div>
         </div>
 
         <div className="space-y-4">
           <InfoRow label="Email">
-            <p className="text-white font-medium break-all">{userInfo.email}</p>
-            <p className="text-white/40 text-xs mt-1">{EMAIL_NOTE}</p>
+            <p className="text-fg font-medium break-all">{userInfo.email}</p>
+            <p className="text-muted text-xs mt-1">{EMAIL_NOTE}</p>
           </InfoRow>
 
           {editing ? (
@@ -262,7 +269,7 @@ const PersonalInfoTab = () => {
               <div className="min-w-0">
                 <label
                   htmlFor="profile-name"
-                  className="block text-white/70 text-sm mb-1"
+                  className="block text-muted text-sm mb-1"
                 >
                   Nombre
                 </label>
@@ -293,7 +300,7 @@ const PersonalInfoTab = () => {
               <div className="min-w-0">
                 <label
                   htmlFor="profile-phone"
-                  className="block text-white/70 text-sm mb-1"
+                  className="block text-muted text-sm mb-1"
                 >
                   Teléfono
                 </label>
@@ -324,7 +331,7 @@ const PersonalInfoTab = () => {
                 ) : (
                   <p
                     id="profile-phone-help"
-                    className="text-white/40 text-xs mt-1"
+                    className="text-muted text-xs mt-1"
                   >
                     Dejalo vacío para quitarlo.
                   </p>
@@ -332,7 +339,7 @@ const PersonalInfoTab = () => {
               </div>
 
               <fieldset className="min-w-0">
-                <legend className="text-white/70 text-sm mb-2">
+                <legend className="text-muted text-sm mb-2">
                   Dirección de envío
                 </legend>
                 <AddressFields
@@ -348,7 +355,7 @@ const PersonalInfoTab = () => {
                     {fieldErrors.direccion}
                   </p>
                 ) : (
-                  <p className="text-white/40 text-xs mt-1">
+                  <p className="text-muted text-xs mt-1">
                     La usamos cuando elegís envío a domicilio. Dejala vacía para
                     quitarla.
                   </p>
@@ -360,14 +367,14 @@ const PersonalInfoTab = () => {
                   type="button"
                   onClick={cancelEditing}
                   disabled={saving}
-                  className="px-6 py-2.5 rounded-xl bg-white/5 text-white/80 hover:bg-white/10 font-medium transition-colors disabled:opacity-50"
+                  className="px-6 py-2.5 min-h-11 rounded-lg bg-raised hover:bg-line border border-line-strong text-fg font-medium transition-colors disabled:opacity-50"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2.5 rounded-xl bg-yellow-500 text-gray-900 font-semibold hover:bg-yellow-400 transition-colors disabled:opacity-50"
+                  className="px-6 py-2.5 min-h-11 rounded-lg bg-accent text-on-accent font-semibold hover:bg-accent-hover transition-colors disabled:opacity-50"
                 >
                   {saving ? "Guardando..." : "Guardar"}
                 </button>
@@ -377,7 +384,7 @@ const PersonalInfoTab = () => {
             <>
               <InfoRow label="Nombre">
                 <p
-                  className={`break-words ${userInfo.name ? "text-white font-medium" : "text-white/40"}`}
+                  className={`break-words ${userInfo.name ? "text-fg font-medium" : "text-muted"}`}
                 >
                   {userInfo.name || "No cargado"}
                 </p>
@@ -385,7 +392,7 @@ const PersonalInfoTab = () => {
 
               <InfoRow label="Teléfono">
                 <p
-                  className={`break-all ${userInfo.phone ? "text-white font-medium" : "text-white/40"}`}
+                  className={`break-all ${userInfo.phone ? "text-fg font-medium" : "text-muted"}`}
                 >
                   {userInfo.phone || "No cargado"}
                 </p>
@@ -393,7 +400,7 @@ const PersonalInfoTab = () => {
 
               <InfoRow label="Dirección de envío">
                 <p
-                  className={`break-words ${userInfo.direccion ? "text-white font-medium" : "text-white/40"}`}
+                  className={`break-words ${userInfo.direccion ? "text-fg font-medium" : "text-muted"}`}
                 >
                   {formatAddress(userInfo.direccion) || "No cargada"}
                 </p>
@@ -403,7 +410,7 @@ const PersonalInfoTab = () => {
                 <button
                   type="button"
                   onClick={startEditing}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-yellow-500/10 text-yellow-400 hover:bg-yellow-500/20 font-medium transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 min-h-11 rounded-lg bg-raised hover:bg-line border border-line-strong text-fg font-medium transition-colors"
                 >
                   <Pencil className="w-4 h-4" />
                   Editar
@@ -414,7 +421,7 @@ const PersonalInfoTab = () => {
 
           {userInfo.role === "admin" && (
             <InfoRow label="Rol">
-              <span className="text-white/50 text-sm font-mono">
+              <span className="text-muted text-sm font-mono">
                 Administrador
               </span>
             </InfoRow>
@@ -423,12 +430,12 @@ const PersonalInfoTab = () => {
       </div>
 
       {/* Account Actions */}
-      <div className="bg-gray-800/30 border border-white/5 rounded-xl p-4 sm:p-6">
-        <h3 className="text-lg text-white font-semibold mb-4">Cuenta</h3>
+      <div className="bg-surface border border-line rounded-xl p-4 sm:p-6">
+        <h3 className="text-lg text-fg font-semibold mb-4">Cuenta</h3>
 
         <button
           onClick={logoutWithApi}
-          className="w-full py-3 px-4 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-xl font-medium transition-colors flex items-center justify-center gap-2"
+          className="w-full py-3 px-4 min-h-11 bg-raised hover:bg-line border border-line-strong text-fg rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
         >
           <LogOut className="w-5 h-5" />
           Cerrar Sesión

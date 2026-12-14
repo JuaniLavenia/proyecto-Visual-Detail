@@ -61,7 +61,7 @@ export function SimpleDialog({
   const typeStyles = {
     info: 'border-blue-500 bg-blue-500/10',
     success: 'border-green-500 bg-green-500/10',
-    warning: 'border-yellow-500 bg-yellow-500/10',
+    warning: 'border-accent bg-accent/10',
     danger: 'border-red-500 bg-red-500/10',
   };
 
@@ -77,7 +77,7 @@ export function SimpleDialog({
       id="simple-dialog"
       className={`
         m-auto p-0 rounded-2xl border-2 backdrop:bg-black/70
-        bg-gray-900 border-white/10 text-white
+        bg-surface border-line text-white
         max-w-md w-full shadow-2xl
         ${typeStyles[type]}
       `}
@@ -93,7 +93,7 @@ export function SimpleDialog({
             w-12 h-12 rounded-full flex items-center justify-center text-xl
             ${type === 'info' ? 'bg-blue-500/20 text-blue-400' : ''}
             ${type === 'success' ? 'bg-green-500/20 text-green-400' : ''}
-            ${type === 'warning' ? 'bg-yellow-500/20 text-yellow-400' : ''}
+            ${type === 'warning' ? 'bg-accent/20 text-accent' : ''}
             ${type === 'danger' ? 'bg-red-500/20 text-red-400' : ''}
           `}>
             {typeIcons[type]}
@@ -103,7 +103,7 @@ export function SimpleDialog({
 
         {/* Message */}
         {message && (
-          <p className="text-white/70 mb-6">{message}</p>
+          <p className="text-muted mb-6">{message}</p>
         )}
 
         {/* Actions */}
@@ -112,7 +112,7 @@ export function SimpleDialog({
             <button
               onClick={handleClose}
               disabled={isLoading}
-              className="flex-1 px-4 py-3 bg-white/10 text-white font-medium rounded-xl border border-white/20 hover:bg-white/20 transition-colors disabled:opacity-50"
+              className="flex-1 px-4 py-3 bg-raised text-white font-medium rounded-xl border border-line-strong hover:bg-line transition-colors disabled:opacity-50"
             >
               {cancelText}
             </button>
@@ -122,15 +122,15 @@ export function SimpleDialog({
             disabled={isLoading}
             className={`
               flex-1 px-4 py-3 font-semibold rounded-xl transition-colors disabled:opacity-50
-              ${type === 'info' ? 'bg-blue-500 hover:bg-blue-400 text-white' : ''}
-              ${type === 'success' ? 'bg-green-500 hover:bg-green-400 text-white' : ''}
-              ${type === 'warning' ? 'bg-yellow-500 hover:bg-yellow-400 text-white' : ''}
-              ${type === 'danger' ? 'bg-red-500 hover:bg-red-400 text-white' : ''}
+              ${type === 'info' ? 'bg-blue-600 hover:bg-blue-500 text-white' : ''}
+              ${type === 'success' ? 'bg-green-700 hover:bg-green-600 text-white' : ''}
+              ${type === 'warning' ? 'bg-accent hover:bg-accent-hover text-on-accent' : ''}
+              ${type === 'danger' ? 'bg-red-600 hover:bg-red-500 text-white' : ''}
             `}
           >
             {isLoading ? (
               <span className="flex items-center justify-center gap-2">
-                <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <span className="w-4 h-4 border-2 border-line-strong border-t-white rounded-full animate-spin" />
                 Cargando...
               </span>
             ) : (
@@ -226,14 +226,14 @@ export function Toast({ message, type = 'info', isVisible, onClose }) {
   if (!isVisible) return null;
 
   const typeStyles = {
-    info: 'bg-blue-500',
-    success: 'bg-green-500',
-    warning: 'bg-yellow-500',
-    danger: 'bg-red-500',
+    info: 'bg-blue-600 text-white',
+    success: 'bg-green-700 text-white',
+    warning: 'bg-accent text-on-accent',
+    danger: 'bg-red-600 text-white',
   };
 
   return (
-    <div className={`fixed bottom-4 right-4 ${typeStyles[type]} text-white px-4 py-2 rounded-lg shadow-lg z-50 animate-fade-in`}>
+    <div className={`fixed bottom-4 right-4 ${typeStyles[type]} px-4 py-2 rounded-lg shadow-lg font-medium z-50 animate-fade-in`}>
       {message}
     </div>
   );
@@ -253,13 +253,13 @@ export function toast(message, type = 'info', duration = 2000) {
   toastEl.id = 'global-toast';
   
   const typeStyles = {
-    info: 'bg-blue-500',
-    success: 'bg-green-500', 
-    warning: 'bg-yellow-500',
-    danger: 'bg-red-500',
+    info: 'bg-blue-600 text-white',
+    success: 'bg-green-700 text-white',
+    warning: 'bg-accent text-on-accent',
+    danger: 'bg-red-600 text-white',
   };
   
-  toastEl.className = `${typeStyles[type]} fixed bottom-4 right-4 text-white px-4 py-2 rounded-lg shadow-lg z-50 transition-opacity duration-300`;
+  toastEl.className = `${typeStyles[type]} fixed bottom-4 right-4 px-4 py-2 rounded-lg shadow-lg font-medium z-50 transition-opacity duration-300`;
   toastEl.textContent = message;
 
   document.body.appendChild(toastEl);

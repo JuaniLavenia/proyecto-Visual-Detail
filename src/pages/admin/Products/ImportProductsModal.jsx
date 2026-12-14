@@ -132,13 +132,13 @@ function ImportProductsModal({ onClose: close, onImported }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-gray-900 border border-white/10 rounded-2xl p-6 shadow-2xl">
+      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-surface border border-line rounded-xl p-6 shadow-2xl">
         <div className="flex items-center justify-between mb-5">
-          <h2 className="text-lg font-semibold text-white">Importar productos desde una planilla</h2>
+          <h2 className="text-lg font-semibold text-fg">Importar productos desde una planilla</h2>
           <button
             onClick={onClose}
             aria-label="Cerrar"
-            className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-full"
+            className="p-2 text-muted hover:text-fg hover:bg-raised rounded-lg"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="white">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -146,21 +146,21 @@ function ImportProductsModal({ onClose: close, onImported }) {
           </button>
         </div>
 
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-gray-800/40 border border-white/5 p-4">
-          <p className="text-white/60 text-sm">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-raised border border-line p-4">
+          <p className="text-muted text-sm">
             Usá la plantilla para no errarle a las columnas. Formatos: .xlsx, .xls o .csv.
           </p>
           <button
             onClick={handleDownloadTemplate}
             disabled={isDownloading}
-            className="px-4 py-2 bg-white/10 text-white text-sm font-medium rounded-lg hover:bg-white/20 transition-colors disabled:opacity-50"
+            className="px-4 py-2 bg-raised text-fg text-sm font-medium rounded-lg hover:bg-line transition-colors disabled:opacity-50"
           >
             {isDownloading ? "Descargando..." : "Descargar plantilla"}
           </button>
         </div>
 
         <div className="mb-5">
-          <label className="block text-white/70 text-sm mb-2" htmlFor="import-file">
+          <label className="block text-muted text-sm mb-2" htmlFor="import-file">
             Planilla
           </label>
           <input
@@ -168,12 +168,12 @@ function ImportProductsModal({ onClose: close, onImported }) {
             type="file"
             accept=".xlsx,.xls,.csv"
             onChange={handleFileChange}
-            className="w-full px-4 py-3 bg-gray-800/50 border border-white/10 rounded-xl text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-yellow-500 file:text-gray-900 hover:file:bg-yellow-400"
+            className="w-full px-4 py-3 bg-raised border border-line rounded-lg text-fg file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-accent file:text-on-accent hover:file:bg-accent-hover"
           />
         </div>
 
         <fieldset className="mb-5">
-          <legend className="block text-white/70 text-sm mb-2">¿Qué querés hacer?</legend>
+          <legend className="block text-muted text-sm mb-2">¿Qué querés hacer?</legend>
           <div className="grid gap-3 sm:grid-cols-2">
             {MODES.map((option) => {
               const selected = mode === option.value;
@@ -181,12 +181,12 @@ function ImportProductsModal({ onClose: close, onImported }) {
               return (
                 <label
                   key={option.value}
-                  className={`cursor-pointer rounded-xl border p-4 transition-colors ${
+                  className={`cursor-pointer rounded-lg border p-4 transition-colors ${
                     selected
                       ? danger
                         ? "border-red-500/60 bg-red-500/10"
-                        : "border-yellow-500/60 bg-yellow-500/10"
-                      : "border-white/10 bg-gray-800/30 hover:border-white/20"
+                        : "border-accent bg-raised"
+                      : "border-line bg-raised hover:border-line-strong"
                   }`}
                 >
                   <input
@@ -197,10 +197,10 @@ function ImportProductsModal({ onClose: close, onImported }) {
                     onChange={() => handleModeChange(option.value)}
                     className="sr-only"
                   />
-                  <span className={`block font-medium ${danger ? "text-red-300" : "text-white"}`}>
+                  <span className={`block font-medium ${danger ? "text-red-400" : "text-fg"}`}>
                     {option.title}
                   </span>
-                  <span className="block text-white/50 text-sm mt-1">{option.description}</span>
+                  <span className="block text-muted text-sm mt-1">{option.description}</span>
                 </label>
               );
             })}
@@ -208,14 +208,14 @@ function ImportProductsModal({ onClose: close, onImported }) {
         </fieldset>
 
         {isReplace && (
-          <div className="mb-5 rounded-xl border border-red-500/40 bg-red-500/10 p-4">
-            <p className="text-red-200 text-sm mb-3">
+          <div className="mb-5 rounded-lg border border-red-500/30 bg-red-500/10 p-4">
+            <p className="text-red-400 text-sm mb-3">
               Se van a borrar <strong>todos</strong> los productos actuales y quedarán solo los de la
               planilla. Si la planilla tiene algún error, no se borra nada. Los pedidos ya hechos no
               se modifican.
             </p>
-            <label className="block text-white/70 text-sm mb-2" htmlFor="import-confirm">
-              Escribí <strong className="text-white">{CONFIRM_WORD}</strong> para confirmar
+            <label className="block text-muted text-sm mb-2" htmlFor="import-confirm">
+              Escribí <strong className="text-fg">{CONFIRM_WORD}</strong> para confirmar
             </label>
             <input
               id="import-confirm"
@@ -223,29 +223,29 @@ function ImportProductsModal({ onClose: close, onImported }) {
               value={confirmText}
               onChange={(e) => setConfirmText(e.target.value)}
               autoComplete="off"
-              className="w-full px-4 py-2 bg-gray-800/50 border border-white/10 rounded-lg text-white"
+              className="w-full px-4 py-2 bg-raised border border-line rounded-lg text-fg"
             />
           </div>
         )}
 
         {rejection && (
-          <div role="alert" className="mb-5 rounded-xl border border-red-500/40 bg-red-500/10 p-4">
-            <p className="text-red-200 font-medium">{rejection.message}</p>
+          <div role="alert" className="mb-5 rounded-lg border border-red-500/30 bg-red-500/10 p-4">
+            <p className="text-red-400 font-medium">{rejection.message}</p>
             {rejection.details.length > 0 && (
               <>
-                <p className="text-white/60 text-sm mt-1 mb-3">
+                <p className="text-muted text-sm mt-1 mb-3">
                   Corregí {rejection.details.length === 1 ? "este problema" : `estos ${rejection.details.length} problemas`} en la planilla y volvé a subirla.
                 </p>
-                <div className="max-h-64 overflow-y-auto rounded-lg border border-white/10">
+                <div className="max-h-64 overflow-y-auto rounded-lg border border-line">
                   <table className="w-full text-sm text-left">
-                    <thead className="sticky top-0 bg-gray-800 text-white/70">
+                    <thead className="sticky top-0 bg-raised text-muted">
                       <tr>
                         <th className="px-3 py-2 font-medium">Fila</th>
                         <th className="px-3 py-2 font-medium">Columna</th>
                         <th className="px-3 py-2 font-medium">Problema</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/5 text-white/80">
+                    <tbody className="divide-y divide-line text-fg">
                       {rejection.details.map((detail, index) => (
                         <tr key={`${detail.row}-${detail.column}-${index}`}>
                           <td className="px-3 py-2 whitespace-nowrap">{detail.row ?? "-"}</td>
@@ -265,17 +265,17 @@ function ImportProductsModal({ onClose: close, onImported }) {
           <button
             onClick={onClose}
             disabled={isUploading}
-            className="flex-1 py-3 bg-white/10 disabled:opacity-50 text-white font-medium rounded-xl hover:bg-white/20 transition-colors"
+            className="flex-1 py-3 bg-raised disabled:opacity-50 text-fg font-medium rounded-lg hover:bg-line transition-colors"
           >
             Cancelar
           </button>
           <button
             onClick={handleUpload}
             disabled={isUploading || !confirmed}
-            className={`flex-1 py-3 font-semibold rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 ${
+            className={`flex-1 py-3 font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 ${
               isReplace
-                ? "bg-red-500 text-white hover:bg-red-400"
-                : "bg-yellow-500 text-gray-900 hover:bg-yellow-400"
+                ? "bg-red-600 text-white hover:bg-red-500"
+                : "bg-accent text-on-accent hover:bg-accent-hover"
             }`}
           >
             {isUploading ? (

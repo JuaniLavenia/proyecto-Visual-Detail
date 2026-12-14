@@ -37,7 +37,7 @@ function BrandCard({ brand }) {
     <Link
       to={`/productos?brand=${encodeURIComponent(brand.slug)}`}
       aria-label={`Ver productos de ${brand.name}`}
-      className="group relative flex flex-col items-center justify-center p-6 bg-gray-900/50 rounded-2xl border border-white/5 hover:border-yellow-400/30 transition-all duration-300 hover:shadow-xl hover:shadow-yellow-400/10"
+      className="group relative flex flex-col items-center justify-center p-6 bg-surface rounded-2xl border border-line hover:border-accent/40 transition-colors duration-300"
     >
       <div className="relative w-32 h-20 mb-3 flex items-center justify-center">
         {brand.image ? (
@@ -47,12 +47,12 @@ function BrandCard({ brand }) {
             className="max-w-full max-h-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300 group-hover:scale-110"
           />
         ) : (
-          <span className="text-white/30 text-xs font-semibold uppercase text-center px-2">
+          <span className="text-muted text-xs font-semibold uppercase text-center px-2">
             {brand.name}
           </span>
         )}
       </div>
-      <span className="text-sm font-semibold text-white/70 group-hover:text-yellow-400 transition-colors">
+      <span className="text-sm font-semibold text-muted group-hover:text-fg transition-colors">
         {brand.name}
       </span>
     </Link>
@@ -63,7 +63,7 @@ function CategoryCard({ category }) {
   return (
     <Link
       to={`/productos?category=${encodeURIComponent(category.slug)}`}
-      className="group relative overflow-hidden rounded-2xl aspect-[4/3] bg-gray-900"
+      className="group relative overflow-hidden rounded-2xl aspect-[4/3] bg-surface"
     >
       {category.image ? (
         <img
@@ -72,19 +72,15 @@ function CategoryCard({ category }) {
           className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
         />
       ) : (
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gray-800 to-gray-900">
-          <span className="text-white/20 text-4xl font-bold uppercase">
-            {category.name?.[0]}
-          </span>
-        </div>
+        <div className="absolute inset-0 bg-raised" />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/40 to-transparent" />
+      <div className="absolute inset-0 bg-canvas/60" />
       <div className="absolute inset-0 flex items-end justify-center pb-6 px-4">
         <div className="text-center">
-          <h3 className="text-xl font-bold text-white mb-1 transform translate-y-0 group-hover:translate-y-0 transition-transform">
+          <h3 className="text-xl font-bold text-fg mb-1">
             {category.name}
           </h3>
-          <span className="inline-block text-sm text-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <span className="inline-block text-sm text-accent font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
             Ver productos →
           </span>
         </div>
@@ -150,17 +146,17 @@ function HomePage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-950 pt-20 lg:pt-24">
+    <div className="min-h-screen bg-canvas pt-20 lg:pt-24">
       {/* Hero Section - Brands Carousel */}
       {brands.length > 0 && (
-        <section className="py-12 lg:py-16 bg-gradient-to-b from-gray-900 to-gray-950">
+        <section className="py-12 lg:py-16 bg-surface">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Section Header */}
             <div className="text-center mb-10">
-              <h2 className="text-2xl lg:text-3xl font-bold text-white mb-2">
+              <h2 className="text-2xl lg:text-3xl font-bold text-fg mb-2">
                 Marcas con las que trabajamos
               </h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-yellow-400 to-yellow-600 mx-auto rounded-full" />
+              <div className="w-16 h-1 bg-accent mx-auto rounded-full" aria-hidden="true" />
             </div>
 
             {/* Brands Swiper */}
@@ -207,15 +203,15 @@ function HomePage() {
 
       {/* Categories Section */}
       {categories.length > 0 && (
-        <section className="py-12 lg:py-16 bg-gray-950">
+        <section className="py-12 lg:py-16 bg-canvas">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Section Header */}
             <div className="text-center mb-10">
-              <h2 className="text-2xl lg:text-3xl font-bold text-white mb-2">
+              <h2 className="text-2xl lg:text-3xl font-bold text-fg mb-2">
                 Categorías
               </h2>
-              <div className="w-24 h-1 bg-gradient-to-r from-yellow-400 to-yellow-600 mx-auto rounded-full" />
-              <p className="mt-3 text-white/60 max-w-2xl mx-auto">
+              <div className="w-16 h-1 bg-accent mx-auto rounded-full" aria-hidden="true" />
+              <p className="mt-3 text-muted max-w-2xl mx-auto">
                 Explora nuestra amplia variedad de productos para el cuidado de tu
                 vehículo
               </p>
@@ -232,25 +228,25 @@ function HomePage() {
       )}
 
       {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-yellow-500/10 via-yellow-600/5 to-yellow-500/10 border-t border-white/5">
+      <section className="py-16 bg-surface border-t border-line">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-2xl lg:text-3xl font-bold text-white mb-4">
+          <h2 className="text-2xl lg:text-3xl font-bold text-fg mb-4">
             ¿No encontrás lo que buscás?
           </h2>
-          <p className="text-white/70 mb-8 max-w-xl mx-auto">
+          <p className="text-muted mb-8 max-w-xl mx-auto">
             Contamos con más productos disponibles. No dudes en contactarnos
             para consultas específicas.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               to="/productos"
-              className="inline-flex items-center justify-center px-8 py-3 bg-yellow-500 hover:bg-yellow-400 text-white hover:text-white font-semibold rounded-full transition-all duration-200 hover:shadow-lg hover:shadow-yellow-500/25"
+              className="inline-flex items-center justify-center px-8 py-3 min-h-11 bg-accent hover:bg-accent-hover text-on-accent font-semibold rounded-lg transition-colors duration-200"
             >
               Ver todos los productos
             </Link>
             <Link
               to="/contactanos"
-              className="inline-flex items-center justify-center px-8 py-3 border-2 border-white/20 hover:border-white/40 text-white font-semibold rounded-full transition-all duration-200"
+              className="inline-flex items-center justify-center px-8 py-3 min-h-11 bg-raised hover:bg-line border border-line-strong text-fg font-semibold rounded-lg transition-colors duration-200"
             >
               Contactános
             </Link>

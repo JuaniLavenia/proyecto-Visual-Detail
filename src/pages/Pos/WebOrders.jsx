@@ -77,7 +77,7 @@ export default function WebOrders({ ordersApi, onApiError, onOrderClosed }) {
   if (!loaded || (orders.length === 0 && !loadError)) return null;
 
   return (
-    <section aria-labelledby={titleId} className="mb-8 rounded-2xl bg-gray-900 border border-amber-400/40 p-4">
+    <section aria-labelledby={titleId} className="mb-8 rounded-xl bg-surface border border-line p-4">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
         <h2 id={titleId} className="text-xl font-semibold">
           Pedidos web para entregar ({orders.length})
@@ -85,7 +85,7 @@ export default function WebOrders({ ordersApi, onApiError, onOrderClosed }) {
         <button
           type="button"
           onClick={load}
-          className="min-h-12 px-4 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20"
+          className="min-h-12 px-4 rounded-lg bg-raised border border-line-strong hover:bg-line"
         >
           Actualizar
         </button>
@@ -101,12 +101,12 @@ export default function WebOrders({ ordersApi, onApiError, onOrderClosed }) {
         {orders.map((order) => {
           const overdue = isOverdue(order.fecha, now);
           return (
-            <li key={order._id} className="rounded-xl bg-gray-800 border border-white/10 p-4 flex flex-col gap-2">
+            <li key={order._id} className="rounded-xl bg-raised border border-line p-4 flex flex-col gap-2">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="text-lg font-semibold">
                   Pedido #{order.numeroPedido} · {order.clienteNombre || "Sin nombre"}
                 </p>
-                <p className={overdue ? "font-semibold text-amber-300" : "text-white/70"}>
+                <p className={overdue ? "font-semibold text-amber-400" : "text-muted"}>
                   {overdue && <span aria-hidden="true">⚠ </span>}
                   Hecho <time dateTime={new Date(order.fecha).toISOString()}>{orderAge(order.fecha, now)}</time>
                   {overdue && <span className="sr-only"> (demorado)</span>}
@@ -115,15 +115,15 @@ export default function WebOrders({ ordersApi, onApiError, onOrderClosed }) {
               <p>
                 <strong className="font-semibold">{deliveryLabel(order.tipoEntrega)}</strong>
                 {order.tipoEntrega === "envio" && order.direccionEnvio && (
-                  <span className="block text-white/80">{formatAddress(order.direccionEnvio)}</span>
+                  <span className="block text-fg">{formatAddress(order.direccionEnvio)}</span>
                 )}
               </p>
               {order.telefono && (
-                <a href={`tel:${order.telefono}`} className="text-blue-300 underline w-fit">
+                <a href={`tel:${order.telefono}`} className="text-fg underline w-fit">
                   {order.telefono}
                 </a>
               )}
-              <ul className="text-white/80">
+              <ul className="text-fg">
                 {order.productos.map((producto, index) => (
                   <li key={index}>
                     {producto.cantidad} x {producto.nombre}
@@ -135,7 +135,7 @@ export default function WebOrders({ ordersApi, onApiError, onOrderClosed }) {
                 <button
                   type="button"
                   onClick={() => setClosing(order)}
-                  className="min-h-12 px-5 rounded-xl font-semibold bg-blue-600 hover:bg-blue-500"
+                  className="min-h-12 px-5 rounded-lg font-semibold bg-accent hover:bg-accent-hover text-on-accent"
                 >
                   Cerrar pedido
                 </button>

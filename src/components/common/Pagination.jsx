@@ -31,7 +31,7 @@ function Pagination({
           onClick={() => onChange(page - 1)}
           disabled={disabled || page === 1}
           aria-label="Página anterior"
-          className="p-2 rounded-lg bg-white/5 text-white/70 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="p-2 rounded-lg bg-raised text-muted hover:bg-line disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
@@ -44,8 +44,8 @@ function Pagination({
             aria-current={page === pageNum ? "page" : undefined}
             className={`w-10 h-10 rounded-lg font-medium transition-colors ${
               page === pageNum
-                ? "bg-yellow-500 text-gray-900"
-                : "bg-white/5 text-white/70 hover:bg-white/10"
+                ? "bg-accent text-on-accent"
+                : "bg-raised text-muted hover:bg-line"
             }`}
           >
             {pageNum}
@@ -56,7 +56,7 @@ function Pagination({
           onClick={() => onChange(page + 1)}
           disabled={disabled || page >= totalPages}
           aria-label="Página siguiente"
-          className="p-2 rounded-lg bg-white/5 text-white/70 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="p-2 rounded-lg bg-raised text-muted hover:bg-line disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           <ChevronRight className="w-5 h-5" />
         </button>

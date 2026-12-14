@@ -35,7 +35,7 @@ function Location() {
 
         <div className="flex flex-col gap-4 p-4 bg-surface border border-line rounded-xl sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4 min-w-0">
-            <div className="w-12 h-12 shrink-0 bg-raised rounded-xl flex items-center justify-center text-muted">
+            <div className="w-12 h-12 shrink-0 bg-accent/10 rounded-xl flex items-center justify-center text-accent">
               <MapPin className="w-6 h-6" />
             </div>
             <div className="min-w-0">

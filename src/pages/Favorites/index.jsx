@@ -171,7 +171,7 @@ function Favoritos() {
             </Link>
             <div>
               <h1 className="text-2xl lg:text-3xl font-bold text-fg flex items-center gap-3">
-                <Heart className="w-7 h-7 text-fg" />
+                <Heart className="w-7 h-7 text-accent" />
                 Mis Favoritos
               </h1>
               <p className="text-muted mt-1">
@@ -203,8 +203,8 @@ function Favoritos() {
         {filteredFavorites.length === 0 ? (
           /* Empty State */
           <div className="text-center py-20">
-            <div className="w-20 h-20 bg-raised rounded-2xl flex items-center justify-center mx-auto mb-6">
-              <Heart className="w-10 h-10 text-muted" />
+            <div className="w-20 h-20 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+              <Heart className="w-10 h-10 text-accent" />
             </div>
             <h2 className="text-xl font-semibold text-fg mb-2">
               {search

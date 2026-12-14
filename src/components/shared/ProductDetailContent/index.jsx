@@ -139,7 +139,7 @@ function ProductDetailContent({ productId, titleId, onBackToCatalog }) {
       {/* Info */}
       <div className="p-6 sm:p-8 flex flex-col">
         {product.brand && (
-          <div className="text-muted text-sm font-semibold uppercase tracking-widest mb-2">{product.brand}</div>
+          <div className="text-accent text-sm font-semibold uppercase tracking-widest mb-2">{product.brand}</div>
         )}
 
         <h2 id={titleId} className="text-2xl sm:text-3xl font-bold text-white mb-4">

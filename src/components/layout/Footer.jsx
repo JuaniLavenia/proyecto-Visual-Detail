@@ -124,13 +124,13 @@ function Footer() {
             <h4 className="font-display text-lg text-fg font-bold mb-4">Contacto</h4>
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
-                <Location className="w-5 h-5 text-muted flex-shrink-0 mt-0.5" />
+                <Location className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
                 <span className="text-muted text-sm">
                   Tucumán, Argentina
                 </span>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="w-5 h-5 text-muted flex-shrink-0" />
+                <Mail className="w-5 h-5 text-accent flex-shrink-0" />
                 <a
                   href="mailto:visualdetailing@gmail.com"
                   className="text-muted hover:text-fg transition-colors text-sm"
@@ -139,7 +139,7 @@ function Footer() {
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="w-5 h-5 text-muted flex-shrink-0" />
+                <Phone className="w-5 h-5 text-accent flex-shrink-0" />
                 <a
                   href="tel:+543812026631"
                   className="text-muted hover:text-fg transition-colors text-sm"

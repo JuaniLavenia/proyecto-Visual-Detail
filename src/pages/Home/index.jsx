@@ -37,7 +37,7 @@ function BrandCard({ brand }) {
     <Link
       to={`/productos?brand=${encodeURIComponent(brand.slug)}`}
       aria-label={`Ver productos de ${brand.name}`}
-      className="group relative flex flex-col items-center justify-center p-6 bg-surface rounded-2xl border border-line hover:border-line-strong transition-colors duration-300"
+      className="group relative flex flex-col items-center justify-center p-6 bg-surface rounded-2xl border border-line hover:border-accent/40 transition-colors duration-300"
     >
       <div className="relative w-32 h-20 mb-3 flex items-center justify-center">
         {brand.image ? (
@@ -80,7 +80,7 @@ function CategoryCard({ category }) {
           <h3 className="text-xl font-bold text-fg mb-1">
             {category.name}
           </h3>
-          <span className="inline-block text-sm text-fg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <span className="inline-block text-sm text-accent font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
             Ver productos →
           </span>
         </div>
@@ -156,7 +156,7 @@ function HomePage() {
               <h2 className="text-2xl lg:text-3xl font-bold text-fg mb-2">
                 Marcas con las que trabajamos
               </h2>
-              <div className="w-24 h-1 bg-line-strong mx-auto rounded-full" />
+              <div className="w-16 h-1 bg-accent mx-auto rounded-full" aria-hidden="true" />
             </div>
 
             {/* Brands Swiper */}
@@ -210,7 +210,7 @@ function HomePage() {
               <h2 className="text-2xl lg:text-3xl font-bold text-fg mb-2">
                 Categorías
               </h2>
-              <div className="w-24 h-1 bg-line-strong mx-auto rounded-full" />
+              <div className="w-16 h-1 bg-accent mx-auto rounded-full" aria-hidden="true" />
               <p className="mt-3 text-muted max-w-2xl mx-auto">
                 Explora nuestra amplia variedad de productos para el cuidado de tu
                 vehículo

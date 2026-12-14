@@ -490,7 +490,7 @@ function Carrito() {
             </Link>
             <div>
               <h1 className="text-2xl lg:text-3xl font-bold text-fg flex items-center gap-3">
-                <ShoppingCart className="w-7 h-7 text-fg" />
+                <ShoppingCart className="w-7 h-7 text-accent" />
                 Carrito de Compras
               </h1>
               <p className="text-muted mt-1">
@@ -506,8 +506,8 @@ function Carrito() {
         {cartItems.length === 0 ? (
           /* Empty State */
           <div className="text-center py-20">
-            <div className="w-20 h-20 bg-raised rounded-2xl flex items-center justify-center mx-auto mb-6">
-              <ShoppingCart className="w-10 h-10 text-muted" />
+            <div className="w-20 h-20 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+              <ShoppingCart className="w-10 h-10 text-accent" />
             </div>
             <h2 className="text-xl font-semibold text-fg mb-2">
               Tu carrito está vacío
@@ -710,8 +710,8 @@ function Carrito() {
             {/* Header */}
             <div className="flex items-center justify-between px-6 pt-4 pb-3 shrink-0 border-b border-line">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-raised rounded-lg">
-                  <Tag className="w-5 h-5 text-muted" />
+                <div className="p-2 bg-accent/10 rounded-lg">
+                  <Tag className="w-5 h-5 text-accent" />
                 </div>
                 <h2 className="text-lg! mb-0! font-semibold text-fg">
                   Resumen del pedido

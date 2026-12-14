@@ -77,7 +77,7 @@ function Contactanos() {
                 href="tel:+543812026631"
                 className="flex items-center gap-4 p-4 bg-surface border border-line rounded-xl hover:border-line-strong hover:bg-raised transition-colors group"
               >
-                <div className="w-12 h-12 bg-raised rounded-xl flex items-center justify-center text-muted group-hover:text-fg transition-colors">
+                <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center text-accent">
                   <Phone className="w-6 h-6" />
                 </div>
                 <div>
@@ -91,7 +91,7 @@ function Contactanos() {
                 href="mailto:visualdetailing@gmail.com"
                 className="flex items-center gap-4 p-4 bg-surface border border-line rounded-xl hover:border-line-strong hover:bg-raised transition-colors group"
               >
-                <div className="w-12 h-12 bg-raised rounded-xl flex items-center justify-center text-muted group-hover:text-fg transition-colors">
+                <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center text-accent">
                   <Mail className="w-6 h-6" />
                 </div>
                 <div>
@@ -107,7 +107,7 @@ function Contactanos() {
                 to="/ubicacion"
                 className="flex items-center gap-4 p-4 bg-surface border border-line rounded-xl hover:border-line-strong hover:bg-raised transition-colors group"
               >
-                <div className="w-12 h-12 bg-raised rounded-xl flex items-center justify-center text-muted">
+                <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center text-accent">
                   <Location className="w-6 h-6" />
                 </div>
                 <div>

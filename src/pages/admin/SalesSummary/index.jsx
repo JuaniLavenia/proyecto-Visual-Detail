@@ -41,8 +41,9 @@ function BreakdownTable({ caption, firstColumn, rows, empty }) {
   if (rows.length === 0) {
     return (
       <section aria-labelledby={captionId}>
-        <h2 id={captionId} className="text-lg font-semibold mb-2">
+        <h2 id={captionId} className="text-lg font-semibold mb-3">
           {caption}
+          <span className="block mt-2 w-10 h-0.5 bg-accent rounded-full" aria-hidden="true" />
         </h2>
         <p className="text-muted">{empty}</p>
       </section>
@@ -51,8 +52,9 @@ function BreakdownTable({ caption, firstColumn, rows, empty }) {
   return (
     <div role="region" aria-labelledby={captionId} tabIndex={0} className="overflow-x-auto">
       <table className="w-full text-left border-separate border-spacing-0">
-        <caption id={captionId} className="text-left text-lg font-semibold mb-2">
+        <caption id={captionId} className="text-left text-lg font-semibold mb-3">
           {caption}
+          <span className="block mt-2 w-10 h-0.5 bg-accent rounded-full" aria-hidden="true" />
         </caption>
         <thead>
           <tr className="text-sm text-muted">

@@ -676,8 +676,8 @@ function UsersAdmin() {
               label="Total Usuarios"
               value={counts?.total}
               accent={{
-                bg: "bg-raised",
-                text: "text-muted",
+                bg: "bg-accent/10",
+                text: "text-accent",
                 value: "text-fg",
               }}
             />
@@ -686,8 +686,8 @@ function UsersAdmin() {
               label="Activos"
               value={counts?.active}
               accent={{
-                bg: "bg-raised",
-                text: "text-muted",
+                bg: "bg-accent/10",
+                text: "text-accent",
                 value: "text-green-400",
               }}
             />
@@ -696,8 +696,8 @@ function UsersAdmin() {
               label="Inactivos"
               value={counts?.inactive}
               accent={{
-                bg: "bg-raised",
-                text: "text-muted",
+                bg: "bg-accent/10",
+                text: "text-accent",
                 value: "text-fg",
               }}
             />
@@ -706,8 +706,8 @@ function UsersAdmin() {
               label="Minoristas"
               value={counts?.minoristas}
               accent={{
-                bg: "bg-raised",
-                text: "text-muted",
+                bg: "bg-accent/10",
+                text: "text-accent",
                 value: "text-fg",
               }}
             />
@@ -716,8 +716,8 @@ function UsersAdmin() {
               label="Mayoristas"
               value={counts?.mayoristas}
               accent={{
-                bg: "bg-raised",
-                text: "text-muted",
+                bg: "bg-accent/10",
+                text: "text-accent",
                 value: "text-fg",
               }}
             />
@@ -726,8 +726,8 @@ function UsersAdmin() {
               label="Admins"
               value={counts?.admins}
               accent={{
-                bg: "bg-raised",
-                text: "text-muted",
+                bg: "bg-accent/10",
+                text: "text-accent",
                 value: "text-fg",
               }}
             />

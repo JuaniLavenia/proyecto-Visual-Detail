@@ -107,7 +107,7 @@ export function OrderPhoneLink({ order }) {
       target="_blank"
       rel="noopener noreferrer"
       title="Abrir chat de WhatsApp"
-      className="inline-flex items-center gap-1.5 text-muted hover:text-fg text-sm whitespace-nowrap"
+      className="inline-flex items-center gap-1.5 text-muted hover:text-accent text-sm whitespace-nowrap"
     >
       <WhatsApp className="w-4 h-4" />
       {phone}

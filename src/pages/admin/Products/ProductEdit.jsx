@@ -218,7 +218,7 @@ function ProductoEdit() {
           {/* Basic Info Card */}
           <div className="bg-surface border border-line rounded-xl p-6">
             <h2 className="text-lg font-semibold text-fg mb-5 flex items-center gap-2">
-              <Settings className="w-5 h-5 text-muted" />
+              <Settings className="w-5 h-5 text-accent" />
               Información básica
             </h2>
 
@@ -273,7 +273,7 @@ function ProductoEdit() {
           {/* Category & Brand Card */}
           <div className="bg-surface border border-line rounded-xl p-6">
             <h2 className="text-lg font-semibold text-fg mb-5 flex items-center gap-2">
-              <Settings className="w-5 h-5 text-muted" />
+              <Settings className="w-5 h-5 text-accent" />
               Categorización
             </h2>
 
@@ -353,7 +353,7 @@ function ProductoEdit() {
           {/* Price & Stock Card */}
           <div className="bg-surface border border-line rounded-xl p-6">
             <h2 className="text-lg font-semibold text-fg mb-5 flex items-center gap-2">
-              <Settings className="w-5 h-5 text-muted" />
+              <Settings className="w-5 h-5 text-accent" />
               Precio y Stock
             </h2>
 
@@ -466,7 +466,7 @@ function ProductoEdit() {
           {/* Image Card */}
           <div className="bg-surface border border-line rounded-xl p-6">
             <h2 className="text-lg font-semibold text-fg mb-5 flex items-center gap-2">
-              <Image className="w-5 h-5 text-muted" />
+              <Image className="w-5 h-5 text-accent" />
               Imagen del producto
             </h2>
 

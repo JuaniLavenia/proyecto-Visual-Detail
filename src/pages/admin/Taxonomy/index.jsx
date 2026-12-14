@@ -307,7 +307,7 @@ function TaxonomyManager({ title, basePath, icon: Icon }) {
     <div className="bg-surface border border-line rounded-xl p-6">
       <div className="flex items-center justify-between mb-5">
         <h2 className="text-lg font-semibold text-fg flex items-center gap-2">
-          <Icon className="w-5 h-5 text-muted" />
+          <Icon className="w-5 h-5 text-accent" />
           {title}
         </h2>
         <button

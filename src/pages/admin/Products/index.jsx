@@ -236,7 +236,7 @@ function AdminProducto() {
               className={kpiCardClass(stockFilter === "")}
             >
               <div className="flex flex-col items-start sm:flex-row sm:items-center gap-3">
-                <div className="p-2 bg-raised rounded-lg text-muted">
+                <div className="p-2 bg-accent/10 rounded-lg text-accent">
                   <Package className="w-6 h-6" />
                 </div>
                 <div className="min-w-0">
@@ -254,7 +254,7 @@ function AdminProducto() {
               className={kpiCardClass(stockFilter === "in")}
             >
               <div className="flex flex-col items-start sm:flex-row sm:items-center gap-3">
-                <div className="p-2 bg-raised rounded-lg text-muted">
+                <div className="p-2 bg-accent/10 rounded-lg text-accent">
                   <Cube className="w-6 h-6" />
                 </div>
                 <div className="min-w-0">
@@ -272,7 +272,7 @@ function AdminProducto() {
               className={kpiCardClass(stockFilter === "out")}
             >
               <div className="flex flex-col items-start sm:flex-row sm:items-center gap-3">
-                <div className="p-2 bg-raised rounded-lg text-muted">
+                <div className="p-2 bg-accent/10 rounded-lg text-accent">
                   <Exclamation className="w-6 h-6" />
                 </div>
                 <div className="min-w-0">
@@ -285,7 +285,7 @@ function AdminProducto() {
             </button>
             <div className="min-w-0 bg-surface border border-line rounded-xl p-4">
               <div className="flex flex-col items-start sm:flex-row sm:items-center gap-3">
-                <div className="p-2 bg-raised rounded-lg text-muted">
+                <div className="p-2 bg-accent/10 rounded-lg text-accent">
                   <Dollar className="w-6 h-6" />
                 </div>
                 <div className="min-w-0">

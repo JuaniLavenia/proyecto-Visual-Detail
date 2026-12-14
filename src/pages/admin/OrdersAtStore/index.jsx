@@ -95,7 +95,10 @@ export default function AdminOrdersAtStore() {
         )}
         {!loading && !loadError && !vendedor && (
           <div className="max-w-xl rounded-xl bg-surface border border-line p-6">
-            <h2 className="text-lg font-semibold mb-2">Primero elegí qué vendedor sos</h2>
+            <h2 className="text-lg font-semibold mb-3">
+              Primero elegí qué vendedor sos
+              <span className="block mt-2 w-10 h-0.5 bg-accent rounded-full" aria-hidden="true" />
+            </h2>
             <p className="text-muted mb-4">
               Las ventas y las entregas quedan a nombre de un vendedor. En Vendedores, tocá &quot;Soy yo&quot; en el tuyo
               y volvé acá.

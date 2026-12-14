@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.9.0...v1.10.0) (2026-12-14)
+
+
+### Features
+
+* **pos:** pantalla de resumen del día en el admin ([#55](https://github.com/JuaniLavenia/proyecto-Visual-Detail/issues/55)) ([ccc79ef](https://github.com/JuaniLavenia/proyecto-Visual-Detail/commit/ccc79efd675a8a0dcdf65ea2e041e96b0c6069c2))
+
 ## [1.9.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.8.0...v1.9.0) (2026-12-14)
 
 

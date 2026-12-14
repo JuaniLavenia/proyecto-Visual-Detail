@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.10.0...v1.11.0) (2026-12-14)
+
+
+### Features
+
+* **pos:** pedidos y envíos desde el admin con "Soy yo" ([#57](https://github.com/JuaniLavenia/proyecto-Visual-Detail/issues/57)) ([9ebd066](https://github.com/JuaniLavenia/proyecto-Visual-Detail/commit/9ebd0667033bdad07c207c33eda8bc33f4d67904))
+
 ## [1.10.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.9.0...v1.10.0) (2026-12-14)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.8.0...v1.9.0) (2026-12-14)
+
+
+### Features
+
+* **pos:** retiro o envío en el checkout y envíos pendientes en el modo venta ([#53](https://github.com/JuaniLavenia/proyecto-Visual-Detail/issues/53)) ([e16a08d](https://github.com/JuaniLavenia/proyecto-Visual-Detail/commit/e16a08d770e6084eb2e6f4b96ec0a6ef0a26b3e9))
+
 ## [1.8.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.7.0...v1.8.0) (2026-12-11)
 
 

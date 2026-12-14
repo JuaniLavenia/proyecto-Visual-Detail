@@ -1,0 +1,29 @@
+# Redesign: "Showroom nocturno" (proposal A)
+
+**Locator**: odd/tasks/redesign-showroom.md (front repo). Branch `feat/redesign-showroom` from local `main` (8da5c6a; fetch failed offline). Delivery: `single-pr` (user). Runner: none (no test runner) → `pnpm build` + grep checks + browser QA.
+Design reference: canvas https://claude.ai/artifact/Vnu8WfRv8C9JF7rnvGUiue (artboard "Propuesta A — Showroom nocturno").
+
+## Specs
+- S1 Apply proposal A to the whole site: "Todo el sitio (Recommended)" = "Tienda pública + admin + modo ventas (POS). Tokens semánticos en @theme y migración de todas las pantallas. PR grande pero sitio coherente."
+- S2 Palette (from the proposal's style tile): `#0B0D10` background, `#14171C` surface, `#23272E` border, `#F3F4F6` text, `#F5B800` accent; muted text `#9AA1AC`; raised surface `#1B1F25`; strong border `#3A3F48`. Defined once as semantic tokens in `@theme`; the unused legacy tokens (`primary`, `secondary`, `accent` navy, `highlight #e94560`) and the Header.css `:root` variables (`--color-l1 #fff004`, `--color-l2 #00b3f5`, `--color-bg`) are removed.
+- S3 Type: "Space Grotesk 700" for headings, "Inter 400 / 500 / 600 para textos y UI"; replaces Rubik (only weight 300 was loaded).
+- S4 Rules from the proposal: "Amarillo solo para la acción principal y el foco. Radios: 8 controles · 12 cards · 16 media. Stock en verde / gris, nunca rojo para contadores."
+- S5 Header as in the mock: logo, nav, search, favorites + cart buttons with count badges anchored to their button (no magic `right: 127px` offsets), keeping the current compact-on-scroll and mobile behaviour.
+- S6 No behaviour change: same routes, handlers, accessibility labels and responsive layouts; only styling. Status colours stay distinguishable (success green, warning accent/amber, danger red only for errors/destructive actions).
+
+## Tasks
+| ID | Specs | Route | Status | Commit |
+|---|---|---|---|---|
+| T1 Foundation: tokens, fonts, base (index.css, index.html, Home swiper/scrollbar) | S2 S3 S4 | inline | done (build ok) | see git log |
+| T2 Header + Footer (Header.css → tokens/Tailwind, badges) | S2 S4 S5 S6 | inline | todo | |
+| T3 Shared: ProductCard, ProductDetailContent, CategoryBtn, common/* | S2 S4 S6 | inline | todo | |
+| T4 Store pages: Home, Products, Cart(+fields), Favorites, Auth, Profile, Contact, Location | S1 S2 S4 S6 | tbd | todo | |
+| T5 Admin pages | S1 S2 S4 S6 | tbd | todo | |
+| T6 POS pages (+ print ticket untouched) | S1 S2 S4 S6 | tbd | todo | |
+| Q1 Build + leftover grep + browser QA of key pages | all | inline | todo | |
+
+## Log
+- L1 (2026-12-14, user): "uff muy buenos! me gusta mucho la propuesta A, creo que vamos a ir con esa. Empezamos en una rama nueva partiendo de main? haremos un solo PR"
+- L2 (2026-12-14, user, scope question): "Todo el sitio (Recommended)".
+- L3 Analysis (diagnosis artboard): 3 coexisting palettes; Rubik 300 only; yellow used for every role; red for counters; ProductCard navy gradient; header magic offsets; mixed radii; body `text-gray-900` on `bg-gray-950`. ~40 JSX files carry hard-coded gray/yellow/red/blue/green classes; admin files are the heaviest.
+- L4 Route note: T4–T6 may run as parallel writers (disjoint dirs, each several files) after T1 lands; decided when T3 closes.

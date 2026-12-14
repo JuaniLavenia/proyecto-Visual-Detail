@@ -7,8 +7,8 @@
 
 .brands-swiper .swiper-button-prev,
 .brands-swiper .swiper-button-next {
-  color: rgba(255, 255, 255, 0.5);
-  background: rgba(0, 0, 0, 0.5);
+  color: var(--color-muted);
+  background: rgb(11 13 16 / 0.7);
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -18,8 +18,8 @@
 
 .brands-swiper .swiper-button-prev:hover,
 .brands-swiper .swiper-button-next:hover {
-  color: white;
-  background: rgba(234, 179, 8, 0.8);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
 }
 
 .brands-swiper .swiper-button-prev::after,
@@ -29,7 +29,7 @@
 }
 
 .brands-swiper .swiper-pagination-bullet {
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--color-line-strong);
   width: 10px;
   height: 10px;
   opacity: 1;
@@ -37,7 +37,7 @@
 }
 
 .brands-swiper .swiper-pagination-bullet-active {
-  background: #eab308;
+  background: var(--color-accent);
   width: 24px;
   border-radius: 4px;
 }
@@ -59,14 +59,6 @@ html {
   }
 }
 
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(234, 179, 8, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(234, 179, 8, 0.5);
-  }
-}
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
@@ -75,14 +67,14 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #111827;
+  background: var(--color-canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #374151;
+  background: var(--color-line-strong);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #4b5563;
+  background: var(--color-muted);
 }

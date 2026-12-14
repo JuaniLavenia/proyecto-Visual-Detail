@@ -4,6 +4,15 @@ import useSWR from "swr";
 import Swal from "sweetalert2";
 import api from "../../../lib/api";
 import { normalizePhone } from "../../../lib/orders-api";
+import {
+  EMPTY_ADDRESS,
+  addressToForm,
+  formatAddress,
+  isAddressFormEmpty,
+  isSameAddress,
+  validateAddress,
+} from "../../../lib/delivery";
+import AddressFields from "../../../components/shared/AddressFields";
 import useAuthStore from "../../../stores/useAuthStore";
 import { LogOut, Pencil, User } from "lucide-react";
 
@@ -18,9 +27,11 @@ const EMAIL_NOTE =
 
 /**
  * Client-side checks that mirror the backend. Returns { errors, payload }:
- * `payload` is the body to send when there are no errors (phone "" clears it).
+ * `payload` is the body to send when there are no errors (phone "" clears
+ * it). The address is sent only when it changed; an empty form clears it.
+ * Address problems go in `errors.address` ({ calle, ciudad, indicaciones }).
  */
-function validateProfile({ name, phone }) {
+function validateProfile({ name, phone, address }, storedAddress) {
   const errors = {};
   const trimmedName = name.trim();
   if (
@@ -39,7 +50,19 @@ function validateProfile({ name, phone }) {
     }
   }
 
-  return { errors, payload: { name: trimmedName, phone: normalizedPhone } };
+  const payload = { name: trimmedName, phone: normalizedPhone };
+  if (isAddressFormEmpty(address)) {
+    if (storedAddress) payload.direccion = null;
+  } else {
+    const checked = validateAddress(address);
+    if (Object.keys(checked.errors).length > 0) {
+      errors.address = checked.errors;
+    } else if (!isSameAddress(checked.address, storedAddress)) {
+      payload.direccion = checked.address;
+    }
+  }
+
+  return { errors, payload };
 }
 
 const InfoRow = ({ label, children }) => (
@@ -69,7 +92,7 @@ const PersonalInfoTab = () => {
   } = useSWR(userId ? `/api/user/${userId}` : null, userFetcher);
 
   const [editing, setEditing] = useState(false);
-  const [form, setForm] = useState({ name: "", phone: "" });
+  const [form, setForm] = useState({ name: "", phone: "", address: EMPTY_ADDRESS });
   const [fieldErrors, setFieldErrors] = useState({});
   const [saving, setSaving] = useState(false);
 
@@ -83,7 +106,11 @@ const PersonalInfoTab = () => {
   const fetchUserInfo = () => mutate();
 
   const startEditing = () => {
-    setForm({ name: userInfo?.name || "", phone: userInfo?.phone || "" });
+    setForm({
+      name: userInfo?.name || "",
+      phone: userInfo?.phone || "",
+      address: addressToForm(userInfo?.direccion),
+    });
     setFieldErrors({});
     setEditing(true);
   };
@@ -101,11 +128,22 @@ const PersonalInfoTab = () => {
     }
   };
 
+  const handleAddressChange = (field, value) => {
+    setForm((prev) => ({ ...prev, address: { ...prev.address, [field]: value } }));
+    if (fieldErrors.address?.[field] || fieldErrors.direccion) {
+      setFieldErrors((prev) => ({
+        ...prev,
+        direccion: "",
+        address: { ...prev.address, [field]: "" },
+      }));
+    }
+  };
+
   const handleSave = async (e) => {
     e.preventDefault();
     if (saving) return;
 
-    const { errors, payload } = validateProfile(form);
+    const { errors, payload } = validateProfile(form, userInfo?.direccion);
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
       return;
@@ -128,7 +166,10 @@ const PersonalInfoTab = () => {
       const details = Array.isArray(err?.details) ? err.details : [];
       const byField = {};
       details.forEach(({ field, message }) => {
-        if ((field === "name" || field === "phone") && !byField[field]) {
+        if (
+          (field === "name" || field === "phone" || field === "direccion") &&
+          !byField[field]
+        ) {
           byField[field] = message || "Valor inválido";
         }
       });
@@ -290,6 +331,30 @@ const PersonalInfoTab = () => {
                 )}
               </div>
 
+              <fieldset className="min-w-0">
+                <legend className="text-white/70 text-sm mb-2">
+                  Dirección de envío
+                </legend>
+                <AddressFields
+                  idPrefix="profile-address"
+                  value={form.address}
+                  errors={fieldErrors.address}
+                  disabled={saving}
+                  autofill
+                  onChange={handleAddressChange}
+                />
+                {fieldErrors.direccion ? (
+                  <p role="alert" className="text-red-400 text-xs mt-1">
+                    {fieldErrors.direccion}
+                  </p>
+                ) : (
+                  <p className="text-white/40 text-xs mt-1">
+                    La usamos cuando elegís envío a domicilio. Dejala vacía para
+                    quitarla.
+                  </p>
+                )}
+              </fieldset>
+
               <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
                 <button
                   type="button"
@@ -323,6 +388,14 @@ const PersonalInfoTab = () => {
                   className={`break-all ${userInfo.phone ? "text-white font-medium" : "text-white/40"}`}
                 >
                   {userInfo.phone || "No cargado"}
+                </p>
+              </InfoRow>
+
+              <InfoRow label="Dirección de envío">
+                <p
+                  className={`break-words ${userInfo.direccion ? "text-white font-medium" : "text-white/40"}`}
+                >
+                  {formatAddress(userInfo.direccion) || "No cargada"}
                 </p>
               </InfoRow>
 

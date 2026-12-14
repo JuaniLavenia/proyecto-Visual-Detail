@@ -3,6 +3,7 @@ import useSWR from "swr";
 import Swal from "sweetalert2";
 import api from "../../../lib/api";
 import { formatPrice } from "../../../lib/pricing";
+import { SHIPPING_TO_AGREE, deliveryLabel, formatAddress } from "../../../lib/delivery";
 import useAuthStore from "../../../stores/useAuthStore";
 import { Check, Close, Clock } from "../../../components/common/Icons";
 import "./OrdersTab.css";
@@ -193,6 +194,26 @@ const OrdersTab = () => {
                 </div>
               ))}
             </div>
+
+            {/* How it is received (orders from before deliveries are pickups) */}
+            <p className="text-white/70 text-sm mb-4">
+              <span className="text-white/50">Entrega: </span>
+              {deliveryLabel(order.tipoEntrega)}
+              {order.tipoEntrega === "envio" && (
+                <>
+                  {order.direccionEnvio && (
+                    <span className="block break-words">
+                      {formatAddress(order.direccionEnvio)}
+                    </span>
+                  )}
+                  <span className="block text-white/50">
+                    {order.costoEnvio > 0
+                      ? `Envío: ${formatPrice(order.costoEnvio)}`
+                      : SHIPPING_TO_AGREE}
+                  </span>
+                </>
+              )}
+            </p>
 
             {/* Total & Actions */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/5">

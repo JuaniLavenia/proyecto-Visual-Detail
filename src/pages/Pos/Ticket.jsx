@@ -1,5 +1,6 @@
 import PropTypes from "prop-types";
 import { formatPrice } from "../../lib/pricing";
+import { formatAddress } from "../../lib/delivery";
 import { paymentLabel } from "../../lib/pos-api";
 
 const NOT_AN_INVOICE = "Comprobante no válido como factura";
@@ -30,6 +31,13 @@ export function ticketText(venta, sucursal, { numeroPedido } = {}) {
     `Cliente: ${venta.clienteNombre || "Consumidor final"}`,
     "",
     ...lines,
+    ...(venta.entrega
+      ? [
+          "",
+          `Envío a domicilio: ${formatAddress(venta.entrega.direccion)}`,
+          venta.costoEnvio > 0 ? `Envío: ${formatPrice(venta.costoEnvio)}` : "Envío: sin cargo",
+        ]
+      : []),
     "",
     `Total: ${formatPrice(venta.total)}`,
     `Pago: ${paymentLabel(venta.medioPago)}`,
@@ -88,6 +96,15 @@ export default function Ticket({ venta, sucursal, telefono, numeroPedido, onNewS
         </table>
 
         <footer className="border-t border-dashed border-gray-400 mt-3 pt-3">
+          {venta.entrega && (
+            <>
+              <p className="flex justify-between">
+                <span>Envío a domicilio</span>
+                <span>{venta.costoEnvio > 0 ? formatPrice(venta.costoEnvio) : "Sin cargo"}</span>
+              </p>
+              <p className="mb-2 break-words">Entregar en: {formatAddress(venta.entrega.direccion)}</p>
+            </>
+          )}
           <p className="flex justify-between text-base font-bold">
             <span>Total</span>
             <span>{formatPrice(venta.total)}</span>

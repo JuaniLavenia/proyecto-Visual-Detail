@@ -13,6 +13,13 @@ import { getUnitPrice, canSeeWholesalePrice } from "../../lib/pricing";
 import { productImageUrl } from "../../lib/product-image";
 import Swal from "sweetalert2";
 import CheckoutPhoneField from "./CheckoutPhoneField";
+import CheckoutDeliveryField from "./CheckoutDeliveryField";
+import {
+  EMPTY_ADDRESS,
+  SHIPPING_TO_AGREE,
+  formatAddress,
+  validateAddress,
+} from "../../lib/delivery";
 import {
   ShoppingCart,
   Trash,
@@ -46,8 +53,19 @@ function Carrito() {
   const [editingPhone, setEditingPhone] = useState(false);
   const [checkingPhone, setCheckingPhone] = useState(false);
   const profilePhoneChecked = useRef(false);
+  // Delivery: "retiro" (default) or "envio". The address is asked only when
+  // the profile has none, like the phone.
+  const [tipoEntrega, setTipoEntrega] = useState("retiro");
+  const [storedAddress, setStoredAddress] = useState(null);
+  const [addressForm, setAddressForm] = useState(EMPTY_ADDRESS);
+  const [addressErrors, setAddressErrors] = useState({});
+  const [addressServerError, setAddressServerError] = useState("");
+  const [editingAddress, setEditingAddress] = useState(false);
+  const [checkingAddress, setCheckingAddress] = useState(false);
+  const profileAddressChecked = useRef(false);
 
   const askForPhone = !storedPhone || editingPhone;
+  const askForAddress = !storedAddress || editingAddress;
 
   // Sessions started before phones existed (or logins that don't carry it)
   // have no phone in the store: look it up once in the profile so customers
@@ -78,11 +96,59 @@ function Carrito() {
     };
   }, [showModal, storedPhone, userId, setUserPhone]);
 
+  // The profile address is read once, the first time delivery is chosen
+  useEffect(() => {
+    if (
+      !showModal ||
+      tipoEntrega !== "envio" ||
+      !userId ||
+      profileAddressChecked.current
+    ) {
+      return;
+    }
+    profileAddressChecked.current = true;
+    let cancelled = false;
+    setCheckingAddress(true);
+    api
+      .get(`/api/user/${userId}`)
+      .then((res) => {
+        const address = res.data?.data?.usuario?.direccion;
+        if (address?.calle) setStoredAddress(address);
+      })
+      .catch(() => {
+        // Best effort: without it the customer just types the address.
+      })
+      .finally(() => {
+        if (!cancelled) setCheckingAddress(false);
+      });
+    return () => {
+      cancelled = true;
+      setCheckingAddress(false);
+    };
+  }, [showModal, tipoEntrega, userId]);
+
   const closeModal = () => {
     if (isLoading) return;
     setShowModal(false);
     setPhoneError("");
     setEditingPhone(false);
+    setAddressErrors({});
+    setAddressServerError("");
+    setEditingAddress(false);
+  };
+
+  const handleAddressChange = (field, value) => {
+    setAddressForm((current) => ({ ...current, [field]: value }));
+    if (addressErrors[field]) {
+      setAddressErrors((current) => ({ ...current, [field]: "" }));
+    }
+    if (addressServerError) setAddressServerError("");
+  };
+
+  const handleTipoChange = (value) => {
+    setTipoEntrega(value);
+    setAddressErrors({});
+    setAddressServerError("");
   };
 
   const handlePhoneChange = (value) => {
@@ -184,7 +250,7 @@ function Carrito() {
   };
 
   const handlePayment = async () => {
-    if (isLoading || checkingPhone) return;
+    if (isLoading || checkingPhone || checkingAddress) return;
 
     let telefono;
     if (askForPhone) {
@@ -197,6 +263,19 @@ function Carrito() {
         );
         return;
       }
+    }
+
+    // A delivery needs an address: the profile one, or the one typed here
+    let direccion;
+    if (tipoEntrega === "envio" && askForAddress) {
+      const checked = validateAddress(addressForm);
+      if (Object.keys(checked.errors).length > 0) {
+        setAddressErrors(checked.errors);
+        const firstInvalid = checked.errors.calle ? "calle" : checked.errors.ciudad ? "ciudad" : "indicaciones";
+        document.getElementById(`checkout-address-${firstInvalid}`)?.focus();
+        return;
+      }
+      direccion = checked.address;
     }
 
     // Open the WhatsApp tab now, inside the click: opened after the await
@@ -212,6 +291,8 @@ function Carrito() {
           cantidad: item.quantity,
         })),
         telefono,
+        tipoEntrega,
+        direccion,
       });
 
       // The backend emptied the cart together with the order: mirror it.
@@ -226,12 +307,24 @@ function Carrito() {
       setPhoneInput("");
       setPhoneError("");
 
+      // A typed address was saved to the profile too: mirror it locally.
+      const orderAddress = order?.direccionEnvio || direccion || storedAddress;
+      if (tipoEntrega === "envio" && orderAddress) setStoredAddress(orderAddress);
+      setEditingAddress(false);
+      setAddressForm(EMPTY_ADDRESS);
+      setAddressErrors({});
+      setAddressServerError("");
+
+      const deliveryText =
+        tipoEntrega === "envio"
+          ? `Envío a domicilio: ${formatAddress(orderAddress)}\n${SHIPPING_TO_AGREE}`
+          : "Retiro en el local";
       const whatsappText = `¡Hola! Quisiera realizar el siguiente pedido:\n\n${cartItems
         .map(
           (item) =>
             `• ${item.product.name} (x${item.quantity}) - $${lineTotal(item).toLocaleString("es-AR")}`,
         )
-        .join("\n")}\n\nTotal: $${calculateTotal().toLocaleString("es-AR")}`;
+        .join("\n")}\n\nTotal: $${calculateTotal().toLocaleString("es-AR")}\n${deliveryText}`;
       const whatsappUrl = `https://wa.me/+543812026631?text=${encodeURIComponent(whatsappText)}`;
       if (whatsappWindow) {
         whatsappWindow.location.href = whatsappUrl;
@@ -259,6 +352,25 @@ function Carrito() {
         setPhoneError(
           error.message || "Necesitamos un teléfono de contacto para crear el pedido",
         );
+        return;
+      }
+
+      if (error?.code === "ADDRESS_REQUIRED") {
+        // The profile has no usable address after all: ask for it.
+        setStoredAddress(null);
+        setEditingAddress(true);
+        setAddressServerError(
+          error.message || "Necesitamos una dirección para el envío",
+        );
+        return;
+      }
+
+      const addressFieldError = error?.details?.find(
+        (d) => d.field === "direccion",
+      );
+      if (addressFieldError) {
+        setEditingAddress(true);
+        setAddressServerError(addressFieldError.message || "Dirección inválida");
         return;
       }
 
@@ -557,6 +669,11 @@ function Carrito() {
                   ${calculateTotal().toLocaleString("es-AR")}
                 </span>
               </div>
+              {tipoEntrega === "envio" && (
+                <p className="text-white/60 text-xs text-center mb-2">
+                  {SHIPPING_TO_AGREE}
+                </p>
+              )}
               <div className="border-t border-white/5 mb-6" />
               <div className="flex items-center justify-between mb-6">
                 <span className="text-white font-semibold text-lg">Total</span>
@@ -637,6 +754,32 @@ function Carrito() {
                   ))}
                 </div>
               </div>
+
+              {/* Pickup or delivery (with the address, asked only when missing) */}
+              <CheckoutDeliveryField
+                tipoEntrega={tipoEntrega}
+                storedAddress={storedAddress}
+                editing={askForAddress}
+                form={addressForm}
+                errors={addressErrors}
+                serverError={addressServerError}
+                disabled={isLoading}
+                checking={checkingAddress}
+                onTipoChange={handleTipoChange}
+                onFormChange={handleAddressChange}
+                onEdit={() => {
+                  setAddressForm(EMPTY_ADDRESS);
+                  setAddressErrors({});
+                  setAddressServerError("");
+                  setEditingAddress(true);
+                }}
+                onCancelEdit={() => {
+                  setAddressErrors({});
+                  setAddressServerError("");
+                  setEditingAddress(false);
+                }}
+                onSubmit={handlePayment}
+              />
             </div>
 
             {/* Footer: phone, total, notice and actions stay visible */}
@@ -683,7 +826,7 @@ function Carrito() {
                 </button>
                 <button
                   onClick={handlePayment}
-                  disabled={isLoading || checkingPhone}
+                  disabled={isLoading || checkingPhone || checkingAddress}
                   className="flex-1 py-2.5! bg-green-500 hover:bg-green-400 text-white font-semibold rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {isLoading ? (

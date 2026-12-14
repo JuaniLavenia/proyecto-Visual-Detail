@@ -90,11 +90,19 @@ export async function listPosCatalog(sellerToken) {
 /**
  * Records a sale: lines are { productId, cantidad }; prices come from the
  * server (wholesale for a mayorista client). Without clienteId the sale is
- * for consumidor final; an unknown client rejects with CLIENT_NOT_FOUND. Rejects with code OUT_OF_STOCK (409, the message names each
+ * for consumidor final; an unknown client rejects with CLIENT_NOT_FOUND.
+ * With `entrega` ({ direccion }) the sale is "para enviar" (delivery
+ * pending) and `costoEnvio` (manual, default 0) is added to the total.
+ * Rejects with code OUT_OF_STOCK (409, the message names each
  * product and what is left), WRITE_CONFLICT (409) or SELLER_REQUIRED (403).
  */
-export async function createSale(sellerToken, { lineas, medioPago, clienteId }) {
-  const body = { lineas, medioPago, ...(clienteId && { clienteId }) };
+export async function createSale(sellerToken, { lineas, medioPago, clienteId, entrega, costoEnvio }) {
+  const body = {
+    lineas,
+    medioPago,
+    ...(clienteId && { clienteId }),
+    ...(entrega && { entrega, costoEnvio: costoEnvio ?? 0 }),
+  };
   const res = rejectValidationError(
     await api.post("/api/pos/ventas", body, {
       ...ACCEPT_VALIDATION_ERRORS,
@@ -108,7 +116,8 @@ export async function createSale(sellerToken, { lineas, medioPago, clienteId }) 
 
 /**
  * Pending web orders to hand over at this store, oldest first:
- * [{ _id, numeroPedido, fecha, clienteNombre, telefono, productos: [{ nombre, cantidad, precio }], total }].
+ * [{ _id, numeroPedido, fecha, clienteNombre, telefono, productos: [{ nombre, cantidad, precio }], total,
+ *   tipoEntrega: "retiro" | "envio", direccionEnvio }].
  * Only the main store gets them (web orders reserve stock there).
  */
 export async function listWebOrders(sellerToken) {
@@ -119,16 +128,47 @@ export async function listWebOrders(sellerToken) {
 /**
  * Closes a web order at the store: it becomes Completado and a sale with
  * the order's prices records the payment. Stock is not taken again (the
- * order already reserved it). Resolves to the sale. Rejects with code
+ * order already reserved it). Resolves to the sale. For an "envio" order the
+ * sale is a pending delivery and `costoEnvio` (manual, default 0) is added
+ * to its total. Rejects with code
  * ORDER_NOT_PENDING, ORDER_CHANGED or ORDER_NOT_CLOSABLE (409), or
  * SELLER_REQUIRED (403).
  */
-export async function closeWebOrder(sellerToken, pedidoId, medioPago) {
+export async function closeWebOrder(sellerToken, pedidoId, medioPago, costoEnvio) {
+  const body = { medioPago, ...(typeof costoEnvio === "number" && { costoEnvio }) };
   const res = rejectValidationError(
-    await api.post(`/api/pos/pedidos/${encodeURIComponent(pedidoId)}/cerrar`, { medioPago }, {
+    await api.post(`/api/pos/pedidos/${encodeURIComponent(pedidoId)}/cerrar`, body, {
       ...ACCEPT_VALIDATION_ERRORS,
       ...withSeller(sellerToken),
     }),
+  );
+  return res.data?.data;
+}
+
+// ---------- deliveries ----------
+
+/**
+ * Pending deliveries of this store, oldest first, for web orders closed at
+ * the store and counter sales "para enviar":
+ * [{ _id, numeroVenta, fecha, origen: "local" | "web", numeroPedido,
+ *    clienteNombre, telefono, direccion, productos: [{ nombre, cantidad }],
+ *    costoEnvio, total, medioPago }].
+ */
+export async function listDeliveries(sellerToken) {
+  const res = await api.get("/api/pos/envios", withSeller(sellerToken));
+  return res.data?.data || [];
+}
+
+/**
+ * Marks a pending delivery as delivered, once. Rejects with
+ * DELIVERY_ALREADY_DONE (409, someone else marked it), DELIVERY_NOT_FOUND
+ * (404) or SELLER_REQUIRED (403).
+ */
+export async function markDelivered(sellerToken, ventaId) {
+  const res = await api.post(
+    `/api/pos/envios/${encodeURIComponent(ventaId)}/entregado`,
+    {},
+    withSeller(sellerToken),
   );
   return res.data?.data;
 }
@@ -147,7 +187,10 @@ export const unitPriceFor = (product, cliente) =>
 
 export const clientRoleLabel = (role) => (role === "mayorista" ? "Mayorista" : "Minorista");
 
-/** Active clients matching name, email or phone: [{ _id, name, phone, role }] */
+/**
+ * Active clients matching name, email or phone:
+ * [{ _id, name, phone, role, direccion? }] (the address prefills a delivery)
+ */
 export async function searchClients(sellerToken, q, { signal } = {}) {
   const res = await api.get("/api/pos/clientes", { ...withSeller(sellerToken), params: { q }, signal });
   return res.data?.data || [];

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import useAuthStore from "../../stores/useAuthStore";
 import usePosStore from "../../stores/usePosStore";
 import { getPosSession, listStoreSellers } from "../../lib/pos-api";
+import Deliveries from "./Deliveries";
 import PinDialog from "./PinDialog";
 import SaleScreen from "./SaleScreen";
 import Ticket from "./Ticket";
@@ -25,6 +26,8 @@ export default function PosPage() {
   const [choosing, setChoosing] = useState(null);
   // Ticket of a web order just closed: { venta, numeroPedido, telefono }
   const [webTicket, setWebTicket] = useState(null);
+  // Bumped when a sale or a closed order may have added a pending delivery
+  const [deliveriesKey, setDeliveriesKey] = useState(0);
 
   // A rejected seller (expired, deactivated) asks for the PIN again
   const handleApiError = useCallback(
@@ -40,6 +43,11 @@ export default function PosPage() {
 
   const handleOrderClosed = useCallback((venta, pedido) => {
     setWebTicket({ venta, numeroPedido: pedido.numeroPedido, telefono: pedido.telefono });
+    if (venta.entrega) setDeliveriesKey((key) => key + 1);
+  }, []);
+
+  const handleSaleCreated = useCallback((venta) => {
+    if (venta.entrega) setDeliveriesKey((key) => key + 1);
   }, []);
 
   const loadSellers = useCallback(async () => {
@@ -137,11 +145,19 @@ export default function PosPage() {
                 onNewSale={() => setWebTicket(null)}
               />
             ) : (
-              <WebOrders sellerToken={sellerToken} onApiError={handleApiError} onOrderClosed={handleOrderClosed} />
+              <>
+                <WebOrders sellerToken={sellerToken} onApiError={handleApiError} onOrderClosed={handleOrderClosed} />
+                <Deliveries sellerToken={sellerToken} refreshKey={deliveriesKey} onApiError={handleApiError} />
+              </>
             )}
             {/* Kept mounted under a web order ticket so a sale in progress is not lost */}
             <div hidden={Boolean(webTicket)}>
-              <SaleScreen sellerToken={sellerToken} sucursal={sucursal} onSellerRejected={clearSeller} />
+              <SaleScreen
+                sellerToken={sellerToken}
+                sucursal={sucursal}
+                onSellerRejected={clearSeller}
+                onSaleCreated={handleSaleCreated}
+              />
             </div>
           </>
         ) : (

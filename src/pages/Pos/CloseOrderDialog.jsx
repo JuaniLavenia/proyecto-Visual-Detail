@@ -66,7 +66,7 @@ export default function CloseOrderDialog({ pedido, sellerToken, onClosed, onApiE
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={onClose}
-      className="pos-dialog m-auto p-0 rounded-2xl border border-white/10 bg-gray-900 text-white max-w-md w-full shadow-2xl backdrop:bg-black/70"
+      className="pos-dialog [scrollbar-color:var(--color-gray-500)_transparent] m-auto p-0 rounded-2xl border border-white/10 bg-gray-900 text-white max-w-md w-full shadow-2xl backdrop:bg-black/70"
     >
       {pedido && (
         <form onSubmit={handleSubmit} className="p-6" noValidate>

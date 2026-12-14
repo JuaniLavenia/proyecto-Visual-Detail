@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.12.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.11.0...v1.12.0) (2026-12-14)
+
+
+### Features
+
+* **ui:** rediseño visual Showroom nocturno ([#59](https://github.com/JuaniLavenia/proyecto-Visual-Detail/issues/59)) ([cb69301](https://github.com/JuaniLavenia/proyecto-Visual-Detail/commit/cb69301b2d7c83e69866d38ec9ccc1b7dd74f39b))
+
 ## [1.11.0](https://github.com/JuaniLavenia/proyecto-Visual-Detail/compare/v1.10.0...v1.11.0) (2026-12-14)
 
 

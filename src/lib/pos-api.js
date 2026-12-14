@@ -46,6 +46,20 @@ export async function listStores() {
   return res.data?.data || [];
 }
 
+/**
+ * Daily summary of a store's sales. Without arguments the backend uses the
+ * main store and today (Argentina day). `fecha` is YYYY-MM-DD.
+ * Returns { sucursal, fecha, cantidadVentas, total, envios, mostrador,
+ * pedidosWeb, porMedioPago: [{ medioPago, cantidad, total }],
+ * porVendedor: [{ vendedor, nombre, cantidad, total }] }.
+ */
+export async function getDailySummary({ sucursal, fecha } = {}) {
+  const res = await api.get("/api/ventas/resumen", {
+    params: { ...(sucursal && { sucursal }), ...(fecha && { fecha }) },
+  });
+  return res.data?.data;
+}
+
 /** [{ _id, nombre, sucursales, activo, bloqueadoHasta }] (never the PIN) */
 export async function listSellers() {
   const res = await api.get("/api/vendedores");

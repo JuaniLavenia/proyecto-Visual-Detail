@@ -16,11 +16,11 @@ Design reference: canvas https://claude.ai/artifact/Vnu8WfRv8C9JF7rnvGUiue (artb
 |---|---|---|---|---|
 | T1 Foundation: tokens, fonts, base (index.css, index.html, Home swiper/scrollbar) | S2 S3 S4 | inline | done (build ok) | 4ddf263 |
 | T2 Header + Footer (Header.css → tokens/Tailwind, badges) | S2 S4 S5 S6 | inline | done (build ok) | e89c089 |
-| T3 Shared: ProductCard, ProductDetailContent, CategoryBtn, common/* | S2 S4 S6 | inline | done (build ok) | next commit |
-| T4 Store pages: Home, Products, Cart(+fields), Favorites, Auth, Profile, Contact, Location | S1 S2 S4 S6 | tbd | todo | |
-| T5 Admin pages | S1 S2 S4 S6 | tbd | todo | |
-| T6 POS pages (+ print ticket untouched) | S1 S2 S4 S6 | tbd | todo | |
-| Q1 Build + leftover grep + browser QA of key pages | all | inline | todo | |
+| T3 Shared: ProductCard, ProductDetailContent, CategoryBtn, common/* | S2 S4 S6 | inline | done (build ok) | bf4ef9a |
+| T4 Store pages: Home, Products, ProductDetail, Cart(+fields), Favorites, Auth, Profile, Contact, Location | S1 S2 S4 S6 | delegated (writer trigger a: parallel) | done (build ok) | aaee3a5 |
+| T5 Admin pages | S1 S2 S4 S6 | delegated (writer trigger a: parallel) | done (build ok) | b70c509 |
+| T6 POS pages (+ print ticket untouched) | S1 S2 S4 S6 | delegated (writer trigger a: parallel) | done (build ok) | 4f2a4a1 |
+| Q1 Build + leftover grep + browser QA of key pages | all | inline | build + grep done; browser QA pending | 3ae100a (seam) |
 
 ## Log
 - L1 (2026-12-14, user): "uff muy buenos! me gusta mucho la propuesta A, creo que vamos a ir con esa. Empezamos en una rama nueva partiendo de main? haremos un solo PR"
@@ -31,3 +31,7 @@ Design reference: canvas https://claude.ai/artifact/Vnu8WfRv8C9JF7rnvGUiue (artb
 - L6 Finding: `Header.css` was imported nowhere (dead since the Tailwind header); the "magic offsets" in L3 never applied. File removed. S5 badges now anchor to their buttons in Header.jsx.
 - L7 Build warning `button&` nested rule comes from `swiper/modules/pagination.css` (dependency), not from this change.
 - L8 T3: class migration uses a sed codemod (kept in the session scratchpad; hover/focus variants mapped before plain classes). Semantic pass on top: accent kept only for primary buttons, current page in pagination and focus; active filter chip inverted (fg on canvas); admin quick actions neutral except "Nuevo"; favourite-active and out-of-stock no longer red; ErrorBoundary was a light card, now dark; toasts/dialog buttons moved to shades with ≥4.5:1 text (blue-600, green-700, red-600, accent with on-accent).
+- L9 Route: T4/T5/T6 are independent units with disjoint dirs (src/pages store / admin / Pos), each 10+ files → three parallel writers; parent owns git, src/index.css, the build and the seam check. `.pos-payment` blue accent rule removed from index.css (global accent-color now covers it).
+- L10 Seam (parent): writers stayed inside their surfaces; 3 whitespace-only diffs reverted. SweetAlert had three different fixes (gray confirm, accent hex with white text, red) → unified through SweetAlert 11.22 CSS variables on `html:root` (confirm = accent + on-accent text, cancel = line-strong, focus ring accent) and `customClass: { confirmButton: "swal-danger" }` for the 8 destructive confirms; all inline `confirm/cancelButtonColor` and the ACCENT/DANGER constants removed. `pnpm build` ok; legacy-class grep clean except the intentional paper preview in Pos/Ticket.jsx.
+- L11 Notable writer decisions to review in QA: admin `Products/index.css` deleted (unused); emoji prefixes removed from Products filter pills (visible label text changed slightly); checkout confirm moved from green to accent; "Cerrar Sesión" no longer red; SalesSummary/Sellers focus outlines accent.
+- Next: browser QA (blocked on how to run the app: `.env` is not readable by the agent and the network was offline earlier).

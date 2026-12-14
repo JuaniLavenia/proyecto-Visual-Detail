@@ -143,6 +143,7 @@ function ResetPassword() {
       <div className="relative w-full max-w-md">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-fg">Nueva contraseña</h1>
+          <div className="w-12 h-1 bg-accent mx-auto mt-3 rounded-full" aria-hidden="true" />
           <p className="text-muted mt-2">
             Elegí una contraseña nueva para tu cuenta
           </p>

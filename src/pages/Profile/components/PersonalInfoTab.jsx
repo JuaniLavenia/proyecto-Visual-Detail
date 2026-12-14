@@ -219,7 +219,12 @@ const PersonalInfoTab = () => {
   if (!userInfo) {
     return (
       <div className="text-center py-12">
-        <div className="text-5xl mb-4">👤</div>
+        <div
+          className="w-16 h-16 mx-auto mb-4 bg-accent/10 rounded-full flex items-center justify-center text-accent"
+          aria-hidden="true"
+        >
+          <User className="w-8 h-8" />
+        </div>
         <h3 className="text-lg font-semibold text-fg mb-2">
           Cargando información...
         </h3>
@@ -236,12 +241,13 @@ const PersonalInfoTab = () => {
     <div className="space-y-6">
       <h2 className="text-xl font-semibold text-fg mb-6">
         Información Personal
+        <span className="block mt-2 w-10 h-0.5 bg-accent rounded-full" aria-hidden="true" />
       </h2>
 
       {/* User Info Card */}
       <div className="bg-surface border border-line rounded-xl p-4 sm:p-6">
         <div className="flex items-center gap-4 mb-6">
-          <div className="w-16 h-16 shrink-0 bg-raised rounded-full flex items-center justify-center text-muted">
+          <div className="w-16 h-16 shrink-0 bg-accent/10 rounded-full flex items-center justify-center text-accent">
             <User className="w-8 h-8" />
           </div>
           <div className="min-w-0">

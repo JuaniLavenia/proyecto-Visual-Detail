@@ -44,7 +44,7 @@ const Profile = () => {
             onClick={() => setActiveTab("pedidos")}
             className={`flex-1 py-4 px-6 min-h-11 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center gap-3 ${
               activeTab === "pedidos"
-                ? "bg-fg text-canvas"
+                ? "bg-raised text-fg border border-accent/50 [&_svg]:text-accent"
                 : "bg-surface text-muted border border-line hover:bg-raised hover:border-line-strong"
             }`}
           >
@@ -60,7 +60,7 @@ const Profile = () => {
             onClick={() => setActiveTab("informacion-personal")}
             className={`flex-1 py-4 px-6 min-h-11 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center gap-3 ${
               activeTab === "informacion-personal"
-                ? "bg-fg text-canvas"
+                ? "bg-raised text-fg border border-accent/50 [&_svg]:text-accent"
                 : "bg-surface text-muted border border-line hover:bg-raised hover:border-line-strong"
             }`}
           >

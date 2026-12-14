@@ -134,7 +134,12 @@ const OrdersTab = () => {
   if (!ordersInfo || ordersInfo.length === 0) {
     return (
       <div className="text-center py-12">
-        <div className="text-5xl mb-4">📦</div>
+        <div
+          className="w-16 h-16 mx-auto mb-4 bg-accent/10 rounded-2xl flex items-center justify-center text-accent"
+          aria-hidden="true"
+        >
+          <Package className="w-8 h-8" />
+        </div>
         <h3 className="text-lg font-semibold text-fg mb-2">
           No tienes pedidos
         </h3>
@@ -147,7 +152,10 @@ const OrdersTab = () => {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-xl font-semibold text-fg mb-6">Mis Pedidos</h2>
+      <h2 className="text-xl font-semibold text-fg mb-6">
+        Mis Pedidos
+        <span className="block mt-2 w-10 h-0.5 bg-accent rounded-full" aria-hidden="true" />
+      </h2>
 
       {ordersInfo.map((order) => {
         const statusStyle = getStatusStyle(order.estado);

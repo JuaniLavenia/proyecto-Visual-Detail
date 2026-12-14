@@ -201,6 +201,7 @@ function Login() {
           <h1 className="text-3xl font-bold text-fg">
             {isLoginForm ? "Bienvenido de nuevo" : "Crear cuenta"}
           </h1>
+          <div className="w-12 h-1 bg-accent mx-auto mt-3 rounded-full" aria-hidden="true" />
           <p className="text-muted mt-2">
             {isLoginForm
               ? "Iniciá sesión para continuar"

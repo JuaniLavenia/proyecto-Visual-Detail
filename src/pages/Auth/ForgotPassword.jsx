@@ -57,6 +57,7 @@ function ForgotPassword() {
           <h1 className="text-3xl font-bold text-fg">
             Recuperar contraseña
           </h1>
+          <div className="w-12 h-1 bg-accent mx-auto mt-3 rounded-full" aria-hidden="true" />
           <p className="text-muted mt-2">
             Ingresá tu email y te enviamos un link para restablecerla
           </p>
@@ -65,7 +66,7 @@ function ForgotPassword() {
         <div className="bg-surface border border-line rounded-xl p-8">
           {successMessage ? (
             <div className="space-y-6 text-center">
-              <div className="mx-auto w-14 h-14 rounded-full bg-raised flex items-center justify-center text-muted">
+              <div className="mx-auto w-14 h-14 rounded-full bg-accent/10 flex items-center justify-center text-accent">
                 <Mail className="w-7 h-7" />
               </div>
               <p className="text-fg" role="status">

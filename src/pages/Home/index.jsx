@@ -72,11 +72,7 @@ function CategoryCard({ category }) {
           className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
         />
       ) : (
-        <div className="absolute inset-0 flex items-center justify-center bg-raised">
-          <span className="text-muted text-4xl font-bold uppercase">
-            {category.name?.[0]}
-          </span>
-        </div>
+        <div className="absolute inset-0 bg-raised" />
       )}
       <div className="absolute inset-0 bg-canvas/60" />
       <div className="absolute inset-0 flex items-end justify-center pb-6 px-4">

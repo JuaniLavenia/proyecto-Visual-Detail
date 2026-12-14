@@ -486,7 +486,7 @@ function UsersAdmin() {
     const roleObj = ROLES.find((r) => r.value === role) || ROLES[0];
     return (
       <span
-        className={`px-2 py-1 rounded-full text-xs font-medium ${roleObj.color}`}
+        className={`px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap ${roleObj.color}`}
       >
         {roleObj.label}
       </span>

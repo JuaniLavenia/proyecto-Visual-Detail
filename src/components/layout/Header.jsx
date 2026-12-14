@@ -31,35 +31,56 @@ import {
 } from "../common/Icons";
 
 const NAV_ITEM_CLASS =
-  "flex items-center px-4 py-2.5 text-muted no-underline hover:text-fg hover:bg-raised rounded-lg transition-colors duration-200 cursor-pointer";
+  "flex items-center px-3 py-2.5 text-muted no-underline hover:text-fg hover:bg-raised rounded-lg transition-colors duration-200 cursor-pointer";
 
-function NavItemContent({ icon, children }) {
+// compact: desktop bar between lg and xl shows icons only; the label stays
+// for screen readers and comes back at xl, where the full bar fits.
+function NavItemContent({ icon, children, compact = false }) {
   return (
     <>
       <span className="flex-shrink-0">{icon}</span>
-      <span className="ml-2 font-medium">{children}</span>
+      {compact ? (
+        <>
+          <span className="sr-only xl:hidden">{children}</span>
+          <span className="hidden xl:inline ml-2 font-medium whitespace-nowrap">
+            {children}
+          </span>
+        </>
+      ) : (
+        <span className="ml-2 font-medium whitespace-nowrap">{children}</span>
+      )}
     </>
   );
 }
 
 // Navigation entry: a real link, so it can be opened in a new tab.
-function NavItem({ to, icon, children, onClick }) {
+function NavItem({ to, icon, children, onClick, compact = false }) {
   return (
-    <Link to={to} className={NAV_ITEM_CLASS} onClick={onClick}>
-      <NavItemContent icon={icon}>{children}</NavItemContent>
+    <Link
+      to={to}
+      className={NAV_ITEM_CLASS}
+      onClick={onClick}
+      title={compact ? children : undefined}
+    >
+      <NavItemContent icon={icon} compact={compact}>
+        {children}
+      </NavItemContent>
     </Link>
   );
 }
 
 // Action entry styled like a navigation item (e.g. logging out).
-function NavButton({ icon, children, onClick, className = "" }) {
+function NavButton({ icon, children, onClick, className = "", compact = false }) {
   return (
     <button
       type="button"
       className={`${NAV_ITEM_CLASS} ${className}`.trim()}
       onClick={onClick}
+      title={compact ? children : undefined}
     >
-      <NavItemContent icon={icon}>{children}</NavItemContent>
+      <NavItemContent icon={icon} compact={compact}>
+        {children}
+      </NavItemContent>
     </button>
   );
 }
@@ -166,22 +187,23 @@ function Header() {
 
             {/* Desktop Navigation - Center */}
             <div className="hidden lg:flex items-center space-x-1">
-              <NavItem to="/" icon={<Home className="w-6 h-6" />}>
+              <NavItem compact to="/" icon={<Home className="w-6 h-6" />}>
                 Inicio
               </NavItem>
-              <NavItem to="/productos" icon={<Grid className="w-6 h-6" />}>
+              <NavItem compact to="/productos" icon={<Grid className="w-6 h-6" />}>
                 Productos
               </NavItem>
-              <NavItem to="/ubicacion" icon={<Location className="w-6 h-6" />}>
+              <NavItem compact to="/ubicacion" icon={<Location className="w-6 h-6" />}>
                 Ubicación
               </NavItem>
-              <NavItem to="/contactanos" icon={<Contact className="w-6 h-6" />}>
+              <NavItem compact to="/contactanos" icon={<Contact className="w-6 h-6" />}>
                 Contacto
               </NavItem>
 
               {isLoggedIn ? (
                 <>
                   <NavButton
+                    compact
                     onClick={() => {
                       handleLogout();
                       navigate("/");
@@ -197,7 +219,8 @@ function Header() {
                         onClick={() => setAdminDropdownOpen(!adminDropdownOpen)}
                       >
                         <Settings className="w-6 h-6" />
-                        <span className="ml-2 font-medium">Admin</span>
+                        <span className="sr-only xl:hidden">Admin</span>
+                        <span className="hidden xl:inline ml-2 font-medium">Admin</span>
                         <ChevronDown
                           className={`w-4 h-4 ml-1 transition-transform ${adminDropdownOpen ? "rotate-180" : ""}`}
                         />
@@ -275,14 +298,14 @@ function Header() {
                   )}
                 </>
               ) : (
-                <NavItem to="/login" icon={<User className="w-6 h-6" />}>
+                <NavItem compact to="/login" icon={<User className="w-6 h-6" />}>
                   Iniciar Sesión
                 </NavItem>
               )}
             </div>
 
             {/* Right Side - Actions */}
-            <div className="flex items-center space-x-2 lg:space-x-4">
+            <div className="flex items-center space-x-2 lg:space-x-3">
               {/* Search Bar - Desktop */}
               <form
                 onSubmit={handleSearchSubmit}
@@ -294,7 +317,7 @@ function Header() {
                     placeholder="Buscar productos..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-40 lg:w-56 pl-4 pr-10 py-2 bg-surface border border-line rounded-lg text-fg placeholder-muted focus:outline-none focus:border-accent"
+                    className="w-40 xl:w-48 pl-4 pr-10 py-2 bg-surface border border-line rounded-lg text-fg placeholder-muted focus:outline-none focus:border-accent"
                   />
                   <button
                     type="submit"

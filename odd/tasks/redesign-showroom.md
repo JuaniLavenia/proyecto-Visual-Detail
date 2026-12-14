@@ -20,7 +20,7 @@ Design reference: canvas https://claude.ai/artifact/Vnu8WfRv8C9JF7rnvGUiue (artb
 | T4 Store pages: Home, Products, ProductDetail, Cart(+fields), Favorites, Auth, Profile, Contact, Location | S1 S2 S4 S6 | delegated (writer trigger a: parallel) | done (build ok) | aaee3a5 |
 | T5 Admin pages | S1 S2 S4 S6 | delegated (writer trigger a: parallel) | done (build ok) | b70c509 |
 | T6 POS pages (+ print ticket untouched) | S1 S2 S4 S6 | delegated (writer trigger a: parallel) | done (build ok) | 4f2a4a1 |
-| Q1 Build + leftover grep + browser QA of key pages | all | inline | build + grep done; browser QA pending | 3ae100a (seam) |
+| Q1 Build + leftover grep + browser QA of key pages | all | inline | done except POS (store account) and phone width | 3ae100a (seam), QA fixes next commit |
 
 ## Log
 - L1 (2026-12-14, user): "uff muy buenos! me gusta mucho la propuesta A, creo que vamos a ir con esa. Empezamos en una rama nueva partiendo de main? haremos un solo PR"
@@ -35,3 +35,5 @@ Design reference: canvas https://claude.ai/artifact/Vnu8WfRv8C9JF7rnvGUiue (artb
 - L10 Seam (parent): writers stayed inside their surfaces; 3 whitespace-only diffs reverted. SweetAlert had three different fixes (gray confirm, accent hex with white text, red) → unified through SweetAlert 11.22 CSS variables on `html:root` (confirm = accent + on-accent text, cancel = line-strong, focus ring accent) and `customClass: { confirmButton: "swal-danger" }` for the 8 destructive confirms; all inline `confirm/cancelButtonColor` and the ACCENT/DANGER constants removed. `pnpm build` ok; legacy-class grep clean except the intentional paper preview in Pos/Ticket.jsx.
 - L11 Notable writer decisions to review in QA: admin `Products/index.css` deleted (unused); emoji prefixes removed from Products filter pills (visible label text changed slightly); checkout confirm moved from green to accent; "Cerrar Sesión" no longer red; SalesSummary/Sellers focus outlines accent.
 - Next: browser QA (blocked on how to run the app: `.env` is not readable by the agent and the network was offline earlier).
+- L12 (2026-12-14, user): "ahi ya levante el back y el front para que revises, estan apuntando a QA: http://localhost:5173/"
+- L13 Browser QA (1536px, admin session): Home, Productos, Carrito, Dashboard, Pedidos, Productos admin, Usuarios, Vendedores, Pedidos y envíos, Resumen del día look right; native date picker renders dark. Fixed: Home category tiles without image showed a ghost initial now visible under the title (pre-existing, made visible by text-muted) → removed; header overflowed its container with Inter → desktop nav is icons-only (label kept for screen readers + title tooltip) between lg and xl, labels from xl, search xl:w-48; role pill "Local (modo venta)" wrapped → nowrap. Not checked: `/venta` (only store accounts reach it; agent does not enter passwords) and phone width (the browser window is maximized and cannot be resized).

@@ -20,7 +20,7 @@ Design reference: canvas https://claude.ai/artifact/Vnu8WfRv8C9JF7rnvGUiue (artb
 | T4 Store pages: Home, Products, ProductDetail, Cart(+fields), Favorites, Auth, Profile, Contact, Location | S1 S2 S4 S6 | delegated (writer trigger a: parallel) | done (build ok) | aaee3a5 |
 | T5 Admin pages | S1 S2 S4 S6 | delegated (writer trigger a: parallel) | done (build ok) | b70c509 |
 | T6 POS pages (+ print ticket untouched) | S1 S2 S4 S6 | delegated (writer trigger a: parallel) | done (build ok) | 4f2a4a1 |
-| Q1 Build + leftover grep + browser QA of key pages | all | inline | done except POS (store account) and phone width | 3ae100a (seam), QA fixes next commit |
+| Q1 Build + leftover grep + browser QA of key pages | all | inline | done (POS and phone width checked by the user) | 3ae100a, 0c6aaf5 |
 
 ## Log
 - L1 (2026-12-14, user): "uff muy buenos! me gusta mucho la propuesta A, creo que vamos a ir con esa. Empezamos en una rama nueva partiendo de main? haremos un solo PR"
@@ -46,3 +46,4 @@ Design reference: canvas https://claude.ai/artifact/Vnu8WfRv8C9JF7rnvGUiue (artb
 - L20 Admin accent details: KPI icon tiles accent-tinted in Productos and Usuarios (same as dashboard); form section icons accent in ProductCreate/ProductEdit/Taxonomy; accent underline under section headings in Resumen del día and Pedidos y envíos; WhatsApp link in Pedidos hovers accent. Checked in the browser (Productos, Usuarios, Resumen del día, Crear producto). `pnpm build` ok.
 - L21 (2026-12-14, user): "quedo genial, solo falta la parte del perfil y eso"
 - L22 Profile + auth accent details: profile tabs active = raised chip with accent border/icon (matches header current item); "Mis Pedidos" / "Información Personal" accent underline; avatar accent-tinted; leftover emoji empty states (📦, 👤) replaced by accent-tinted icons; login/register, forgot and reset password titles get a centered accent underline; forgot-password success icon accent-tinted. Checked in the browser: /perfil (both tabs), /recuperar. Login/register and reset not opened (would need logging out / a reset token).
+- L23 (2026-12-14, user): "quedo perfecto! ya revise en mobile y en modo venta, se ve todo bien" → Q1 closed. All tasks done; delivery: single PR (L1), push/PR pending the user's go-ahead.

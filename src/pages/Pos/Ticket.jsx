@@ -51,7 +51,7 @@ export function ticketText(venta, sucursal, { numeroPedido } = {}) {
  * On-screen ticket of a store sale. The `.pos-ticket` block is the only
  * thing printed (80 mm layout, see index.css) for a future ticket printer.
  */
-export default function Ticket({ venta, sucursal, telefono, numeroPedido, onNewSale }) {
+export default function Ticket({ venta, sucursal, telefono, numeroPedido, onNewSale, doneLabel = "Nueva venta" }) {
   const whatsappUrl = whatsappLink(ticketText(venta, sucursal, { numeroPedido }), telefono);
 
   return (
@@ -136,7 +136,7 @@ export default function Ticket({ venta, sucursal, telefono, numeroPedido, onNewS
           onClick={onNewSale}
           className="min-h-12 px-4 rounded-xl font-semibold bg-blue-600 hover:bg-blue-500 text-white"
         >
-          Nueva venta
+          {doneLabel}
         </button>
       </div>
     </section>
@@ -151,4 +151,6 @@ Ticket.propTypes = {
   // Set when the sale closed a web order
   numeroPedido: PropTypes.number,
   onNewSale: PropTypes.func.isRequired,
+  // Text of the button that leaves the ticket ("Nueva venta" in the sales mode)
+  doneLabel: PropTypes.string,
 };

@@ -2,8 +2,9 @@ import { useCallback, useEffect, useId, useState } from "react";
 import PropTypes from "prop-types";
 import { formatPrice } from "../../lib/pricing";
 import { formatAddress } from "../../lib/delivery";
-import { listDeliveries, markDelivered, paymentLabel } from "../../lib/pos-api";
+import { paymentLabel } from "../../lib/pos-api";
 import { orderAge } from "./WebOrders";
+import { ordersApiShape } from "./orders-api-shape";
 
 // Deliveries are added while the store is open (web orders closed, sales)
 const REFRESH_MS = 60_000;
@@ -14,8 +15,9 @@ const REFRESH_MS = 60_000;
  * entregado" asks to confirm first (it cannot be undone) and the server marks
  * it once, so two devices tapping at the same time never double count.
  * `refreshKey` changes when a sale or a closed order may have added one.
+ * `ordersApi` says who acts: the sales mode seller or the admin's own seller.
  */
-export default function Deliveries({ sellerToken, refreshKey, onApiError }) {
+export default function Deliveries({ ordersApi, refreshKey, onApiError }) {
   const titleId = useId();
   const [deliveries, setDeliveries] = useState([]);
   const [loaded, setLoaded] = useState(false);
@@ -28,7 +30,7 @@ export default function Deliveries({ sellerToken, refreshKey, onApiError }) {
 
   const load = useCallback(async () => {
     try {
-      setDeliveries(await listDeliveries(sellerToken));
+      setDeliveries(await ordersApi.listDeliveries());
       setLoadError("");
     } catch (err) {
       setLoadError(onApiError(err, "No se pudieron cargar los envíos"));
@@ -36,7 +38,7 @@ export default function Deliveries({ sellerToken, refreshKey, onApiError }) {
       setLoaded(true);
       setNow(Date.now());
     }
-  }, [sellerToken, onApiError]);
+  }, [ordersApi, onApiError]);
 
   useEffect(() => {
     load();
@@ -49,7 +51,7 @@ export default function Deliveries({ sellerToken, refreshKey, onApiError }) {
     setSaving(delivery._id);
     setActionError({ id: null, message: "" });
     try {
-      await markDelivered(sellerToken, delivery._id);
+      await ordersApi.markDelivered(delivery._id);
       setDeliveries((current) => current.filter((item) => item._id !== delivery._id));
       setConfirming(null);
     } catch (err) {
@@ -167,7 +169,7 @@ export default function Deliveries({ sellerToken, refreshKey, onApiError }) {
 }
 
 Deliveries.propTypes = {
-  sellerToken: PropTypes.string.isRequired,
+  ordersApi: ordersApiShape.isRequired,
   refreshKey: PropTypes.number,
   onApiError: PropTypes.func.isRequired,
 };

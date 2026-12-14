@@ -2,8 +2,8 @@ import { useCallback, useEffect, useId, useState } from "react";
 import PropTypes from "prop-types";
 import { formatPrice } from "../../lib/pricing";
 import { deliveryLabel, formatAddress } from "../../lib/delivery";
-import { listWebOrders } from "../../lib/pos-api";
 import CloseOrderDialog from "./CloseOrderDialog";
+import { ordersApiShape } from "./orders-api-shape";
 
 // New web orders arrive while the store is open
 const REFRESH_MS = 60_000;
@@ -34,8 +34,9 @@ const isOverdue = (fecha, now) => now - new Date(fecha).getTime() >= OVERDUE_DAY
  * Pending web orders at the store, oldest first, so nobody forgets to hand
  * them over. "Cerrar" asks how the client paid and shows the ticket. Only
  * the main store gets orders; elsewhere the section stays hidden.
+ * `ordersApi` says who acts: the sales mode seller or the admin's own seller.
  */
-export default function WebOrders({ sellerToken, onApiError, onOrderClosed }) {
+export default function WebOrders({ ordersApi, onApiError, onOrderClosed }) {
   const titleId = useId();
   const [orders, setOrders] = useState([]);
   const [loaded, setLoaded] = useState(false);
@@ -45,7 +46,7 @@ export default function WebOrders({ sellerToken, onApiError, onOrderClosed }) {
 
   const load = useCallback(async () => {
     try {
-      setOrders(await listWebOrders(sellerToken));
+      setOrders(await ordersApi.listWebOrders());
       setLoadError("");
     } catch (err) {
       setLoadError(onApiError(err, "No se pudieron cargar los pedidos web"));
@@ -53,7 +54,7 @@ export default function WebOrders({ sellerToken, onApiError, onOrderClosed }) {
       setLoaded(true);
       setNow(Date.now());
     }
-  }, [sellerToken, onApiError]);
+  }, [ordersApi, onApiError]);
 
   useEffect(() => {
     load();
@@ -146,7 +147,7 @@ export default function WebOrders({ sellerToken, onApiError, onOrderClosed }) {
 
       <CloseOrderDialog
         pedido={closing}
-        sellerToken={sellerToken}
+        ordersApi={ordersApi}
         onClosed={handleClosed}
         onApiError={handleApiError}
         onClose={() => setClosing(null)}
@@ -156,7 +157,7 @@ export default function WebOrders({ sellerToken, onApiError, onOrderClosed }) {
 }
 
 WebOrders.propTypes = {
-  sellerToken: PropTypes.string.isRequired,
+  ordersApi: ordersApiShape.isRequired,
   onApiError: PropTypes.func.isRequired,
   onOrderClosed: PropTypes.func.isRequired,
 };

@@ -2,14 +2,15 @@ import { useEffect, useId, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { formatPrice } from "../../lib/pricing";
 import { parseShippingCost, formatAddress } from "../../lib/delivery";
-import { closeWebOrder, PAYMENT_METHODS } from "../../lib/pos-api";
+import { PAYMENT_METHODS } from "../../lib/pos-api";
+import { ordersApiShape } from "./orders-api-shape";
 
 /**
  * Native modal <dialog> that closes a web order at the store: it shows what
  * the client ordered and asks how they paid. Opened with showModal() while
  * `pedido` is set; Esc or "Cancelar" closes it without changes.
  */
-export default function CloseOrderDialog({ pedido, sellerToken, onClosed, onApiError, onClose }) {
+export default function CloseOrderDialog({ pedido, ordersApi, onClosed, onApiError, onClose }) {
   const dialogRef = useRef(null);
   const titleId = useId();
   const errorId = useId();
@@ -51,7 +52,7 @@ export default function CloseOrderDialog({ pedido, sellerToken, onClosed, onApiE
     setSubmitting(true);
     setError("");
     try {
-      const venta = await closeWebOrder(sellerToken, pedido._id, medioPago, isDelivery ? shipping.value : undefined);
+      const venta = await ordersApi.closeWebOrder(pedido._id, medioPago, isDelivery ? shipping.value : undefined);
       onClosed(venta, pedido);
     } catch (err) {
       // Closed or cancelled by someone else: the list is out of date
@@ -194,7 +195,7 @@ CloseOrderDialog.propTypes = {
     ).isRequired,
     total: PropTypes.number,
   }),
-  sellerToken: PropTypes.string.isRequired,
+  ordersApi: ordersApiShape.isRequired,
   onClosed: PropTypes.func.isRequired,
   onApiError: PropTypes.func.isRequired,
   onClose: PropTypes.func.isRequired,

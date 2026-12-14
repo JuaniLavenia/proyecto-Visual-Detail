@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import useAuthStore from "../../stores/useAuthStore";
 import usePosStore from "../../stores/usePosStore";
-import { getPosSession, listStoreSellers } from "../../lib/pos-api";
+import { getPosSession, listStoreSellers, storeOrdersApi } from "../../lib/pos-api";
 import Deliveries from "./Deliveries";
 import PinDialog from "./PinDialog";
 import SaleScreen from "./SaleScreen";
@@ -18,6 +18,9 @@ export default function PosPage() {
   const navigate = useNavigate();
   const logoutWithApi = useAuthStore((state) => state.logoutWithApi);
   const { sellerToken, vendedor, setSeller, clearSeller } = usePosStore();
+  // Web orders and deliveries act as the active seller; a stable object keeps
+  // their loaders from re-running on every render
+  const ordersApi = useMemo(() => storeOrdersApi(sellerToken), [sellerToken]);
 
   const [sucursal, setSucursal] = useState(null);
   const [sellers, setSellers] = useState([]);
@@ -146,8 +149,8 @@ export default function PosPage() {
               />
             ) : (
               <>
-                <WebOrders sellerToken={sellerToken} onApiError={handleApiError} onOrderClosed={handleOrderClosed} />
-                <Deliveries sellerToken={sellerToken} refreshKey={deliveriesKey} onApiError={handleApiError} />
+                <WebOrders ordersApi={ordersApi} onApiError={handleApiError} onOrderClosed={handleOrderClosed} />
+                <Deliveries ordersApi={ordersApi} refreshKey={deliveriesKey} onApiError={handleApiError} />
               </>
             )}
             {/* Kept mounted under a web order ticket so a sale in progress is not lost */}

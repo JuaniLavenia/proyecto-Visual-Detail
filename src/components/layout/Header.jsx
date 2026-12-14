@@ -262,6 +262,14 @@ function Header() {
                           <Dollar className="w-5 h-5 mr-2" />
                           Resumen del día
                         </Link>
+                        <Link
+                          to="/adm/entregas"
+                          className="flex items-center px-4 py-3 text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                          onClick={() => setAdminDropdownOpen(false)}
+                        >
+                          <Location className="w-5 h-5 mr-2" />
+                          Pedidos y envíos
+                        </Link>
                       </div>
                     </div>
                   )}
@@ -488,6 +496,13 @@ function Header() {
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       Resumen del día
+                    </NavItem>
+                    <NavItem
+                      to="/adm/entregas"
+                      icon={<Location className="w-5 h-5" />}
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      Pedidos y envíos
                     </NavItem>
                   </>
                 )}

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "../../../components/common/Icons";
-import { createSeller, listSellers, updateSeller } from "../../../lib/pos-api";
+import { createSeller, linkSellerToMe, listSellers, unlinkSellerFromMe, updateSeller } from "../../../lib/pos-api";
+import useAuthStore from "../../../stores/useAuthStore";
 import { toast } from "../../../components/common/SimpleDialog";
 
 const PIN_PATTERN = /^\d{4,6}$/;
@@ -175,6 +176,7 @@ SellerDialog.propTypes = {
  * deleted (their sales keep them): they are deactivated.
  */
 export default function AdminSellers() {
+  const userId = useAuthStore((state) => state.userId);
   const [sellers, setSellers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -200,6 +202,25 @@ export default function AdminSellers() {
   const handleSaved = (_saved, message) => {
     toast(message, "success");
     load();
+  };
+
+  // "Soy yo": the admin acts as this seller in "Pedidos y envíos"
+  const toggleMine = async (seller, isMine) => {
+    setBusyId(seller._id);
+    try {
+      if (isMine) {
+        await unlinkSellerFromMe(seller._id);
+        toast(`Ya no sos ${seller.nombre} en el admin`, "success");
+      } else {
+        await linkSellerToMe(seller._id);
+        toast(`Ahora sos ${seller.nombre} en el admin`, "success");
+      }
+      await load();
+    } catch (err) {
+      toast(err?.message || "No se pudo actualizar", "danger");
+    } finally {
+      setBusyId(null);
+    }
   };
 
   const toggleActive = async (seller) => {
@@ -261,37 +282,60 @@ export default function AdminSellers() {
         )}
         {!loading && !loadError && sellers.length > 0 && (
           <ul className="space-y-3">
-            {sellers.map((seller) => (
-              <li
-                key={seller._id}
-                className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-gray-900/50 border border-white/5"
-              >
-                <div>
-                  <p className={`text-lg font-semibold ${seller.activo ? "" : "text-white/50"}`}>{seller.nombre}</p>
-                  <p className="text-sm text-white/60">
-                    {seller.activo ? "Activo" : "Desactivado"}
-                    {isLocked(seller) && ` · PIN bloqueado hasta las ${formatTime(seller.bloqueadoHasta)}`}
-                  </p>
-                </div>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setDialog({ open: true, seller })}
-                    className={`${BUTTON_CLASS} bg-white/10 border border-white/20 hover:bg-white/20`}
-                  >
-                    {isLocked(seller) ? "Editar / desbloquear" : "Editar"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => toggleActive(seller)}
-                    disabled={busyId === seller._id}
-                    className={`${BUTTON_CLASS} bg-white/10 border border-white/20 hover:bg-white/20`}
-                  >
-                    {seller.activo ? "Desactivar" : "Activar"}
-                  </button>
-                </div>
-              </li>
-            ))}
+            {sellers.map((seller) => {
+              const isMine = Boolean(seller.usuario) && String(seller.usuario) === String(userId);
+              const isOthers = Boolean(seller.usuario) && !isMine;
+              return (
+                <li
+                  key={seller._id}
+                  className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-gray-900/50 border border-white/5"
+                >
+                  <div>
+                    <p className={`text-lg font-semibold ${seller.activo ? "" : "text-white/50"}`}>
+                      {seller.nombre}
+                      {isMine && (
+                        <span className="ml-2 align-middle text-sm font-medium px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-200">
+                          Sos vos
+                        </span>
+                      )}
+                    </p>
+                    <p className="text-sm text-white/60">
+                      {seller.activo ? "Activo" : "Desactivado"}
+                      {isLocked(seller) && ` · PIN bloqueado hasta las ${formatTime(seller.bloqueadoHasta)}`}
+                      {isOthers && " · Vinculado a otro usuario del admin"}
+                      {isMine && !seller.activo && " · Activalo para usarlo en Pedidos y envíos"}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {(isMine || (seller.activo && !isOthers)) && (
+                      <button
+                        type="button"
+                        onClick={() => toggleMine(seller, isMine)}
+                        disabled={busyId === seller._id}
+                        className={`${BUTTON_CLASS} bg-white/10 border border-white/20 hover:bg-white/20`}
+                      >
+                        {isMine ? "No soy yo" : "Soy yo"}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setDialog({ open: true, seller })}
+                      className={`${BUTTON_CLASS} bg-white/10 border border-white/20 hover:bg-white/20`}
+                    >
+                      {isLocked(seller) ? "Editar / desbloquear" : "Editar"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleActive(seller)}
+                      disabled={busyId === seller._id}
+                      className={`${BUTTON_CLASS} bg-white/10 border border-white/20 hover:bg-white/20`}
+                    >
+                      {seller.activo ? "Desactivar" : "Activar"}
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>

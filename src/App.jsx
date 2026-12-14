@@ -48,6 +48,7 @@ const AdminTaxonomy = lazy(() => import('./pages/admin/Taxonomy'));
 const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'));
 const AdminOrders = lazy(() => import('./pages/admin/Orders'));
 const AdminSellers = lazy(() => import('./pages/admin/Sellers'));
+const AdminSalesSummary = lazy(() => import('./pages/admin/SalesSummary'));
 const PosPage = lazy(() => import('./pages/Pos'));
 
 // Layout components
@@ -165,6 +166,7 @@ function App() {
               <Route path="/adm/usuarios" element={<AdminUsers />} />
               <Route path="/adm/taxonomia" element={<AdminTaxonomy />} />
               <Route path="/adm/vendedores" element={<AdminSellers />} />
+              <Route path="/adm/resumen" element={<AdminSalesSummary />} />
             </Route>
           </Routes>
 

@@ -132,7 +132,7 @@ function AdminDashboard() {
           {/* Total Pedidos */}
           <div className="bg-surface border border-line rounded-xl p-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-raised rounded-lg text-muted">
+              <div className="p-2 bg-accent/10 rounded-lg text-accent">
                 <Package className="w-6 h-6" />
               </div>
               <div>
@@ -147,7 +147,7 @@ function AdminDashboard() {
           {/* Pendientes */}
           <div className="bg-surface border border-line rounded-xl p-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-raised rounded-lg text-muted">
+              <div className="p-2 bg-accent/10 rounded-lg text-accent">
                 <Clock className="w-6 h-6" />
               </div>
               <div>
@@ -162,7 +162,7 @@ function AdminDashboard() {
           {/* Completados */}
           <div className="bg-surface border border-line rounded-xl p-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-raised rounded-lg text-muted">
+              <div className="p-2 bg-accent/10 rounded-lg text-accent">
                 <Check className="w-6 h-6" />
               </div>
               <div>
@@ -177,7 +177,7 @@ function AdminDashboard() {
           {/* Productos Sin Stock */}
           <div className="bg-surface border border-line rounded-xl p-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-raised rounded-lg text-muted">
+              <div className="p-2 bg-accent/10 rounded-lg text-accent">
                 <Exclamation className="w-6 h-6" />
               </div>
               <div>
@@ -192,7 +192,7 @@ function AdminDashboard() {
           {/* Total Usuarios */}
           <div className="bg-surface border border-line rounded-xl p-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-raised rounded-lg text-muted">
+              <div className="p-2 bg-accent/10 rounded-lg text-accent">
                 <Users className="w-6 h-6" />
               </div>
               <div>
@@ -209,7 +209,7 @@ function AdminDashboard() {
         <div className="mt-4">
           <div className="bg-surface border border-line rounded-xl p-4 max-w-md">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-raised rounded-lg text-muted">
+              <div className="p-2 bg-accent/10 rounded-lg text-accent">
                 <Dollar className="w-6 h-6" />
               </div>
               <div>
@@ -226,21 +226,21 @@ function AdminDashboard() {
         <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-4">
           <Link
             to="/adm/pedidos"
-            className="flex items-center justify-center gap-2 bg-raised hover:bg-line border border-line-strong text-fg py-3 px-4 rounded-lg transition-colors"
+            className="flex items-center justify-center gap-2 bg-raised hover:bg-line border border-line-strong hover:border-accent/40 text-fg py-3 px-4 rounded-lg transition-colors"
           >
             <Package className="w-5 h-5" />
             <span className="font-medium">Ver Pedidos</span>
           </Link>
           <Link
             to="/adm/productos"
-            className="flex items-center justify-center gap-2 bg-raised hover:bg-line border border-line-strong text-fg py-3 px-4 rounded-lg transition-colors"
+            className="flex items-center justify-center gap-2 bg-raised hover:bg-line border border-line-strong hover:border-accent/40 text-fg py-3 px-4 rounded-lg transition-colors"
           >
             <Package className="w-5 h-5" />
             <span className="font-medium">Productos</span>
           </Link>
           <Link
             to="/adm/usuarios"
-            className="flex items-center justify-center gap-2 bg-raised hover:bg-line border border-line-strong text-fg py-3 px-4 rounded-lg transition-colors"
+            className="flex items-center justify-center gap-2 bg-raised hover:bg-line border border-line-strong hover:border-accent/40 text-fg py-3 px-4 rounded-lg transition-colors"
           >
             <Users className="w-5 h-5" />
             <span className="font-medium">Usuarios</span>
@@ -254,7 +254,7 @@ function AdminDashboard() {
           </Link>
           <Link
             to="/adm/taxonomia"
-            className="flex items-center justify-center gap-2 bg-raised hover:bg-line border border-line-strong text-fg py-3 px-4 rounded-lg transition-colors"
+            className="flex items-center justify-center gap-2 bg-raised hover:bg-line border border-line-strong hover:border-accent/40 text-fg py-3 px-4 rounded-lg transition-colors"
           >
             <Tag className="w-5 h-5" />
             <span className="font-medium">Marcas y Categorías</span>
@@ -264,10 +264,13 @@ function AdminDashboard() {
         {/* Recent Orders */}
         <div className="mt-8">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xl font-bold text-fg">Pedidos Recientes</h2>
+            <div>
+              <h2 className="text-xl font-bold text-fg">Pedidos Recientes</h2>
+              <div className="mt-2 w-10 h-0.5 bg-accent rounded-full" aria-hidden="true" />
+            </div>
             <Link
               to="/adm/pedidos"
-              className="text-muted hover:text-fg text-sm font-medium"
+              className="text-accent hover:text-accent-hover text-sm font-medium"
             >
               Ver todos →
             </Link>

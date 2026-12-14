@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
 import useAuthStore from "../../stores/useAuthStore";
 import useCartStore from "../../stores/useCartStore";
@@ -30,15 +30,20 @@ import {
   Tag,
 } from "../common/Icons";
 
-const NAV_ITEM_CLASS =
-  "flex items-center px-3 py-2.5 text-muted no-underline hover:text-fg hover:bg-raised rounded-lg transition-colors duration-200 cursor-pointer";
+const NAV_ITEM_BASE =
+  "flex items-center px-3 py-2.5 no-underline hover:text-fg hover:bg-raised rounded-lg transition-colors duration-200 cursor-pointer";
+const NAV_ITEM_CLASS = `${NAV_ITEM_BASE} text-muted`;
+// Current page: brighter label on a raised chip, icon in the accent.
+const NAV_ITEM_ACTIVE_CLASS = `${NAV_ITEM_BASE} text-fg bg-raised`;
 
 // compact: desktop bar between lg and xl shows icons only; the label stays
 // for screen readers and comes back at xl, where the full bar fits.
-function NavItemContent({ icon, children, compact = false }) {
+function NavItemContent({ icon, children, compact = false, active = false }) {
   return (
     <>
-      <span className="flex-shrink-0">{icon}</span>
+      <span className={`flex-shrink-0 ${active ? "text-accent" : ""}`}>
+        {icon}
+      </span>
       {compact ? (
         <>
           <span className="sr-only xl:hidden">{children}</span>
@@ -56,16 +61,21 @@ function NavItemContent({ icon, children, compact = false }) {
 // Navigation entry: a real link, so it can be opened in a new tab.
 function NavItem({ to, icon, children, onClick, compact = false }) {
   return (
-    <Link
+    <NavLink
       to={to}
-      className={NAV_ITEM_CLASS}
+      end={to === "/"}
+      className={({ isActive }) =>
+        isActive ? NAV_ITEM_ACTIVE_CLASS : NAV_ITEM_CLASS
+      }
       onClick={onClick}
       title={compact ? children : undefined}
     >
-      <NavItemContent icon={icon} compact={compact}>
-        {children}
-      </NavItemContent>
-    </Link>
+      {({ isActive }) => (
+        <NavItemContent icon={icon} compact={compact} active={isActive}>
+          {children}
+        </NavItemContent>
+      )}
+    </NavLink>
   );
 }
 
@@ -104,6 +114,7 @@ function Header() {
   const dropdownRef = useRef(null);
 
   const navigate = useNavigate();
+  const isAdminPage = useLocation().pathname.startsWith("/adm");
 
   const handleLogout = () => {
     logoutWithApi();
@@ -215,10 +226,12 @@ function Header() {
                   {isAdmin && (
                     <div className="relative" ref={dropdownRef}>
                       <button
-                        className="flex items-center px-4 py-2.5 text-muted no-underline hover:text-fg hover:bg-raised rounded-lg transition-colors duration-200 cursor-pointer"
+                        className={isAdminPage ? NAV_ITEM_ACTIVE_CLASS : NAV_ITEM_CLASS}
                         onClick={() => setAdminDropdownOpen(!adminDropdownOpen)}
                       >
-                        <Settings className="w-6 h-6" />
+                        <Settings
+                          className={`w-6 h-6 ${isAdminPage ? "text-accent" : ""}`}
+                        />
                         <span className="sr-only xl:hidden">Admin</span>
                         <span className="hidden xl:inline ml-2 font-medium">Admin</span>
                         <ChevronDown

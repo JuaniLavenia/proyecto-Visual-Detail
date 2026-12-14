@@ -128,7 +128,6 @@ function Login() {
           err?.code === "USER_INACTIVE"
             ? "Tu cuenta está desactivada. Contactá a un administrador."
             : getAuthErrorMessage(err, "Email o contraseña incorrectos"),
-        confirmButtonColor: "#eab308",
       });
     } finally {
       setIsLoading(false);
@@ -170,7 +169,6 @@ function Login() {
           err,
           "El email ya está registrado o los datos son inválidos",
         ),
-        confirmButtonColor: "#eab308",
       });
     } finally {
       setIsLoading(false);
@@ -191,19 +189,19 @@ function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 pt-20 lg:pt-36 pb-12 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-canvas pt-20 lg:pt-36 pb-12 flex items-center justify-center px-4">
       {/* Background Pattern */}
       <div className="fixed inset-0 bg-[url('https://cdn.shopify.com/s/files/1/0272/1346/3623/files/DSC6756-Edit_1024x1024.jpg?v=1634901495')] bg-cover bg-center opacity-10" />
-      <div className="fixed inset-0 bg-gradient-to-b from-gray-950/90 via-gray-950/95 to-gray-950/90" />
+      <div className="fixed inset-0 bg-canvas/90" />
 
       {/* Main Card */}
       <div className="relative w-full max-w-md">
         {/* Logo/Brand */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-white">
+          <h1 className="text-3xl font-bold text-fg">
             {isLoginForm ? "Bienvenido de nuevo" : "Crear cuenta"}
           </h1>
-          <p className="text-white/50 mt-2">
+          <p className="text-muted mt-2">
             {isLoginForm
               ? "Iniciá sesión para continuar"
               : "Completá tus datos para registrarte"}
@@ -211,19 +209,19 @@ function Login() {
         </div>
 
         {/* Form Card */}
-        <div className="bg-gray-900/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl">
+        <div className="bg-surface border border-line rounded-xl p-8">
           {/* Tab Switcher */}
-          <div className="flex mb-8 bg-white/5 rounded-xl p-1">
+          <div className="flex mb-8 bg-raised rounded-lg p-1">
             <button
               type="button"
               onClick={() => {
                 setIsLoginForm(true);
                 setErrors({});
               }}
-              className={`flex-1 py-3 rounded-lg text-sm font-medium transition-all duration-200 ${
+              className={`flex-1 py-3 min-h-11 rounded-lg text-sm font-medium transition-all duration-200 ${
                 isLoginForm
-                  ? "bg-yellow-500 text-gray-900 shadow-lg shadow-yellow-500/20"
-                  : "text-white/60 hover:text-white"
+                  ? "bg-fg text-canvas"
+                  : "text-muted hover:text-fg"
               }`}
             >
               Iniciar sesión
@@ -234,10 +232,10 @@ function Login() {
                 setIsLoginForm(false);
                 setErrors({});
               }}
-              className={`flex-1 py-3 rounded-lg text-sm font-medium transition-all duration-200 ${
+              className={`flex-1 py-3 min-h-11 rounded-lg text-sm font-medium transition-all duration-200 ${
                 !isLoginForm
-                  ? "bg-yellow-500 text-gray-900 shadow-lg shadow-yellow-500/20"
-                  : "text-white/60 hover:text-white"
+                  ? "bg-fg text-canvas"
+                  : "text-muted hover:text-fg"
               }`}
             >
               Registrarse
@@ -249,7 +247,7 @@ function Login() {
             <form onSubmit={handleLogin} className="space-y-5">
               {/* Email */}
               <div>
-                <label className="block text-white/70 text-sm mb-2">
+                <label className="block text-muted text-sm mb-2">
                   Email
                 </label>
                 <div className="relative">
@@ -259,11 +257,11 @@ function Login() {
                     value={loginData.email}
                     onChange={handleChange}
                     placeholder="tu@email.com"
-                    className={`w-full px-4 py-3 bg-gray-800/50 border rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-yellow-500/50 focus:bg-gray-800 transition-colors ${
-                      errors.email ? "border-red-500" : "border-white/10"
+                    className={`w-full px-4 py-3 bg-raised border rounded-lg text-fg placeholder-muted focus:outline-none focus:border-accent transition-colors ${
+                      errors.email ? "border-red-500" : "border-line"
                     }`}
                   />
-                  <div className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30">
+                  <div className="absolute right-3 top-1/2 -translate-y-1/2 text-muted">
                     <Mail className="w-5 h-5" />
                   </div>
                 </div>
@@ -274,7 +272,7 @@ function Login() {
 
               {/* Password */}
               <div>
-                <label className="block text-white/70 text-sm mb-2">
+                <label className="block text-muted text-sm mb-2">
                   Contraseña
                 </label>
                 <div className="relative">
@@ -284,15 +282,15 @@ function Login() {
                     value={loginData.password}
                     onChange={handleChange}
                     placeholder="••••••••"
-                    className={`w-full px-4 py-3 bg-gray-800/50 border rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-yellow-500/50 focus:bg-gray-800 transition-colors pr-12 ${
-                      errors.password ? "border-red-500" : "border-white/10"
+                    className={`w-full px-4 py-3 bg-raised border rounded-lg text-fg placeholder-muted focus:outline-none focus:border-accent transition-colors pr-12 ${
+                      errors.password ? "border-red-500" : "border-line"
                     }`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/50 transition-colors"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-fg transition-colors"
                   >
                     {showPassword ? (
                       <EyeOff className="w-5 h-5" />
@@ -307,7 +305,7 @@ function Login() {
                 <div className="text-right mt-2">
                   <Link
                     to="/recuperar"
-                    className="text-yellow-400 hover:text-yellow-300 text-sm transition-colors"
+                    className="text-muted hover:text-fg underline text-sm transition-colors"
                   >
                     ¿Olvidaste tu contraseña?
                   </Link>
@@ -318,7 +316,7 @@ function Login() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3.5 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-yellow-500/25 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-accent hover:bg-accent-hover text-on-accent font-semibold rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isLoading ? (
                   <>
@@ -335,7 +333,7 @@ function Login() {
             <form onSubmit={handleRegister} className="space-y-5">
               {/* Email */}
               <div>
-                <label className="block text-white/70 text-sm mb-2">
+                <label className="block text-muted text-sm mb-2">
                   Email
                 </label>
                 <input
@@ -344,8 +342,8 @@ function Login() {
                   value={registerData.email}
                   onChange={handleChange}
                   placeholder="tu@email.com"
-                  className={`w-full px-4 py-3 bg-gray-800/50 border rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-yellow-500/50 focus:bg-gray-800 transition-colors ${
-                    errors.email ? "border-red-500" : "border-white/10"
+                  className={`w-full px-4 py-3 bg-raised border rounded-lg text-fg placeholder-muted focus:outline-none focus:border-accent transition-colors ${
+                    errors.email ? "border-red-500" : "border-line"
                   }`}
                 />
                 {errors.email && (
@@ -355,7 +353,7 @@ function Login() {
 
               {/* Password */}
               <div>
-                <label className="block text-white/70 text-sm mb-2">
+                <label className="block text-muted text-sm mb-2">
                   Contraseña
                 </label>
                 <input
@@ -364,8 +362,8 @@ function Login() {
                   value={registerData.password}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className={`w-full px-4 py-3 bg-gray-800/50 border rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-yellow-500/50 focus:bg-gray-800 transition-colors ${
-                    errors.password ? "border-red-500" : "border-white/10"
+                  className={`w-full px-4 py-3 bg-raised border rounded-lg text-fg placeholder-muted focus:outline-none focus:border-accent transition-colors ${
+                    errors.password ? "border-red-500" : "border-line"
                   }`}
                 />
                 {errors.password && (
@@ -375,7 +373,7 @@ function Login() {
 
               {/* Confirm Password */}
               <div>
-                <label className="block text-white/70 text-sm mb-2">
+                <label className="block text-muted text-sm mb-2">
                   Confirmar contraseña
                 </label>
                 <input
@@ -384,10 +382,10 @@ function Login() {
                   value={registerData.password_confirmation}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className={`w-full px-4 py-3 bg-gray-800/50 border rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-yellow-500/50 focus:bg-gray-800 transition-colors ${
+                  className={`w-full px-4 py-3 bg-raised border rounded-lg text-fg placeholder-muted focus:outline-none focus:border-accent transition-colors ${
                     errors.password_confirmation
                       ? "border-red-500"
-                      : "border-white/10"
+                      : "border-line"
                   }`}
                 />
                 {errors.password_confirmation && (
@@ -395,7 +393,7 @@ function Login() {
                     {errors.password_confirmation}
                   </p>
                 )}
-                <p className="text-white/30 text-xs mt-2">
+                <p className="text-muted text-xs mt-2">
                   Entre {PASSWORD_MIN_LENGTH} y {PASSWORD_MAX_LENGTH} caracteres
                 </p>
               </div>
@@ -404,7 +402,7 @@ function Login() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3.5 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-yellow-500/25 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-accent hover:bg-accent-hover text-on-accent font-semibold rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isLoading ? (
                   <>
@@ -420,7 +418,7 @@ function Login() {
 
           {/* Toggle Form Link */}
           <div className="mt-6 text-center">
-            <p className="text-white/50 text-sm">
+            <p className="text-muted text-sm">
               {isLoginForm ? (
                 <>
                   ¿No tenés cuenta?{" "}
@@ -430,7 +428,7 @@ function Login() {
                       setIsLoginForm(false);
                       setErrors({});
                     }}
-                    className="text-yellow-400 hover:text-yellow-300 font-medium"
+                    className="text-fg underline hover:text-muted font-medium"
                   >
                     Registrate
                   </button>
@@ -444,7 +442,7 @@ function Login() {
                       setIsLoginForm(true);
                       setErrors({});
                     }}
-                    className="text-yellow-400 hover:text-yellow-300 font-medium"
+                    className="text-fg underline hover:text-muted font-medium"
                   >
                     Iniciá sesión
                   </button>
@@ -458,7 +456,7 @@ function Login() {
         <div className="text-center mt-6">
           <Link
             to="/"
-            className="text-white/40 hover:text-white/60 text-sm transition-colors inline-flex items-center gap-2"
+            className="text-muted hover:text-muted text-sm transition-colors inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             Volver al inicio

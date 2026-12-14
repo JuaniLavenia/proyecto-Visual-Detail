@@ -5,7 +5,7 @@ import api from "../../../lib/api";
 import { formatPrice } from "../../../lib/pricing";
 import { SHIPPING_TO_AGREE, deliveryLabel, formatAddress } from "../../../lib/delivery";
 import useAuthStore from "../../../stores/useAuthStore";
-import { Check, Close, Clock } from "../../../components/common/Icons";
+import { Check, Close, Clock, Exclamation, Package } from "../../../components/common/Icons";
 import "./OrdersTab.css";
 
 // The api interceptor does not unwrap: the body is { success, data: { pedidos } }.
@@ -77,15 +77,15 @@ const OrdersTab = () => {
         };
       case "Pendiente":
         return {
-          bg: "bg-yellow-500/10",
-          text: "text-yellow-400",
-          border: "border-yellow-500/20",
+          bg: "bg-amber-400/10",
+          text: "text-amber-400",
+          border: "border-amber-400/20",
         };
       default:
         return {
-          bg: "bg-gray-500/10",
-          text: "text-gray-400",
-          border: "border-gray-500/20",
+          bg: "bg-raised",
+          text: "text-muted",
+          border: "border-line",
         };
     }
   };
@@ -109,7 +109,7 @@ const OrdersTab = () => {
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className="h-32 bg-gray-800/50 rounded-xl animate-pulse"
+            className="h-32 bg-raised rounded-xl animate-pulse"
           />
         ))}
       </div>
@@ -119,11 +119,11 @@ const OrdersTab = () => {
   if (error) {
     return (
       <div className="text-center py-12">
-        <div className="text-5xl mb-4">⚠️</div>
-        <h3 className="text-lg font-semibold text-white mb-2">{error}</h3>
+        <div className="flex justify-center mb-4 text-muted"><Exclamation width="48px" height="48px" strokeWidth="1.5" /></div>
+        <h3 className="text-lg font-semibold text-fg mb-2">{error}</h3>
         <button
           onClick={fetchOrders}
-          className="mt-4 px-6 py-2 bg-yellow-500 text-gray-900 font-semibold rounded-lg hover:bg-yellow-400"
+          className="mt-4 px-6 py-2 min-h-11 bg-accent text-on-accent font-semibold rounded-lg hover:bg-accent-hover"
         >
           Reintentar
         </button>
@@ -135,10 +135,10 @@ const OrdersTab = () => {
     return (
       <div className="text-center py-12">
         <div className="text-5xl mb-4">📦</div>
-        <h3 className="text-lg font-semibold text-white mb-2">
+        <h3 className="text-lg font-semibold text-fg mb-2">
           No tienes pedidos
         </h3>
-        <p className="text-white/50">
+        <p className="text-muted">
           Cuando realices un pedido, aparecerá aquí
         </p>
       </div>
@@ -147,7 +147,7 @@ const OrdersTab = () => {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-xl font-semibold text-white mb-6">Mis Pedidos</h2>
+      <h2 className="text-xl font-semibold text-fg mb-6">Mis Pedidos</h2>
 
       {ordersInfo.map((order) => {
         const statusStyle = getStatusStyle(order.estado);
@@ -155,15 +155,15 @@ const OrdersTab = () => {
         return (
           <div
             key={order._id}
-            className={`bg-gray-800/30 border ${statusStyle.border} rounded-xl p-5 hover:bg-gray-800/50 transition-colors`}
+            className={`bg-surface border ${statusStyle.border} rounded-xl p-5 hover:bg-raised transition-colors`}
           >
             {/* Header */}
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-lg text-white font-semibold">
+                <h3 className="text-lg text-fg font-semibold">
                   Pedido #{order.numeroPedido}
                 </h3>
-                <p className="text-white/50 text-sm">ID: {order._id}</p>
+                <p className="text-muted text-sm">ID: {order._id}</p>
               </div>
               <div
                 className={`flex items-center gap-2 px-3 py-1.5 ${statusStyle.bg} ${statusStyle.text} rounded-full text-sm font-medium`}
@@ -175,20 +175,20 @@ const OrdersTab = () => {
 
             {/* Products */}
             <div className="space-y-2 mb-4">
-              <p className="text-white/50 text-sm font-medium">Productos:</p>
+              <p className="text-muted text-sm font-medium">Productos:</p>
               {order.productos?.map((producto, index) => (
                 <div
                   key={producto._id ?? index}
-                  className="flex items-center justify-between gap-3 py-2 px-3 bg-gray-900/30 rounded-lg"
+                  className="flex items-center justify-between gap-3 py-2 px-3 bg-raised rounded-lg"
                 >
                   <div className="min-w-0">
-                    <p className="text-white break-words">{producto.nombre}</p>
-                    <p className="text-white/50 text-sm">
+                    <p className="text-fg break-words">{producto.nombre}</p>
+                    <p className="text-muted text-sm">
                       {hasQuantity(producto) ? `x${producto.cantidad}` : "x —"}{" "}
                       · {formatPrice(producto.precio)} c/u
                     </p>
                   </div>
-                  <span className="text-white/70 text-sm font-medium flex-shrink-0">
+                  <span className="text-muted text-sm font-medium flex-shrink-0">
                     {formatPrice(lineSubtotal(producto))}
                   </span>
                 </div>
@@ -196,8 +196,8 @@ const OrdersTab = () => {
             </div>
 
             {/* How it is received (orders from before deliveries are pickups) */}
-            <p className="text-white/70 text-sm mb-4">
-              <span className="text-white/50">Entrega: </span>
+            <p className="text-muted text-sm mb-4">
+              <span className="text-muted">Entrega: </span>
               {deliveryLabel(order.tipoEntrega)}
               {order.tipoEntrega === "envio" && (
                 <>
@@ -206,7 +206,7 @@ const OrdersTab = () => {
                       {formatAddress(order.direccionEnvio)}
                     </span>
                   )}
-                  <span className="block text-white/50">
+                  <span className="block text-muted">
                     {order.costoEnvio > 0
                       ? `Envío: ${formatPrice(order.costoEnvio)}`
                       : SHIPPING_TO_AGREE}
@@ -216,8 +216,8 @@ const OrdersTab = () => {
             </p>
 
             {/* Total & Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/5">
-              <div className="text-white font-semibold">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-line">
+              <div className="text-fg font-semibold">
                 Total: {formatPrice(order.total)}
               </div>
 
@@ -225,7 +225,7 @@ const OrdersTab = () => {
                 <button
                   onClick={() => handleCancel(order._id)}
                   disabled={Boolean(cancellingId)}
-                  className="px-4 py-2 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-2 min-h-11 bg-red-500/10 text-red-400 hover:bg-red-500/20 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {cancellingId === order._id
                     ? "Cancelando..."

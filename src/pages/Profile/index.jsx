@@ -8,23 +8,23 @@ const Profile = () => {
   const [activeTab, setActiveTab] = useState("pedidos");
 
   return (
-    <div className="min-h-screen bg-gray-950 pt-20 lg:pt-24 pb-12">
+    <div className="min-h-screen bg-canvas pt-20 lg:pt-24 pb-12">
       {/* Header */}
-      <div className="bg-gradient-to-b from-gray-900 to-gray-950 border-b border-white/5">
+      <div className="bg-surface border-b border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center gap-4">
             <Link
               to="/"
               aria-label="Volver al inicio"
-              className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+              className="p-2 min-h-11 min-w-11 flex items-center justify-center text-muted hover:text-fg hover:bg-raised rounded-lg transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <div>
-              <h1 className="text-2xl lg:text-3xl font-bold text-white">
+              <h1 className="text-2xl lg:text-3xl font-bold text-fg">
                 Mi Perfil
               </h1>
-              <p className="text-white/50 mt-1">
+              <p className="text-muted mt-1">
                 Gestiona tus pedidos y información personal
               </p>
             </div>
@@ -42,10 +42,10 @@ const Profile = () => {
             aria-selected={activeTab === "pedidos"}
             aria-controls={activeTab === "pedidos" ? "profile-panel" : undefined}
             onClick={() => setActiveTab("pedidos")}
-            className={`flex-1 py-4 px-6 rounded-xl font-medium transition-all duration-200 flex items-center justify-center gap-3 ${
+            className={`flex-1 py-4 px-6 min-h-11 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center gap-3 ${
               activeTab === "pedidos"
-                ? "bg-yellow-500 text-gray-900 shadow-lg shadow-yellow-500/20"
-                : "bg-gray-900/50 text-white/70 border border-white/10 hover:bg-gray-800/50 hover:border-white/20"
+                ? "bg-fg text-canvas"
+                : "bg-surface text-muted border border-line hover:bg-raised hover:border-line-strong"
             }`}
           >
             <Package className="w-5 h-5" />
@@ -58,10 +58,10 @@ const Profile = () => {
             aria-selected={activeTab === "informacion-personal"}
             aria-controls={activeTab === "informacion-personal" ? "profile-panel" : undefined}
             onClick={() => setActiveTab("informacion-personal")}
-            className={`flex-1 py-4 px-6 rounded-xl font-medium transition-all duration-200 flex items-center justify-center gap-3 ${
+            className={`flex-1 py-4 px-6 min-h-11 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center gap-3 ${
               activeTab === "informacion-personal"
-                ? "bg-yellow-500 text-gray-900 shadow-lg shadow-yellow-500/20"
-                : "bg-gray-900/50 text-white/70 border border-white/10 hover:bg-gray-800/50 hover:border-white/20"
+                ? "bg-fg text-canvas"
+                : "bg-surface text-muted border border-line hover:bg-raised hover:border-line-strong"
             }`}
           >
             <User className="w-5 h-5" />
@@ -76,7 +76,7 @@ const Profile = () => {
           id="profile-panel"
           aria-labelledby={`tab-${activeTab}`}
           tabIndex={0}
-          className="bg-gray-900/50 border border-white/5 rounded-2xl p-6"
+          className="bg-surface border border-line rounded-xl p-6"
         >
           {activeTab === "pedidos" && <OrdersTab />}
           {activeTab === "informacion-personal" && <PersonalInfoTab />}

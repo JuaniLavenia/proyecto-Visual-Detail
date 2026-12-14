@@ -34,8 +34,8 @@ const getFieldErrors = (err) => {
 };
 
 const inputClass = (hasError) =>
-  `w-full px-4 py-3 bg-gray-800/50 border rounded-xl text-white placeholder-white/30 focus:outline-none focus:border-yellow-500/50 focus:bg-gray-800 transition-colors pr-12 ${
-    hasError ? "border-red-500" : "border-white/10"
+  `w-full px-4 py-3 bg-raised border rounded-lg text-fg placeholder-muted focus:outline-none focus:border-accent transition-colors pr-12 ${
+    hasError ? "border-red-500" : "border-line"
   }`;
 
 function ResetPassword() {
@@ -96,7 +96,6 @@ function ResetPassword() {
         icon: "success",
         title: "¡Listo!",
         text: data?.message || "Contraseña restablecida. Ya podés iniciar sesión.",
-        confirmButtonColor: "#eab308",
       });
       navigate("/login", { replace: true });
     } catch (err) {
@@ -119,7 +118,6 @@ function ResetPassword() {
             : err?.code === "USER_INACTIVE"
               ? "Tu cuenta está desactivada. Contactá a un administrador."
               : "Intentá de nuevo más tarde.",
-          confirmButtonColor: "#eab308",
         });
       }
     } finally {
@@ -132,33 +130,33 @@ function ResetPassword() {
       type="button"
       onClick={() => setShowPassword(!showPassword)}
       aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
-      className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/50 transition-colors"
+      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-fg transition-colors"
     >
       {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
     </button>
   );
 
   return (
-    <div className="min-h-screen bg-gray-950 pt-20 lg:pt-36 pb-12 flex items-center justify-center px-4">
-      <div className="fixed inset-0 bg-gradient-to-b from-gray-950/90 via-gray-950/95 to-gray-950/90" />
+    <div className="min-h-screen bg-canvas pt-20 lg:pt-36 pb-12 flex items-center justify-center px-4">
+      <div className="fixed inset-0 bg-canvas/90" />
 
       <div className="relative w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-white">Nueva contraseña</h1>
-          <p className="text-white/50 mt-2">
+          <h1 className="text-3xl font-bold text-fg">Nueva contraseña</h1>
+          <p className="text-muted mt-2">
             Elegí una contraseña nueva para tu cuenta
           </p>
         </div>
 
-        <div className="bg-gray-900/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl">
+        <div className="bg-surface border border-line rounded-xl p-8">
           {invalidLinkMessage ? (
             <div className="space-y-6 text-center">
-              <p className="text-white/80" role="alert">
+              <p className="text-fg" role="alert">
                 {invalidLinkMessage}
               </p>
               <Link
                 to="/recuperar"
-                className="block w-full py-3.5 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold rounded-xl transition-all duration-200"
+                className="block w-full py-3.5 bg-accent hover:bg-accent-hover text-on-accent font-semibold rounded-lg transition-colors duration-200"
               >
                 Pedir un link nuevo
               </Link>
@@ -168,7 +166,7 @@ function ResetPassword() {
               <div>
                 <label
                   htmlFor="reset-password"
-                  className="block text-white/70 text-sm mb-2"
+                  className="block text-muted text-sm mb-2"
                 >
                   Nueva contraseña
                 </label>
@@ -194,7 +192,7 @@ function ResetPassword() {
               <div>
                 <label
                   htmlFor="reset-password-confirmation"
-                  className="block text-white/70 text-sm mb-2"
+                  className="block text-muted text-sm mb-2"
                 >
                   Confirmar contraseña
                 </label>
@@ -214,7 +212,7 @@ function ResetPassword() {
                     {errors.password_confirmation}
                   </p>
                 )}
-                <p className="text-white/30 text-xs mt-2">
+                <p className="text-muted text-xs mt-2">
                   Entre {PASSWORD_MIN_LENGTH} y {PASSWORD_MAX_LENGTH} caracteres
                 </p>
               </div>
@@ -222,7 +220,7 @@ function ResetPassword() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3.5 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-yellow-500/25 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-accent hover:bg-accent-hover text-on-accent font-semibold rounded-lg transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isLoading ? (
                   <>
@@ -240,7 +238,7 @@ function ResetPassword() {
         <div className="text-center mt-6">
           <Link
             to="/login"
-            className="text-white/40 hover:text-white/60 text-sm transition-colors inline-flex items-center gap-2"
+            className="text-muted hover:text-muted text-sm transition-colors inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             Volver a iniciar sesión

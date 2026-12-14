@@ -187,8 +187,7 @@ function Carrito() {
       text: `¿Querés eliminar ${product.name} del carrito?`,
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#eab308",
-      cancelButtonColor: "#ef4444",
+      customClass: { confirmButton: "swal-danger" },
       confirmButtonText: "Sí, eliminar",
       cancelButtonText: "Cancelar",
     }).then(async (result) => {
@@ -391,7 +390,6 @@ function Carrito() {
           icon: "warning",
           title: "Sesión expirada",
           text: "Iniciá sesión de nuevo para enviar tu pedido",
-          confirmButtonColor: "#eab308",
         });
         navigate("/login");
         return;
@@ -404,7 +402,6 @@ function Carrito() {
           icon: "warning",
           title: "Intentá de nuevo",
           text: error.message || "Hubo otra operación al mismo tiempo",
-          confirmButtonColor: "#eab308",
         });
         return;
       }
@@ -419,7 +416,6 @@ function Carrito() {
           text:
             error.message ||
             "Uno de los productos no tiene stock suficiente. Ajustá las cantidades",
-          confirmButtonColor: "#eab308",
         });
         fetchCartItems();
         return;
@@ -435,7 +431,6 @@ function Carrito() {
           text:
             error.message ||
             "Uno de los productos del carrito ya no está disponible",
-          confirmButtonColor: "#eab308",
         });
         fetchCartItems();
         return;
@@ -471,34 +466,34 @@ function Carrito() {
 
   if (isFetching) {
     return (
-      <div className="min-h-screen bg-gray-950 pt-20 lg:pt-24 flex items-center justify-center">
+      <div className="min-h-screen bg-canvas pt-20 lg:pt-24 flex items-center justify-center">
         <div className="text-center">
-          <Spinner className="w-10 h-10 text-yellow-500 mx-auto mb-4" />
-          <p className="text-white/50">Cargando carrito...</p>
+          <Spinner className="w-10 h-10 text-muted mx-auto mb-4" />
+          <p className="text-muted">Cargando carrito...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 pt-20 lg:pt-24 pb-12">
+    <div className="min-h-screen bg-canvas pt-20 lg:pt-24 pb-12">
       {/* Header */}
-      <div className="bg-gradient-to-b from-gray-900 to-gray-950 border-b border-white/5">
+      <div className="bg-surface border-b border-line">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center gap-4 mb-2">
             <Link
               to="/productos"
               aria-label="Volver a productos"
-              className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+              className="p-2 min-h-11 min-w-11 flex items-center justify-center text-muted hover:text-fg hover:bg-raised rounded-lg transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <div>
-              <h1 className="text-2xl lg:text-3xl font-bold text-white flex items-center gap-3">
-                <ShoppingCart className="w-7 h-7 text-yellow-400" />
+              <h1 className="text-2xl lg:text-3xl font-bold text-fg flex items-center gap-3">
+                <ShoppingCart className="w-7 h-7 text-fg" />
                 Carrito de Compras
               </h1>
-              <p className="text-white/50 mt-1">
+              <p className="text-muted mt-1">
                 {cartItems.length} producto{cartItems.length !== 1 ? "s" : ""}{" "}
                 en tu carrito
               </p>
@@ -511,18 +506,18 @@ function Carrito() {
         {cartItems.length === 0 ? (
           /* Empty State */
           <div className="text-center py-20">
-            <div className="w-20 h-20 bg-gray-800/50 rounded-2xl flex items-center justify-center mx-auto mb-6">
-              <ShoppingCart className="w-10 h-10 text-white/20" />
+            <div className="w-20 h-20 bg-raised rounded-2xl flex items-center justify-center mx-auto mb-6">
+              <ShoppingCart className="w-10 h-10 text-muted" />
             </div>
-            <h2 className="text-xl font-semibold text-white mb-2">
+            <h2 className="text-xl font-semibold text-fg mb-2">
               Tu carrito está vacío
             </h2>
-            <p className="text-white/50 mb-8">
+            <p className="text-muted mb-8">
               Agregá productos desde el catálogo para comenzar tu pedido
             </p>
             <Link
               to="/productos"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold rounded-xl transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 min-h-11 bg-accent hover:bg-accent-hover text-on-accent font-semibold rounded-lg transition-colors"
             >
               <Package className="w-5 h-5" />
               Ver productos
@@ -535,7 +530,7 @@ function Carrito() {
               {cartItems.map((item) => (
                 <div
                   key={item.product._id}
-                  className="bg-gray-900/50 border border-white/5 rounded-2xl overflow-hidden hover:border-white/10 transition-colors"
+                  className="bg-surface border border-line rounded-xl overflow-hidden hover:border-line-strong transition-colors"
                 >
                   <div className="p-5 flex gap-4">
                     {/* Image */}
@@ -544,12 +539,12 @@ function Carrito() {
                         <img
                           src={getImageUrl(item.product)}
                           alt={item.product.name}
-                          className="w-20 h-20 object-cover rounded-xl"
+                          className="w-20 h-20 object-cover rounded-lg"
                           onError={() => handleImageError(item.product._id)}
                         />
                       ) : (
-                        <div className="w-20 h-20 bg-gray-800 rounded-xl flex items-center justify-center">
-                          <Image className="w-8 h-8 text-white/20" />
+                        <div className="w-20 h-20 bg-raised rounded-lg flex items-center justify-center">
+                          <Image className="w-8 h-8 text-muted" />
                         </div>
                       )}
                     </div>
@@ -558,28 +553,28 @@ function Carrito() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <h3 className="text-lg text-white font-semibold truncate">
+                          <h3 className="text-lg text-fg font-semibold truncate">
                             {item.product.name}
                           </h3>
                           <div className="flex items-center gap-2 mt-1">
-                            <span className="text-yellow-400/80 text-sm font-medium">
+                            <span className="text-muted text-sm font-medium">
                               {item.product.brand}
                             </span>
                             {item.product.capacity && (
-                              <span className="text-white/30 text-xs">
+                              <span className="text-muted text-xs">
                                 · {item.product.capacity}
                               </span>
                             )}
                           </div>
                           <div className="flex items-baseline gap-2 mt-2">
-                            <span className="text-green-400 font-bold text-lg">
+                            <span className="text-fg font-bold text-lg">
                               ${unitPrice(item).toLocaleString("es-AR")}
                             </span>
                             {/* Reference for admins only: a mayorista already sees it above */}
                             {canSeeWholesalePrice(role) && role !== "mayorista" &&
                               typeof item.product.precioMayorista ===
                                 "number" && (
-                              <span className="text-white/30 text-xs">
+                              <span className="text-muted text-xs">
                                 Mayorista: $
                                 {item.product.precioMayorista?.toLocaleString(
                                   "es-AR",
@@ -591,11 +586,11 @@ function Carrito() {
 
                         {/* Subtotal */}
                         <div className="text-right flex-shrink-0">
-                          <p className="text-white font-bold text-lg">
+                          <p className="text-fg font-bold text-lg">
                             $
                             {lineTotal(item).toLocaleString("es-AR")}
                           </p>
-                          <p className="text-white/30 text-xs">
+                          <p className="text-muted text-xs">
                             x{item.quantity}
                           </p>
                         </div>
@@ -613,11 +608,11 @@ function Carrito() {
                               )
                             }
                             aria-label={`Restar una unidad de ${item.product.name}`}
-                            className="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white/70 hover:text-white transition-colors"
+                            className="p-2 min-h-11 min-w-11 flex items-center justify-center bg-raised hover:bg-line rounded-lg text-muted hover:text-fg transition-colors"
                           >
                             <Minus className="w-4 h-4" />
                           </button>
-                          <span className="w-10 text-center text-white font-semibold">
+                          <span className="w-10 text-center text-fg font-semibold">
                             {item.quantity}
                           </span>
                           <button
@@ -630,12 +625,12 @@ function Carrito() {
                             }
                             disabled={item.quantity >= item.product.stock}
                             aria-label={`Sumar una unidad de ${item.product.name}`}
-                            className="p-2 bg-white/5 hover:bg-white/10 rounded-lg text-white/70 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                            className="p-2 min-h-11 min-w-11 flex items-center justify-center bg-raised hover:bg-line rounded-lg text-muted hover:text-fg disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                           >
                             <Plus className="w-4 h-4" />
                           </button>
                           {item.product.stock && (
-                            <span className="text-white/30 text-xs ml-2">
+                            <span className="text-muted text-xs ml-2">
                               {item.product.stock} disponibles
                             </span>
                           )}
@@ -644,7 +639,7 @@ function Carrito() {
                         <button
                           onClick={() => handleRemoveFromCart(item.product)}
                           aria-label={`Eliminar ${item.product.name} del carrito`}
-                          className="p-2 text-red-400/70 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+                          className="p-2 min-h-11 min-w-11 flex items-center justify-center text-red-400/70 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
                         >
                           <Trash className="w-5 h-5" />
                         </button>
@@ -656,28 +651,28 @@ function Carrito() {
             </div>
 
             {/* Summary */}
-            <div className="mt-6 bg-gray-900/50 border border-white/5 rounded-2xl p-6">
+            <div className="mt-6 bg-surface border border-line rounded-xl p-6">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-white/50">Cantidad de productos</span>
-                <span className="text-white font-medium">
+                <span className="text-muted">Cantidad de productos</span>
+                <span className="text-fg font-medium">
                   {cartItems.reduce((acc, i) => acc + i.quantity, 0)} unidades
                 </span>
               </div>
               <div className="flex items-center justify-between mb-6">
-                <span className="text-white/50">Subtotal</span>
-                <span className="text-white font-semibold">
+                <span className="text-muted">Subtotal</span>
+                <span className="text-fg font-semibold">
                   ${calculateTotal().toLocaleString("es-AR")}
                 </span>
               </div>
               {tipoEntrega === "envio" && (
-                <p className="text-white/60 text-xs text-center mb-2">
+                <p className="text-muted text-xs text-center mb-2">
                   {SHIPPING_TO_AGREE}
                 </p>
               )}
-              <div className="border-t border-white/5 mb-6" />
+              <div className="border-t border-line mb-6" />
               <div className="flex items-center justify-between mb-6">
-                <span className="text-white font-semibold text-lg">Total</span>
-                <span className="text-yellow-400 font-bold text-2xl">
+                <span className="text-fg font-semibold text-lg">Total</span>
+                <span className="text-fg font-bold text-2xl">
                   ${calculateTotal().toLocaleString("es-AR")}
                 </span>
               </div>
@@ -686,14 +681,14 @@ function Carrito() {
               <div className="flex flex-col sm:flex-row gap-3">
                 <button
                   onClick={handleCopyToClipboard}
-                  className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-white/10 text-white font-medium rounded-xl border border-white/20 hover:bg-white/20 transition-colors"
+                  className="flex-1 flex items-center justify-center gap-2 px-6 py-3 min-h-11 bg-raised text-fg font-medium rounded-lg border border-line-strong hover:bg-line transition-colors"
                 >
                   <Copy className="w-5 h-5" />
                   Copiar pedido
                 </button>
                 <button
                   onClick={() => setShowModal(true)}
-                  className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-yellow-500/25"
+                  className="flex-1 flex items-center justify-center gap-2 px-6 py-3 min-h-11 bg-accent hover:bg-accent-hover text-on-accent font-semibold rounded-lg transition-colors duration-200"
                 >
                   <Send className="w-5 h-5" />
                   Finalizar pedido
@@ -708,24 +703,24 @@ function Carrito() {
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-canvas/70"
             onClick={closeModal}
           />
-          <div className="relative w-full max-w-lg max-h-[90vh] flex flex-col bg-gray-900 border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
+          <div className="relative w-full max-w-lg max-h-[90vh] flex flex-col bg-surface border border-line rounded-xl overflow-hidden">
             {/* Header */}
-            <div className="flex items-center justify-between px-6 pt-4 pb-3 shrink-0 border-b border-white/10">
+            <div className="flex items-center justify-between px-6 pt-4 pb-3 shrink-0 border-b border-line">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-yellow-500/10 rounded-lg">
-                  <Tag className="w-5 h-5 text-yellow-400" />
+                <div className="p-2 bg-raised rounded-lg">
+                  <Tag className="w-5 h-5 text-muted" />
                 </div>
-                <h2 className="text-lg! mb-0! font-semibold text-white">
+                <h2 className="text-lg! mb-0! font-semibold text-fg">
                   Resumen del pedido
                 </h2>
               </div>
               <button
                 onClick={closeModal}
                 aria-label="Cerrar"
-                className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-full transition-colors"
+                className="p-2 min-h-11 min-w-11 flex items-center justify-center text-muted hover:text-fg hover:bg-raised rounded-lg transition-colors"
               >
                 <Close className="w-5 h-5" />
               </button>
@@ -733,7 +728,7 @@ function Carrito() {
 
             {/* Scrollable body: items only */}
             <div className="flex-1 min-h-20 overflow-y-auto px-6 py-3">
-              <div className="bg-gray-800/30 rounded-xl px-4 py-3">
+              <div className="bg-raised rounded-xl px-4 py-3">
                 <div className="space-y-3">
                   {cartItems.map((item) => (
                     <div
@@ -741,12 +736,12 @@ function Carrito() {
                       className="flex items-center justify-between text-sm"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-white/50 bg-gray-700/50 px-2 py-0.5 rounded">
+                        <span className="text-muted bg-line px-2 py-0.5 rounded">
                           x{item.quantity}
                         </span>
-                        <span className="text-white">{item.product.name}</span>
+                        <span className="text-fg">{item.product.name}</span>
                       </div>
-                      <span className="text-white/70">
+                      <span className="text-muted">
                         $
                         {lineTotal(item).toLocaleString("es-AR")}
                       </span>
@@ -783,7 +778,7 @@ function Carrito() {
             </div>
 
             {/* Footer: phone, total, notice and actions stay visible */}
-            <div className="shrink-0 px-6 pt-3 pb-4 border-t border-white/10">
+            <div className="shrink-0 px-6 pt-3 pb-4 border-t border-line">
               {/* Contact phone */}
               <CheckoutPhoneField
                 storedPhone={storedPhone}
@@ -805,14 +800,14 @@ function Carrito() {
                 onSubmit={handlePayment}
               />
 
-              <div className="flex items-center justify-between mb-2 px-3 py-2 bg-yellow-500/10 border border-yellow-500/20 rounded-xl">
-                <span className="text-white font-medium">Total a pagar</span>
-                <span className="text-yellow-400 font-bold text-xl">
+              <div className="flex items-center justify-between mb-2 px-3 py-2 bg-raised border border-line rounded-lg">
+                <span className="text-fg font-medium">Total a pagar</span>
+                <span className="text-fg font-bold text-xl">
                   ${calculateTotal().toLocaleString("es-AR")}
                 </span>
               </div>
 
-              <p className="text-white/50 text-xs text-center mb-4">
+              <p className="text-muted text-xs text-center mb-4">
                 Al enviar el pedido te redirigimos a WhatsApp para completar la
                 compra con el vendedor.
               </p>
@@ -820,14 +815,14 @@ function Carrito() {
               <div className="flex gap-3">
                 <button
                   onClick={closeModal}
-                  className="flex-1 py-2.5! bg-white/10 text-white font-medium rounded-xl border border-white/20 hover:bg-white/20 transition-colors"
+                  className="flex-1 py-2.5! min-h-11 bg-raised text-fg font-medium rounded-lg border border-line-strong hover:bg-line transition-colors"
                 >
                   Cancelar
                 </button>
                 <button
                   onClick={handlePayment}
                   disabled={isLoading || checkingPhone || checkingAddress}
-                  className="flex-1 py-2.5! bg-green-500 hover:bg-green-400 text-white font-semibold rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="flex-1 py-2.5! min-h-11 bg-accent hover:bg-accent-hover text-on-accent font-semibold rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {isLoading ? (
                     <>

@@ -15,6 +15,7 @@ import {
   Close,
   ChevronLeft,
   ChevronRight,
+  Exclamation,
 } from "../../components/common/Icons";
 import {
   PAGE_SIZES,
@@ -124,17 +125,17 @@ function SearchClean() {
   const activePills = [
     category && {
       key: "category",
-      label: `📂 ${categoryLabel}`,
+      label: categoryLabel,
       onRemove: () => updateParams({ category: null }),
     },
     brand && {
       key: "brand",
-      label: `🏷️ ${brandLabel}`,
+      label: brandLabel,
       onRemove: () => updateParams({ brand: null }),
     },
     search && {
       key: "search",
-      label: `🔍 "${search}"`,
+      label: `"${search}"`,
       onRemove: () => updateParams({ search: null }),
     },
   ].filter(Boolean);
@@ -162,17 +163,17 @@ function SearchClean() {
   const lastShown = Math.min(page * limit, totalRows);
 
   return (
-    <div className="min-h-screen bg-gray-950 pt-20 lg:pt-24">
+    <div className="min-h-screen bg-canvas pt-20 lg:pt-24">
       {/* Header Section */}
-      <div className="bg-gradient-to-b from-gray-900 to-gray-950 border-b border-white/5">
+      <div className="bg-surface border-b border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             {/* Title */}
             <div>
-              <h1 className="text-2xl lg:text-3xl font-bold text-white">
+              <h1 className="text-2xl lg:text-3xl font-bold text-fg">
                 {sectionTitle}
               </h1>
-              <p className="text-white/50 mt-1">
+              <p className="text-muted mt-1">
                 {!isLoading && !error && (
                   <span>
                     {totalRows} producto{totalRows !== 1 ? "s" : ""} encontrado
@@ -187,12 +188,12 @@ function SearchClean() {
               {/* Filter Toggle Button */}
               <button
                 onClick={() => setIsSidebarOpen(true)}
-                className="flex items-center gap-2 px-4 py-2.5 bg-white/10 text-white rounded-xl border border-white/20 hover:bg-white/20 transition-colors"
+                className="flex items-center gap-2 px-4 py-2.5 min-h-11 bg-raised text-fg rounded-lg border border-line-strong hover:bg-line transition-colors"
               >
                 <Filter width="20px" height="20px" strokeWidth="1.5" />
                 Filtros
                 {activeFilterCount > 0 && (
-                  <span className="px-1.5 py-0.5 bg-yellow-500 text-gray-900 text-xs rounded-full">
+                  <span className="px-1.5 py-0.5 bg-fg text-canvas text-xs rounded-full">
                     {activeFilterCount}
                   </span>
                 )}
@@ -200,20 +201,20 @@ function SearchClean() {
 
               {/* Sort */}
               <div className="flex items-center gap-2">
-                <label htmlFor="plp-sort" className="text-white/50 text-sm">
+                <label htmlFor="plp-sort" className="text-muted text-sm">
                   Ordenar:
                 </label>
                 <select
                   id="plp-sort"
                   value={sort}
                   onChange={(e) => handleSortChange(e.target.value)}
-                  className="bg-white/10 text-white border border-white/20 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-yellow-500"
+                  className="bg-raised text-fg border border-line-strong rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-accent"
                 >
                   {SORT_OPTIONS.map((option) => (
                     <option
                       key={option.value || "default"}
                       value={option.value}
-                      className="bg-gray-900"
+                      className="bg-surface"
                     >
                       {option.label}
                     </option>
@@ -223,17 +224,17 @@ function SearchClean() {
 
               {/* Page Size */}
               <div className="hidden md:flex items-center gap-2">
-                <label htmlFor="plp-size" className="text-white/50 text-sm">
+                <label htmlFor="plp-size" className="text-muted text-sm">
                   Mostrar:
                 </label>
                 <select
                   id="plp-size"
                   value={limit}
                   onChange={(e) => handleSizeChange(Number(e.target.value))}
-                  className="bg-white/10 text-white border border-white/20 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-yellow-500"
+                  className="bg-raised text-fg border border-line-strong rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-accent"
                 >
                   {PAGE_SIZES.map((size) => (
-                    <option key={size} value={size} className="bg-gray-900">
+                    <option key={size} value={size} className="bg-surface">
                       {size}
                     </option>
                   ))}
@@ -245,18 +246,18 @@ function SearchClean() {
           {/* Active Filter Pills */}
           {activePills.length > 0 && (
             <div className="mt-4 flex items-center gap-2 flex-wrap">
-              <span className="text-white/50 text-sm">
+              <span className="text-muted text-sm">
                 {activePills.length === 1 ? "Filtro activo:" : "Filtros activos:"}
               </span>
               {activePills.map((pill) => (
                 <span
                   key={pill.key}
-                  className="inline-flex items-center gap-1 px-3 py-1 bg-yellow-500/20 text-yellow-400 text-sm rounded-full"
+                  className="inline-flex items-center gap-1 px-3 py-1 bg-fg text-canvas text-sm rounded-full"
                 >
                   {pill.label}
                   <button
                     onClick={pill.onRemove}
-                    className="ml-1 hover:text-white"
+                    className="ml-1 opacity-70 hover:opacity-100"
                     aria-label="Quitar filtro"
                   >
                     ×
@@ -266,7 +267,7 @@ function SearchClean() {
               {activePills.length > 1 && (
                 <button
                   onClick={clearAll}
-                  className="text-white/50 text-sm underline hover:text-white"
+                  className="text-muted text-sm underline hover:text-fg"
                 >
                   Limpiar todo
                 </button>
@@ -284,20 +285,20 @@ function SearchClean() {
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
               {/* Backdrop */}
               <div
-                className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+                className="absolute inset-0 bg-canvas/70"
                 onClick={() => setIsSidebarOpen(false)}
               />
 
               {/* Modal Content */}
-              <div className="relative w-full max-w-lg max-h-[85vh] bg-gray-900 border border-white/10 rounded-2xl overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+              <div className="relative w-full max-w-lg max-h-[85vh] bg-surface border border-line rounded-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
                 {/* Modal Header */}
-                <div className="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-gray-900/50">
+                <div className="flex items-center justify-between px-5 py-4 border-b border-line bg-surface">
                   <div className="flex items-center gap-3">
-                    <h2 className="text-lg font-semibold text-white">
+                    <h2 className="text-lg font-semibold text-fg">
                       Filtros
                     </h2>
                     {activeFilterCount > 0 && (
-                      <span className="px-2 py-0.5 bg-yellow-500/20 text-yellow-400 text-xs rounded-full">
+                      <span className="px-2 py-0.5 bg-raised text-fg text-xs rounded-full">
                         {activeFilterCount} activo
                         {activeFilterCount !== 1 ? "s" : ""}
                       </span>
@@ -306,7 +307,7 @@ function SearchClean() {
                   <button
                     onClick={() => setIsSidebarOpen(false)}
                     aria-label="Cerrar filtros"
-                    className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-full transition-colors"
+                    className="p-2 min-h-11 min-w-11 flex items-center justify-center text-muted hover:text-fg hover:bg-raised rounded-lg transition-colors"
                   >
                     <Close className="w-6 h-6" />
                   </button>
@@ -327,21 +328,21 @@ function SearchClean() {
                 </div>
 
                 {/* Modal Footer - Actions */}
-                <div className="flex items-center gap-3 px-5 py-4 border-t border-white/10 bg-gray-900/50">
+                <div className="flex items-center gap-3 px-5 py-4 border-t border-line bg-surface">
                   {activeFilterCount > 0 && (
                     <button
                       onClick={() => {
                         clearFilters();
                         setIsSidebarOpen(false);
                       }}
-                      className="flex-1 px-4 py-3 bg-white/10 text-white font-medium rounded-xl border border-white/20 hover:bg-white/20 transition-colors"
+                      className="flex-1 px-4 py-3 min-h-11 bg-raised text-fg font-medium rounded-lg border border-line-strong hover:bg-line transition-colors"
                     >
                       Limpiar
                     </button>
                   )}
                   <button
                     onClick={() => setIsSidebarOpen(false)}
-                    className={`${activeFilterCount > 0 ? "flex-1" : "flex-2"} px-4 py-3 bg-yellow-500 text-gray-900 font-semibold rounded-xl hover:bg-yellow-400 transition-colors`}
+                    className={`${activeFilterCount > 0 ? "flex-1" : "flex-2"} px-4 py-3 min-h-11 bg-accent text-on-accent font-semibold rounded-lg hover:bg-accent-hover transition-colors`}
                   >
                     {activeFilterCount > 0 ? "Ver resultados" : "Cerrar"}
                   </button>
@@ -361,16 +362,16 @@ function SearchClean() {
               </div>
             ) : error ? (
               <div className="text-center py-20">
-                <div className="text-6xl mb-4">⚠️</div>
-                <h3 className="text-xl font-semibold text-white mb-2">
+                <div className="flex justify-center mb-4 text-muted"><Exclamation width="48px" height="48px" strokeWidth="1.5" /></div>
+                <h3 className="text-xl font-semibold text-fg mb-2">
                   Error de conexión
                 </h3>
-                <p className="text-white/50 mb-4">
+                <p className="text-muted mb-4">
                   No se pudieron cargar los productos
                 </p>
                 <button
                   onClick={() => mutate()}
-                  className="px-6 py-2 bg-yellow-500 text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition-colors"
+                  className="px-6 py-2 min-h-11 bg-accent text-on-accent font-semibold rounded-lg hover:bg-accent-hover transition-colors"
                 >
                   Reintentar
                 </button>
@@ -384,7 +385,7 @@ function SearchClean() {
                 {page > 1 && totalPages > 0 && page > totalPages ? (
                   <button
                     onClick={() => handlePageChange(1)}
-                    className="mt-4 px-6 py-2 bg-yellow-500 text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition-colors"
+                    className="mt-4 px-6 py-2 min-h-11 bg-accent text-on-accent font-semibold rounded-lg hover:bg-accent-hover transition-colors"
                   >
                     Ir a la primera página
                   </button>
@@ -392,7 +393,7 @@ function SearchClean() {
                   activePills.length > 0 && (
                     <button
                       onClick={clearAll}
-                      className="mt-4 px-6 py-2 bg-yellow-500 text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition-colors"
+                      className="mt-4 px-6 py-2 min-h-11 bg-accent text-on-accent font-semibold rounded-lg hover:bg-accent-hover transition-colors"
                     >
                       Limpiar filtros
                     </button>
@@ -416,7 +417,7 @@ function SearchClean() {
                         onClick={() => handlePageChange(page - 1)}
                         disabled={page === 1}
                         aria-label="Página anterior"
-                        className="p-2 rounded-lg bg-white/5 text-white/70 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                        className="p-2 min-h-11 min-w-11 flex items-center justify-center rounded-lg bg-raised text-muted hover:bg-line disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                       >
                         <ChevronLeft className="w-5 h-5" />
                       </button>
@@ -438,10 +439,10 @@ function SearchClean() {
                           <button
                             key={pageNum}
                             onClick={() => handlePageChange(pageNum)}
-                            className={`w-10 h-10 rounded-lg font-medium transition-colors ${
+                            className={`w-11 h-11 rounded-lg font-medium transition-colors ${
                               page === pageNum
-                                ? "bg-yellow-500 text-gray-900"
-                                : "bg-white/5 text-white/70 hover:bg-white/10"
+                                ? "bg-accent text-on-accent"
+                                : "bg-raised text-muted hover:bg-line"
                             }`}
                           >
                             {pageNum}
@@ -454,7 +455,7 @@ function SearchClean() {
                         onClick={() => handlePageChange(page + 1)}
                         disabled={page >= totalPages}
                         aria-label="Página siguiente"
-                        className="p-2 rounded-lg bg-white/5 text-white/70 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                        className="p-2 min-h-11 min-w-11 flex items-center justify-center rounded-lg bg-raised text-muted hover:bg-line disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                       >
                         <ChevronRight className="w-5 h-5" />
                       </button>
@@ -463,7 +464,7 @@ function SearchClean() {
                 )}
 
                 {/* Results Info */}
-                <div className="mt-8 text-center text-white/50 text-sm">
+                <div className="mt-8 text-center text-muted text-sm">
                   Mostrando {firstShown} - {lastShown} de {totalRows} productos
                 </div>
               </>

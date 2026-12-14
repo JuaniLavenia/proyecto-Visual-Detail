@@ -19,24 +19,24 @@ function CheckoutPhoneField({
 }) {
   if (checking) {
     return (
-      <div className="mb-3 p-3 bg-gray-800/30 rounded-xl">
-        <p className="text-white/50 text-sm">Verificando tus datos de contacto...</p>
+      <div className="mb-3 p-3 bg-raised rounded-lg">
+        <p className="text-muted text-sm">Verificando tus datos de contacto...</p>
       </div>
     );
   }
 
   if (storedPhone && !editing) {
     return (
-      <div className="mb-3 p-3 bg-gray-800/30 rounded-xl flex items-center justify-between gap-3">
-        <p className="text-white/70 text-sm">
+      <div className="mb-3 p-3 bg-raised rounded-lg flex items-center justify-between gap-3">
+        <p className="text-muted text-sm">
           Te contactamos al{" "}
-          <span className="text-white font-medium">{storedPhone}</span>
+          <span className="text-fg font-medium">{storedPhone}</span>
         </p>
         <button
           type="button"
           onClick={onEdit}
           disabled={disabled}
-          className="text-yellow-400 hover:text-yellow-300 text-sm font-medium disabled:opacity-50"
+          className="text-muted hover:text-fg underline text-sm font-medium disabled:opacity-50"
         >
           Cambiar
         </button>
@@ -49,7 +49,7 @@ function CheckoutPhoneField({
   return (
     <div className="mb-3">
       <div className="flex items-center justify-between mb-2">
-        <label htmlFor="checkout-phone" className="block text-white/70 text-sm">
+        <label htmlFor="checkout-phone" className="block text-muted text-sm">
           Teléfono de contacto *
         </label>
         {storedPhone && (
@@ -57,7 +57,7 @@ function CheckoutPhoneField({
             type="button"
             onClick={onCancelEdit}
             disabled={disabled}
-            className="text-white/50 hover:text-white text-xs disabled:opacity-50"
+            className="text-muted hover:text-fg text-xs disabled:opacity-50"
           >
             Usar {storedPhone}
           </button>
@@ -80,10 +80,10 @@ function CheckoutPhoneField({
         placeholder="Ej: 381 4159688"
         aria-invalid={error ? "true" : "false"}
         aria-describedby={describedBy}
-        className={`w-full px-4 py-3 bg-gray-800/50 border rounded-xl text-white placeholder-white/30 focus:outline-none focus:bg-gray-800 transition-colors ${
+        className={`w-full px-4 py-3 bg-raised border rounded-lg text-fg placeholder-muted focus:outline-none focus:bg-raised transition-colors ${
           error
             ? "border-red-500/60 focus:border-red-500"
-            : "border-white/10 focus:border-yellow-500/50"
+            : "border-line focus:border-accent"
         }`}
       />
       {error ? (
@@ -91,7 +91,7 @@ function CheckoutPhoneField({
           {error}
         </p>
       ) : (
-        <p id="checkout-phone-help" className="text-white/40 text-xs mt-2">
+        <p id="checkout-phone-help" className="text-muted text-xs mt-2">
           Lo usamos solo para coordinar tu pedido y queda guardado en tu
           perfil.
         </p>

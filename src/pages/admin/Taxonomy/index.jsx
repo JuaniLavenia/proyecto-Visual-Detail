@@ -30,7 +30,7 @@ function TaxonomyThumb({ src, alt, className = "w-10 h-10" }) {
 
   return (
     <div
-      className={`${className} flex-shrink-0 rounded-lg bg-gray-800/60 border border-white/10 overflow-hidden flex items-center justify-center`}
+      className={`${className} flex-shrink-0 rounded-lg bg-raised border border-line overflow-hidden flex items-center justify-center`}
     >
       {showImage ? (
         <img
@@ -40,7 +40,7 @@ function TaxonomyThumb({ src, alt, className = "w-10 h-10" }) {
           className="w-full h-full object-contain"
         />
       ) : (
-        <ImageIcon className="w-1/2 h-1/2 text-white/30" />
+        <ImageIcon className="w-1/2 h-1/2 text-muted" />
       )}
     </div>
   );
@@ -86,16 +86,16 @@ function TaxonomyFormModal({ mode, initialValues, onCancel, onSubmit, saving }) 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70">
-      <div className="w-full max-w-md max-h-[90vh] overflow-y-auto bg-gray-900 border border-white/10 rounded-2xl p-6">
+      <div className="w-full max-w-md max-h-[90vh] overflow-y-auto bg-surface border border-line rounded-xl p-6">
         <div className="flex items-center justify-between mb-5">
-          <h3 className="text-lg font-semibold text-white">
+          <h3 className="text-lg font-semibold text-fg">
             {mode === "edit" ? "Editar" : "Nueva entrada"}
           </h3>
           <button
             type="button"
             onClick={onCancel}
             aria-label="Cerrar"
-            className="p-1 text-white/50 hover:text-white rounded-lg transition-colors"
+            className="p-1 text-muted hover:text-fg rounded-lg transition-colors"
           >
             <Close className="w-5 h-5" />
           </button>
@@ -103,25 +103,25 @@ function TaxonomyFormModal({ mode, initialValues, onCancel, onSubmit, saving }) 
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-white/70 text-sm mb-2">Nombre *</label>
+            <label className="block text-muted text-sm mb-2">Nombre *</label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               maxLength={60}
               autoFocus
-              className="w-full px-4 py-2.5 bg-gray-800/50 border border-white/10 rounded-xl text-white focus:outline-none focus:border-yellow-500/50 transition-colors"
+              className="w-full px-4 py-2.5 bg-raised border border-line rounded-lg text-fg focus:outline-none focus:border-accent transition-colors"
             />
             {error && <p className="text-red-400 text-xs mt-1">{error}</p>}
             {isRenaming && (
-              <p className="text-yellow-400/80 text-xs mt-1">
+              <p className="text-muted text-xs mt-1">
                 Los productos que usan este nombre también se van a actualizar.
               </p>
             )}
           </div>
 
           <div>
-            <label className="block text-white/70 text-sm mb-2">
+            <label className="block text-muted text-sm mb-2">
               Imagen (URL)
             </label>
             <div className="flex items-center gap-3">
@@ -137,39 +137,39 @@ function TaxonomyFormModal({ mode, initialValues, onCancel, onSubmit, saving }) 
                 onChange={(e) => setImage(e.target.value)}
                 placeholder="https://..."
                 maxLength={2048}
-                className="min-w-0 flex-1 px-4 py-2.5 bg-gray-800/50 border border-white/10 rounded-xl text-white focus:outline-none focus:border-yellow-500/50 transition-colors"
+                className="min-w-0 flex-1 px-4 py-2.5 bg-raised border border-line rounded-lg text-fg focus:outline-none focus:border-accent transition-colors"
               />
             </div>
             {imageError ? (
               <p className="text-red-400 text-xs mt-1">{imageError}</p>
             ) : (
-              <p className="text-white/40 text-xs mt-1">
+              <p className="text-muted text-xs mt-1">
                 Opcional. Se muestra en la home.
               </p>
             )}
           </div>
 
           <div>
-            <label className="block text-white/70 text-sm mb-2">Orden</label>
+            <label className="block text-muted text-sm mb-2">Orden</label>
             <input
               type="number"
               value={sortOrder}
               onChange={(e) => setSortOrder(e.target.value)}
-              className="w-full px-4 py-2.5 bg-gray-800/50 border border-white/10 rounded-xl text-white focus:outline-none focus:border-yellow-500/50 transition-colors"
+              className="w-full px-4 py-2.5 bg-raised border border-line rounded-lg text-fg focus:outline-none focus:border-accent transition-colors"
             />
           </div>
 
-          <label className="flex items-center gap-2 text-white/70 text-sm cursor-pointer">
+          <label className="flex items-center gap-2 text-muted text-sm cursor-pointer">
             <input
               type="checkbox"
               checked={isActive}
               onChange={(e) => setIsActive(e.target.checked)}
-              className="w-4 h-4 accent-yellow-500"
+              className="w-4 h-4 accent-accent"
             />
             Activa (visible en la tienda)
           </label>
 
-          <label className="flex items-center justify-between gap-3 text-white/70 text-sm cursor-pointer">
+          <label className="flex items-center justify-between gap-3 text-muted text-sm cursor-pointer">
             <span>Mostrar en la home</span>
             <input
               type="checkbox"
@@ -180,7 +180,7 @@ function TaxonomyFormModal({ mode, initialValues, onCancel, onSubmit, saving }) 
             />
             <span
               aria-hidden="true"
-              className="relative w-10 h-6 flex-shrink-0 rounded-full bg-gray-600/60 transition-colors peer-checked:bg-yellow-500 peer-focus-visible:ring-2 peer-focus-visible:ring-yellow-500/50 after:content-[''] after:absolute after:top-1 after:left-1 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4"
+              className="relative w-10 h-6 flex-shrink-0 rounded-full bg-line-strong/60 transition-colors peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent/50 after:content-[''] after:absolute after:top-1 after:left-1 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-4"
             />
           </label>
 
@@ -189,14 +189,14 @@ function TaxonomyFormModal({ mode, initialValues, onCancel, onSubmit, saving }) 
               type="button"
               onClick={onCancel}
               disabled={saving}
-              className="flex-1 px-4 py-2.5 bg-white/10 text-white font-medium rounded-xl border border-white/20 hover:bg-white/20 transition-colors disabled:opacity-50"
+              className="flex-1 px-4 py-2.5 bg-raised text-fg font-medium rounded-lg border border-line-strong hover:bg-line transition-colors disabled:opacity-50"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 px-4 py-2.5 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="flex-1 px-4 py-2.5 bg-accent hover:bg-accent-hover text-on-accent font-semibold rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {saving ? (
                 <Spinner className="w-4 h-4" />
@@ -260,7 +260,7 @@ function TaxonomyManager({ title, basePath, icon: Icon }) {
       showCancelButton: true,
       confirmButtonText: "Eliminar",
       cancelButtonText: "Cancelar",
-      confirmButtonColor: "#ef4444",
+      customClass: { confirmButton: "swal-danger" },
     });
     if (!confirm.isConfirmed) return;
 
@@ -304,16 +304,16 @@ function TaxonomyManager({ title, basePath, icon: Icon }) {
   };
 
   return (
-    <div className="bg-gray-900/50 border border-white/5 rounded-2xl p-6">
+    <div className="bg-surface border border-line rounded-xl p-6">
       <div className="flex items-center justify-between mb-5">
-        <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-          <Icon className="w-5 h-5 text-yellow-400" />
+        <h2 className="text-lg font-semibold text-fg flex items-center gap-2">
+          <Icon className="w-5 h-5 text-muted" />
           {title}
         </h2>
         <button
           type="button"
           onClick={() => setModal({ mode: "create" })}
-          className="px-3 py-2 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-medium rounded-xl transition-colors flex items-center gap-1.5 text-sm"
+          className="px-3 py-2 bg-accent hover:bg-accent-hover text-on-accent font-medium rounded-lg transition-colors flex items-center gap-1.5 text-sm"
         >
           <Plus className="w-4 h-4" />
           Nueva
@@ -322,14 +322,14 @@ function TaxonomyManager({ title, basePath, icon: Icon }) {
 
       {loading ? (
         <div className="py-10 flex justify-center">
-          <Spinner className="w-6 h-6 text-yellow-500" />
+          <Spinner className="w-6 h-6 text-muted" />
         </div>
       ) : items.length === 0 ? (
-        <p className="text-white/40 text-sm py-6 text-center">
+        <p className="text-muted text-sm py-6 text-center">
           No hay entradas todavía.
         </p>
       ) : (
-        <div className="divide-y divide-white/5">
+        <div className="divide-y divide-line">
           {items.map((item) => (
             <div
               key={item._id}
@@ -345,7 +345,7 @@ function TaxonomyManager({ title, basePath, icon: Icon }) {
                 )}
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2 min-w-0">
-                    <span className="text-white font-medium truncate min-w-0 max-w-full">
+                    <span className="text-fg font-medium truncate min-w-0 max-w-full">
                       {item.name}
                     </span>
                     <button
@@ -353,8 +353,8 @@ function TaxonomyManager({ title, basePath, icon: Icon }) {
                       onClick={() => handleToggle(item, "isActive")}
                       className={`px-2 py-0.5 rounded-full text-xs font-medium transition-colors ${
                         item.isActive
-                          ? "bg-green-500/20 text-green-400 hover:bg-green-500/30"
-                          : "bg-gray-600/30 text-white/50 hover:bg-gray-600/50"
+                          ? "bg-green-500/15 text-green-400 hover:bg-green-500/25"
+                          : "bg-raised text-muted hover:bg-line"
                       }`}
                       title="Click para cambiar el estado"
                     >
@@ -366,15 +366,15 @@ function TaxonomyManager({ title, basePath, icon: Icon }) {
                       aria-pressed={Boolean(item.showOnHome)}
                       className={`px-2 py-0.5 rounded-full text-xs font-medium transition-colors ${
                         item.showOnHome
-                          ? "bg-yellow-500/20 text-yellow-400 hover:bg-yellow-500/30"
-                          : "bg-gray-600/30 text-white/50 hover:bg-gray-600/50"
+                          ? "bg-fg text-canvas hover:bg-fg/90"
+                          : "bg-raised text-muted hover:bg-line"
                       }`}
                       title="Click para mostrar u ocultar en la home"
                     >
                       Home
                     </button>
                   </div>
-                  <p className="text-white/40 text-xs truncate">{item.slug}</p>
+                  <p className="text-muted text-xs truncate">{item.slug}</p>
                 </div>
               </div>
               <div className="flex items-center gap-1 flex-shrink-0">
@@ -383,7 +383,7 @@ function TaxonomyManager({ title, basePath, icon: Icon }) {
                   onClick={() => setModal({ mode: "edit", item })}
                   aria-label={`Editar ${item.name}`}
                   title="Editar"
-                  className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                  className="p-2 text-muted hover:text-fg hover:bg-raised rounded-lg transition-colors"
                 >
                   <Edit className="w-4 h-4" />
                 </button>
@@ -392,7 +392,7 @@ function TaxonomyManager({ title, basePath, icon: Icon }) {
                   onClick={() => handleDelete(item)}
                   aria-label={`Eliminar ${item.name}`}
                   title="Eliminar"
-                  className="p-2 text-white/50 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+                  className="p-2 text-muted hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
                 >
                   <Trash className="w-4 h-4" />
                 </button>
@@ -417,22 +417,22 @@ function TaxonomyManager({ title, basePath, icon: Icon }) {
 
 function TaxonomyAdmin() {
   return (
-    <div className="min-h-screen bg-gray-950 pt-20 lg:pt-24 pb-12">
-      <div className="bg-gradient-to-b from-gray-900 to-gray-950 border-b border-white/5">
+    <div className="min-h-screen bg-canvas pt-20 lg:pt-24 pb-12">
+      <div className="bg-surface border-b border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center gap-4">
             <Link
               to="/adm/dashboard"
               aria-label="Volver al panel"
-              className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+              className="p-2 text-muted hover:text-fg hover:bg-raised rounded-lg transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <div>
-              <h1 className="text-2xl lg:text-3xl font-bold text-white">
+              <h1 className="text-2xl lg:text-3xl font-bold text-fg">
                 Marcas y Categorías
               </h1>
-              <p className="text-white/50 mt-1">
+              <p className="text-muted mt-1">
                 Administrá la taxonomía usada por los productos y la tienda
               </p>
             </div>

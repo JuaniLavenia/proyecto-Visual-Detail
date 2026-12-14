@@ -24,7 +24,6 @@ import UserFormModal from "./UserFormModal";
 import UserRowActions from "./UserRowActions";
 import { ROLES, getRoleLabel, SELF_ACTION_HINT } from "./constants";
 import { getUserErrorMessage, isUserNotFoundError } from "./user-errors";
-import "../Products/index.css";
 
 const PAGE_SIZE = 20;
 const SEARCH_DEBOUNCE_MS = 400;
@@ -37,9 +36,6 @@ const escapeHtml = (value = "") =>
         char
       ],
   );
-
-const DANGER_COLOR = "#ef4444";
-const ACCENT_COLOR = "#eab308";
 
 // Plain-text label for SweetAlert `text` (never interpolated into `html`).
 const describeUser = (user) =>
@@ -57,17 +53,17 @@ const SORT_OPTIONS = [
 ];
 
 const SELECT_CLASS =
-  "bg-gray-800 text-white px-3 py-2 rounded-lg border border-white/10 focus:outline-none focus:border-yellow-500 disabled:opacity-50 text-sm";
+  "bg-raised text-fg px-3 py-2 rounded-lg border border-line focus:outline-none focus:border-accent disabled:opacity-50 text-sm";
 
 function KpiCard({ icon: Icon, label, value, accent }) {
   return (
-    <div className="min-w-0 bg-gray-800/30 border border-white/5 rounded-xl p-4">
+    <div className="min-w-0 bg-surface border border-line rounded-xl p-4">
       <div className="flex items-center gap-3">
         <div className={`p-2 rounded-lg ${accent.bg} ${accent.text}`}>
           <Icon className="w-6 h-6" />
         </div>
         <div className="min-w-0">
-          <p className="text-white/50 text-xs">{label}</p>
+          <p className="text-muted text-xs">{label}</p>
           <p className={`text-xl font-bold ${accent.value}`}>{value ?? "-"}</p>
         </div>
       </div>
@@ -79,10 +75,10 @@ function StatusBadge({ user }) {
   const active = isUserActive(user);
   return (
     <span
-      className={`px-2 py-1 rounded text-xs font-medium border ${
+      className={`px-2 py-1 rounded-full text-xs font-medium border ${
         active
-          ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
-          : "bg-red-500/10 text-red-400 border-red-500/30"
+          ? "bg-green-500/15 text-green-400 border-green-500/30"
+          : "bg-raised text-muted border-line"
       }`}
     >
       {active ? "Activo" : "Inactivo"}
@@ -94,21 +90,21 @@ function UserIdentity({ user, avatarSize = "w-10 h-10" }) {
   return (
     <div className="flex items-center gap-3 min-w-0">
       <div
-        className={`${avatarSize} rounded-full bg-yellow-500/20 flex items-center justify-center flex-shrink-0`}
+        className={`${avatarSize} rounded-full bg-raised flex items-center justify-center flex-shrink-0`}
       >
-        <span className="text-yellow-400 font-medium text-sm">
+        <span className="text-fg font-medium text-sm">
           {(user.name || user.email)?.charAt(0).toUpperCase()}
         </span>
       </div>
       <div className="min-w-0">
         {user.name && (
-          <p className="text-white font-medium truncate max-w-xs">
+          <p className="text-fg font-medium truncate max-w-xs">
             {user.name}
           </p>
         )}
         <p
           className={`truncate max-w-xs ${
-            user.name ? "text-white/50 text-sm" : "text-white font-medium"
+            user.name ? "text-muted text-sm" : "text-fg font-medium"
           }`}
         >
           {user.email}
@@ -247,7 +243,6 @@ function UsersAdmin() {
       icon: "error",
       title,
       text: getUserErrorMessage(error, fallback),
-      confirmButtonColor: ACCENT_COLOR,
     });
   };
 
@@ -295,7 +290,6 @@ function UsersAdmin() {
       showCancelButton: true,
       confirmButtonText: "Cambiar rol",
       cancelButtonText: "Cancelar",
-      confirmButtonColor: ACCENT_COLOR,
     });
     if (!isConfirmed) return;
 
@@ -318,14 +312,13 @@ function UsersAdmin() {
             title: "¿Desactivar usuario?",
             text: `${describeUser(user)} no podrá iniciar sesión y se cerrará su sesión actual. Podés reactivarlo cuando quieras.`,
             confirmButtonText: "Desactivar",
-            confirmButtonColor: DANGER_COLOR,
+            customClass: { confirmButton: "swal-danger" },
           }
         : {
             icon: "question",
             title: "¿Activar usuario?",
             text: `${describeUser(user)} podrá volver a iniciar sesión.`,
             confirmButtonText: "Activar",
-            confirmButtonColor: ACCENT_COLOR,
           }),
     });
     if (!isConfirmed) return;
@@ -340,7 +333,7 @@ function UsersAdmin() {
       showCancelButton: true,
       confirmButtonText: "Desactivar",
       cancelButtonText: "Cerrar",
-      confirmButtonColor: DANGER_COLOR,
+      customClass: { confirmButton: "swal-danger" },
     });
     if (isConfirmed) await setUserActive(user, false);
   };
@@ -353,7 +346,7 @@ function UsersAdmin() {
       showCancelButton: true,
       confirmButtonText: "Eliminar",
       cancelButtonText: "Cancelar",
-      confirmButtonColor: DANGER_COLOR,
+      customClass: { confirmButton: "swal-danger" },
     });
     if (!isConfirmed) return;
 
@@ -398,7 +391,6 @@ function UsersAdmin() {
             icon: "warning",
             title: "Usuario creado",
             text: "Usuario creado, pero no se pudo enviar el mail. Reenvialo con 'Enviar link de recuperación'.",
-            confirmButtonColor: ACCENT_COLOR,
           });
         }
       }
@@ -434,7 +426,6 @@ function UsersAdmin() {
       showCancelButton: true,
       confirmButtonText: "Enviar",
       cancelButtonText: "Cancelar",
-      confirmButtonColor: "#eab308",
     });
     if (!isConfirmed) return;
 
@@ -454,7 +445,6 @@ function UsersAdmin() {
         icon: "error",
         title: "Error",
         text: getResetLinkErrorMessage(error),
-        confirmButtonColor: "#eab308",
       });
     } finally {
       setSendingLink(null);
@@ -496,7 +486,7 @@ function UsersAdmin() {
     const roleObj = ROLES.find((r) => r.value === role) || ROLES[0];
     return (
       <span
-        className={`px-2 py-1 rounded text-xs font-medium text-white ${roleObj.color}`}
+        className={`px-2 py-1 rounded-full text-xs font-medium ${roleObj.color}`}
       >
         {roleObj.label}
       </span>
@@ -510,7 +500,7 @@ function UsersAdmin() {
   const renderResults = () => {
     if (isFirstLoad) {
       return (
-        <div className="flex items-center justify-center gap-3 py-20 text-white/50">
+        <div className="flex items-center justify-center gap-3 py-20 text-muted">
           <Spinner className="w-5 h-5" />
           Cargando usuarios...
         </div>
@@ -520,14 +510,14 @@ function UsersAdmin() {
     if (loadError) {
       return (
         <div className="text-center py-20" role="alert">
-          <h3 className="text-xl font-semibold text-white mb-2">
+          <h3 className="text-xl font-semibold text-fg mb-2">
             No se pudieron cargar los usuarios
           </h3>
-          <p className="text-white/50 mb-6">{loadError}</p>
+          <p className="text-muted mb-6">{loadError}</p>
           <button
             type="button"
             onClick={reload}
-            className="px-4 py-2 rounded-lg bg-yellow-500 text-gray-900 font-medium hover:bg-yellow-400 transition-colors"
+            className="px-4 py-2 rounded-lg bg-accent text-on-accent font-medium hover:bg-accent-hover transition-colors"
           >
             Reintentar
           </button>
@@ -539,7 +529,7 @@ function UsersAdmin() {
       return (
         <div className="text-center py-20">
           <div className="text-6xl mb-4">👥</div>
-          <h3 className="text-xl font-semibold text-white mb-2">
+          <h3 className="text-xl font-semibold text-fg mb-2">
             {hasFilters
               ? "No hay usuarios que coincidan con los filtros"
               : "No hay usuarios registrados"}
@@ -548,7 +538,7 @@ function UsersAdmin() {
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-4 px-4 py-2 rounded-lg border border-yellow-500/30 text-yellow-400 hover:bg-yellow-500/10 text-sm transition-colors"
+              className="mt-4 px-4 py-2 rounded-lg bg-raised hover:bg-line border border-line-strong text-fg text-sm transition-colors"
             >
               Limpiar filtros
             </button>
@@ -563,33 +553,33 @@ function UsersAdmin() {
         aria-busy={loading}
       >
         {/* Desktop Table */}
-        <div className="hidden lg:block bg-gray-900/30 border border-white/5 rounded-2xl overflow-hidden">
+        <div className="hidden lg:block bg-surface border border-line rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-800/40 border-b border-white/5">
+              <thead className="bg-raised border-b border-line">
                 <tr>
-                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-white/50 uppercase tracking-wider">
+                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                     Usuario
                   </th>
-                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-white/50 uppercase tracking-wider">
+                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                     Rol
                   </th>
-                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-white/50 uppercase tracking-wider">
+                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                     Estado
                   </th>
-                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-white/50 uppercase tracking-wider">
+                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                     Cambiar rol
                   </th>
-                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-white/50 uppercase tracking-wider">
+                  <th className="px-4 py-3.5 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                     Acciones
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-line">
                 {users.map((user) => (
                   <tr
                     key={user._id}
-                    className="hover:bg-white/5 transition-colors duration-200"
+                    className="hover:bg-raised transition-colors duration-200"
                   >
                     <td className="px-4 py-3.5">
                       <UserIdentity user={user} />
@@ -616,7 +606,7 @@ function UsersAdmin() {
           {users.map((user) => (
             <div
               key={user._id}
-              className="min-w-0 bg-gray-900/50 border border-white/5 rounded-xl p-4"
+              className="min-w-0 bg-surface border border-line rounded-xl p-4"
             >
               <div className="flex items-start justify-between gap-3 mb-4">
                 <UserIdentity user={user} avatarSize="w-12 h-12" />
@@ -624,7 +614,7 @@ function UsersAdmin() {
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-white/50 text-xs mb-1">Rol actual</p>
+                  <p className="text-muted text-xs mb-1">Rol actual</p>
                   {getRoleBadge(user.role)}
                 </div>
                 {renderRoleSelect(user)}
@@ -646,24 +636,24 @@ function UsersAdmin() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 pt-20 lg:pt-24 pb-12">
+    <div className="min-h-screen bg-canvas pt-20 lg:pt-24 pb-12">
       {/* Header */}
-      <div className="bg-gradient-to-b from-gray-900 to-gray-950 border-b border-white/5">
+      <div className="bg-surface border-b border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="flex items-center gap-4 min-w-0">
               <Link
                 to="/adm/dashboard"
                 aria-label="Volver al panel"
-                className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                className="p-2 text-muted hover:text-fg hover:bg-raised rounded-lg transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
               </Link>
               <div className="min-w-0">
-                <h1 className="text-2xl lg:text-3xl font-bold text-white">
+                <h1 className="text-2xl lg:text-3xl font-bold text-fg">
                   Administración de Usuarios
                 </h1>
-                <p className="text-white/50 mt-1">
+                <p className="text-muted mt-1">
                   {totalUsers} usuario{totalUsers !== 1 ? "s" : ""} registrado
                   {totalUsers !== 1 ? "s" : ""}
                 </p>
@@ -672,7 +662,7 @@ function UsersAdmin() {
             <button
               type="button"
               onClick={() => setModal({ mode: "create" })}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-yellow-500 text-gray-900 font-semibold hover:bg-yellow-400 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-accent text-on-accent font-semibold hover:bg-accent-hover transition-colors"
             >
               <Plus className="w-4 h-4" />
               Nuevo usuario
@@ -686,9 +676,9 @@ function UsersAdmin() {
               label="Total Usuarios"
               value={counts?.total}
               accent={{
-                bg: "bg-yellow-500/10",
-                text: "text-yellow-400",
-                value: "text-white",
+                bg: "bg-raised",
+                text: "text-muted",
+                value: "text-fg",
               }}
             />
             <KpiCard
@@ -696,9 +686,9 @@ function UsersAdmin() {
               label="Activos"
               value={counts?.active}
               accent={{
-                bg: "bg-emerald-500/10",
-                text: "text-emerald-400",
-                value: "text-emerald-400",
+                bg: "bg-raised",
+                text: "text-muted",
+                value: "text-green-400",
               }}
             />
             <KpiCard
@@ -706,9 +696,9 @@ function UsersAdmin() {
               label="Inactivos"
               value={counts?.inactive}
               accent={{
-                bg: "bg-red-500/10",
-                text: "text-red-400",
-                value: "text-red-400",
+                bg: "bg-raised",
+                text: "text-muted",
+                value: "text-fg",
               }}
             />
             <KpiCard
@@ -716,9 +706,9 @@ function UsersAdmin() {
               label="Minoristas"
               value={counts?.minoristas}
               accent={{
-                bg: "bg-blue-500/10",
-                text: "text-blue-400",
-                value: "text-blue-400",
+                bg: "bg-raised",
+                text: "text-muted",
+                value: "text-fg",
               }}
             />
             <KpiCard
@@ -726,9 +716,9 @@ function UsersAdmin() {
               label="Mayoristas"
               value={counts?.mayoristas}
               accent={{
-                bg: "bg-green-500/10",
-                text: "text-green-400",
-                value: "text-green-400",
+                bg: "bg-raised",
+                text: "text-muted",
+                value: "text-fg",
               }}
             />
             <KpiCard
@@ -736,9 +726,9 @@ function UsersAdmin() {
               label="Admins"
               value={counts?.admins}
               accent={{
-                bg: "bg-purple-500/10",
-                text: "text-purple-400",
-                value: "text-purple-400",
+                bg: "bg-raised",
+                text: "text-muted",
+                value: "text-fg",
               }}
             />
           </div>
@@ -749,14 +739,14 @@ function UsersAdmin() {
         {/* Filters */}
         <div className="mb-6 flex flex-col lg:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-white/40 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Buscar por email o nombre..."
               aria-label="Buscar usuarios por email o nombre"
-              className="w-full bg-gray-800 text-white pl-9 pr-3 py-2 rounded-lg border border-white/10 focus:outline-none focus:border-yellow-500 text-sm placeholder:text-white/40"
+              className="w-full bg-raised text-fg pl-9 pr-3 py-2 rounded-lg border border-line focus:outline-none focus:border-accent text-sm placeholder:text-muted"
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

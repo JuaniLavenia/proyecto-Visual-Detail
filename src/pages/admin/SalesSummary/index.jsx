@@ -6,8 +6,8 @@ import { getDailySummary, listStores, paymentLabel } from "../../../lib/pos-api"
 import { formatPrice } from "../../../lib/pricing";
 
 const FIELD_CLASS =
-  "min-h-12 px-4 rounded-xl bg-gray-800 border border-white/30 text-white scheme-dark focus-visible:outline-3 focus-visible:outline-blue-400";
-const BUTTON_CLASS = "min-h-12 px-4 rounded-xl font-medium bg-white/10 border border-white/20 hover:bg-white/20";
+  "min-h-12 px-4 rounded-lg bg-raised border border-line-strong text-fg scheme-dark focus-visible:outline-3 focus-visible:outline-accent";
+const BUTTON_CLASS = "min-h-12 px-4 rounded-lg font-medium bg-raised border border-line-strong hover:bg-line";
 
 // Today (YYYY-MM-DD) in Argentina, the day the backend uses for the summary
 const todayInArgentina = () =>
@@ -21,10 +21,10 @@ const salesCount = (cantidad) => `${cantidad} ${cantidad === 1 ? "venta" : "vent
 
 function Figure({ label, value, detail }) {
   return (
-    <div className="p-4 rounded-2xl bg-gray-900/50 border border-white/5">
-      <dt className="text-sm text-white/60">{label}</dt>
+    <div className="p-4 rounded-xl bg-surface border border-line">
+      <dt className="text-sm text-muted">{label}</dt>
       <dd className="text-2xl font-bold mt-1">{value}</dd>
-      {detail && <dd className="text-sm text-white/60 mt-1">{detail}</dd>}
+      {detail && <dd className="text-sm text-muted mt-1">{detail}</dd>}
     </div>
   );
 }
@@ -44,7 +44,7 @@ function BreakdownTable({ caption, firstColumn, rows, empty }) {
         <h2 id={captionId} className="text-lg font-semibold mb-2">
           {caption}
         </h2>
-        <p className="text-white/60">{empty}</p>
+        <p className="text-muted">{empty}</p>
       </section>
     );
   }
@@ -55,26 +55,26 @@ function BreakdownTable({ caption, firstColumn, rows, empty }) {
           {caption}
         </caption>
         <thead>
-          <tr className="text-sm text-white/60">
-            <th scope="col" className="py-2 pr-4 font-medium border-b border-white/10">
+          <tr className="text-sm text-muted">
+            <th scope="col" className="py-2 pr-4 font-medium border-b border-line">
               {firstColumn}
             </th>
-            <th scope="col" className="py-2 pr-4 font-medium border-b border-white/10 text-right">
+            <th scope="col" className="py-2 pr-4 font-medium border-b border-line text-right">
               Ventas
             </th>
-            <th scope="col" className="py-2 font-medium border-b border-white/10 text-right">
+            <th scope="col" className="py-2 font-medium border-b border-line text-right">
               Total
             </th>
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.key} className={row.cantidad === 0 ? "text-white/50" : ""}>
-              <th scope="row" className="py-2 pr-4 font-normal border-b border-white/5">
+            <tr key={row.key} className={row.cantidad === 0 ? "text-muted" : ""}>
+              <th scope="row" className="py-2 pr-4 font-normal border-b border-line">
                 {row.name}
               </th>
-              <td className="py-2 pr-4 border-b border-white/5 text-right tabular-nums">{row.cantidad}</td>
-              <td className="py-2 border-b border-white/5 text-right tabular-nums">{formatPrice(row.total)}</td>
+              <td className="py-2 pr-4 border-b border-line text-right tabular-nums">{row.cantidad}</td>
+              <td className="py-2 border-b border-line text-right tabular-nums">{formatPrice(row.total)}</td>
             </tr>
           ))}
         </tbody>
@@ -143,20 +143,20 @@ export default function AdminSalesSummary() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 pt-20 lg:pt-24 pb-12 text-white">
+    <div className="min-h-screen bg-canvas pt-20 lg:pt-24 pb-12 text-fg">
       {/* Same title band as the other admin screens (clears the fixed header) */}
-      <div className="bg-gradient-to-b from-gray-900 to-gray-950 border-b border-white/5">
+      <div className="bg-surface border-b border-line">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex items-center gap-4">
           <Link
             to="/adm/dashboard"
             aria-label="Volver al panel"
-            className="p-2 text-white/50 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+            className="p-2 text-muted hover:text-fg hover:bg-raised rounded-lg transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
             <h1 className="text-2xl lg:text-3xl font-bold">Resumen del día</h1>
-            <p className="text-white/50 mt-1">Lo que se vendió en el local, por medio de pago y por vendedor.</p>
+            <p className="text-muted mt-1">Lo que se vendió en el local, por medio de pago y por vendedor.</p>
           </div>
         </div>
       </div>
@@ -165,7 +165,7 @@ export default function AdminSalesSummary() {
         <div className="flex flex-wrap items-end gap-4">
           {stores.length > 1 && (
             <div className="flex flex-col gap-1">
-              <label htmlFor={storeFieldId} className="text-sm text-white/70">
+              <label htmlFor={storeFieldId} className="text-sm text-muted">
                 Sucursal
               </label>
               <select
@@ -183,7 +183,7 @@ export default function AdminSalesSummary() {
             </div>
           )}
           <div className="flex flex-col gap-1">
-            <label htmlFor={dateFieldId} className="text-sm text-white/70">
+            <label htmlFor={dateFieldId} className="text-sm text-muted">
               Día
             </label>
             <input
@@ -203,7 +203,7 @@ export default function AdminSalesSummary() {
         </div>
 
         <div aria-live="polite" aria-busy={loading}>
-          {loading && <p className="text-white/70">Cargando...</p>}
+          {loading && <p className="text-muted">Cargando...</p>}
           {!loading && loadError && (
             <div role="alert">
               <p className="text-red-400 mb-3">{loadError}</p>
@@ -214,7 +214,7 @@ export default function AdminSalesSummary() {
           )}
           {!loading && !loadError && resumen && (
             <div className="space-y-8">
-              <p className="text-white/70 first-letter:uppercase">
+              <p className="text-muted first-letter:uppercase">
                 {formatDay(resumen.fecha)} · {resumen.sucursal.nombre}
               </p>
 

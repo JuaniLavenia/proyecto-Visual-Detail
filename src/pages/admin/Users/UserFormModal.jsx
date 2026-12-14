@@ -7,7 +7,7 @@ const MAX_NAME_LENGTH = 80;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const INPUT_CLASS =
-  "w-full px-4 py-2.5 bg-gray-800/50 border border-white/10 rounded-xl text-white focus:outline-none focus:border-yellow-500/50 transition-colors disabled:opacity-50";
+  "w-full px-4 py-2.5 bg-raised border border-line rounded-lg text-fg focus:outline-none focus:border-accent transition-colors disabled:opacity-50";
 
 // Edit mode only sends the fields the admin actually changed.
 function getChangedFields(user, values) {
@@ -79,10 +79,10 @@ function UserFormModal({ mode, user, isSelf, saving, onCancel, onSubmit }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="user-form-title"
-        className="w-full max-w-md bg-gray-900 border border-white/10 rounded-2xl p-6"
+        className="w-full max-w-md bg-surface border border-line rounded-xl p-6"
       >
         <div className="flex items-center justify-between mb-5">
-          <h3 id="user-form-title" className="text-lg font-semibold text-white">
+          <h3 id="user-form-title" className="text-lg font-semibold text-fg">
             {isEdit ? "Editar usuario" : "Nuevo usuario"}
           </h3>
           <button
@@ -90,7 +90,7 @@ function UserFormModal({ mode, user, isSelf, saving, onCancel, onSubmit }) {
             onClick={onCancel}
             disabled={saving}
             aria-label="Cerrar"
-            className="p-1 text-white/50 hover:text-white rounded-lg transition-colors"
+            className="p-1 text-muted hover:text-fg rounded-lg transition-colors"
           >
             <Close className="w-5 h-5" />
           </button>
@@ -100,7 +100,7 @@ function UserFormModal({ mode, user, isSelf, saving, onCancel, onSubmit }) {
           <div>
             <label
               htmlFor="user-form-email"
-              className="block text-white/70 text-sm mb-2"
+              className="block text-muted text-sm mb-2"
             >
               Email *
             </label>
@@ -129,7 +129,7 @@ function UserFormModal({ mode, user, isSelf, saving, onCancel, onSubmit }) {
           <div>
             <label
               htmlFor="user-form-name"
-              className="block text-white/70 text-sm mb-2"
+              className="block text-muted text-sm mb-2"
             >
               Nombre
             </label>
@@ -147,7 +147,7 @@ function UserFormModal({ mode, user, isSelf, saving, onCancel, onSubmit }) {
           <div>
             <label
               htmlFor="user-form-role"
-              className="block text-white/70 text-sm mb-2"
+              className="block text-muted text-sm mb-2"
             >
               Rol
             </label>
@@ -169,7 +169,7 @@ function UserFormModal({ mode, user, isSelf, saving, onCancel, onSubmit }) {
 
           {isEdit && (
             <label
-              className={`flex items-center gap-2 text-white/70 text-sm ${
+              className={`flex items-center gap-2 text-muted text-sm ${
                 isSelf ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
               }`}
               title={isSelf ? SELF_ACTION_HINT : undefined}
@@ -179,13 +179,13 @@ function UserFormModal({ mode, user, isSelf, saving, onCancel, onSubmit }) {
                 checked={isActive}
                 onChange={(e) => setIsActive(e.target.checked)}
                 disabled={isSelf}
-                className="w-4 h-4 accent-yellow-500"
+                className="w-4 h-4 accent-accent"
               />
               Activo (puede iniciar sesión)
             </label>
           )}
 
-          <p className="text-white/40 text-xs">
+          <p className="text-muted text-xs">
             {isEdit
               ? "Cambiar el rol o desactivar al usuario cierra su sesión."
               : "Se enviará un mail al usuario para que defina su contraseña."}
@@ -196,14 +196,14 @@ function UserFormModal({ mode, user, isSelf, saving, onCancel, onSubmit }) {
               type="button"
               onClick={onCancel}
               disabled={saving}
-              className="flex-1 px-4 py-2.5 bg-white/10 text-white font-medium rounded-xl border border-white/20 hover:bg-white/20 transition-colors disabled:opacity-50"
+              className="flex-1 px-4 py-2.5 bg-raised text-fg font-medium rounded-lg border border-line-strong hover:bg-line transition-colors disabled:opacity-50"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 px-4 py-2.5 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="flex-1 px-4 py-2.5 bg-accent hover:bg-accent-hover text-on-accent font-semibold rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {saving ? (
                 <Spinner className="w-4 h-4" />

@@ -15,8 +15,8 @@ Design reference: canvas https://claude.ai/artifact/Vnu8WfRv8C9JF7rnvGUiue (artb
 | ID | Specs | Route | Status | Commit |
 |---|---|---|---|---|
 | T1 Foundation: tokens, fonts, base (index.css, index.html, Home swiper/scrollbar) | S2 S3 S4 | inline | done (build ok) | 4ddf263 |
-| T2 Header + Footer (Header.css → tokens/Tailwind, badges) | S2 S4 S5 S6 | inline | done (build ok) | next commit |
-| T3 Shared: ProductCard, ProductDetailContent, CategoryBtn, common/* | S2 S4 S6 | inline | todo | |
+| T2 Header + Footer (Header.css → tokens/Tailwind, badges) | S2 S4 S5 S6 | inline | done (build ok) | e89c089 |
+| T3 Shared: ProductCard, ProductDetailContent, CategoryBtn, common/* | S2 S4 S6 | inline | done (build ok) | next commit |
 | T4 Store pages: Home, Products, Cart(+fields), Favorites, Auth, Profile, Contact, Location | S1 S2 S4 S6 | tbd | todo | |
 | T5 Admin pages | S1 S2 S4 S6 | tbd | todo | |
 | T6 POS pages (+ print ticket untouched) | S1 S2 S4 S6 | tbd | todo | |
@@ -30,3 +30,4 @@ Design reference: canvas https://claude.ai/artifact/Vnu8WfRv8C9JF7rnvGUiue (artb
 - L5 (2026-12-14, user): "por las dudas estas usando la skill modern-web-guidance?" → it was not loaded; loaded and applied from here on. Base gains `color-scheme: dark`, `accent-color`, `::selection`, standard `scrollbar-color` (thumb `#5c636e`, ≥3:1) with `@supports not` WebKit fallback, `font-size-adjust: from-font` (guides: browser-ui-theming, customize-scrollbar-color-and-thickness, visually-stable-font-fallbacks).
 - L6 Finding: `Header.css` was imported nowhere (dead since the Tailwind header); the "magic offsets" in L3 never applied. File removed. S5 badges now anchor to their buttons in Header.jsx.
 - L7 Build warning `button&` nested rule comes from `swiper/modules/pagination.css` (dependency), not from this change.
+- L8 T3: class migration uses a sed codemod (kept in the session scratchpad; hover/focus variants mapped before plain classes). Semantic pass on top: accent kept only for primary buttons, current page in pagination and focus; active filter chip inverted (fg on canvas); admin quick actions neutral except "Nuevo"; favourite-active and out-of-stock no longer red; ErrorBoundary was a light card, now dark; toasts/dialog buttons moved to shades with ≥4.5:1 text (blue-600, green-700, red-600, accent with on-accent).

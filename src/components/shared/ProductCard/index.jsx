@@ -117,7 +117,7 @@ function CardProductos({
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-            <Package className="w-12 h-12 text-white/20" />
+            <Package className="w-12 h-12 text-line-strong" />
           </div>
         )}
 
@@ -169,20 +169,20 @@ function CardProductos({
           {canSeeWholesalePrice(role) && precioMayorista ? (
             <div className="flex items-baseline gap-4">
               <div>
-                <p className="text-white/50 text-xs mb-1">Por Menor</p>
-                <div className="text-3xl font-bold text-white">
+                <p className="font-sans font-normal text-muted text-xs mb-1">Por Menor</p>
+                <div className="text-2xl">
                   ${price?.toLocaleString("es-AR")}
                 </div>
               </div>
               <div>
-                <p className="text-green-400/70 text-xs mb-1">Mayorista</p>
-                <div className="text-2xl font-bold text-green-400">
+                <p className="font-sans font-normal text-green-400 text-xs mb-1">Mayorista</p>
+                <div className="text-xl text-green-400">
                   ${precioMayorista?.toLocaleString("es-AR")}
                 </div>
               </div>
             </div>
           ) : (
-            <div className="text-3xl font-bold text-white">
+            <div className="text-2xl">
               ${price?.toLocaleString("es-AR")}
             </div>
           )}
@@ -198,7 +198,7 @@ function CardProductos({
             >
               {isAddingToCart ? (
                 <span className="flex items-center gap-2">
-                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <span className="w-4 h-4 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />
                   Agregando...
                 </span>
               ) : (
@@ -255,7 +255,9 @@ export function ProductCardEmpty({
 }) {
   return (
     <div className="empty-state">
-      <div className="empty-state-icon">📦</div>
+      <div className="empty-state-icon" aria-hidden="true">
+        <Package className="w-16 h-16" />
+      </div>
       <h3 className="empty-state-title">{title}</h3>
       <p className="empty-state-text">{message}</p>
     </div>

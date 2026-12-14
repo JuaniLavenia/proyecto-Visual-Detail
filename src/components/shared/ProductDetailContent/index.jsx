@@ -47,13 +47,13 @@ function ProductDetailContent({ productId, titleId, onBackToCatalog }) {
         <h2 id={titleId} className="text-2xl font-bold text-white mb-2">
           {error ? "Error al cargar el producto" : "Producto no encontrado"}
         </h2>
-        <p className="text-white/50 mb-6">
+        <p className="text-muted mb-6">
           Puede que el producto ya no esté disponible.
         </p>
         <button
           type="button"
           onClick={onBackToCatalog}
-          className="bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold py-2.5 px-6 rounded-xl transition-colors"
+          className="bg-accent hover:bg-accent-hover text-on-accent font-semibold py-2.5 px-6 rounded-lg transition-colors"
         >
           Volver al catálogo
         </button>
@@ -104,7 +104,7 @@ function ProductDetailContent({ productId, titleId, onBackToCatalog }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2">
       {/* Image */}
-      <div className="relative bg-gray-800 aspect-square md:aspect-auto md:min-h-[24rem]">
+      <div className="relative bg-raised aspect-square md:aspect-auto md:min-h-[24rem]">
         {imageUrl ? (
           <img
             src={imageUrl}
@@ -114,7 +114,7 @@ function ProductDetailContent({ productId, titleId, onBackToCatalog }) {
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center">
-            <Image className="w-24 h-24 text-white/10" />
+            <Image className="w-24 h-24 text-line-strong" />
           </div>
         )}
 
@@ -123,8 +123,8 @@ function ProductDetailContent({ productId, titleId, onBackToCatalog }) {
             type="button"
             className={`absolute top-4 left-4 p-3 rounded-full transition-all ${
               isFavorite
-                ? "bg-red-500 text-white"
-                : "bg-white/10 text-white/60 hover:bg-white/20"
+                ? "bg-raised text-accent border border-line-strong"
+                : "bg-raised text-muted hover:bg-line"
             }`}
             onClick={handleToggleFavorite}
             disabled={isTogglingFavorite}
@@ -139,7 +139,7 @@ function ProductDetailContent({ productId, titleId, onBackToCatalog }) {
       {/* Info */}
       <div className="p-6 sm:p-8 flex flex-col">
         {product.brand && (
-          <div className="text-yellow-400 font-medium mb-2">{product.brand}</div>
+          <div className="text-muted text-sm font-semibold uppercase tracking-widest mb-2">{product.brand}</div>
         )}
 
         <h2 id={titleId} className="text-2xl sm:text-3xl font-bold text-white mb-4">
@@ -149,12 +149,12 @@ function ProductDetailContent({ productId, titleId, onBackToCatalog }) {
         {/* Category, capacity and stock */}
         <div className="flex flex-wrap gap-2 mb-4">
           {product.category && (
-            <span className="px-3 py-1 bg-white/10 rounded-full text-sm text-white/70">
+            <span className="px-3 py-1 bg-raised rounded-full text-sm text-muted">
               {product.category}
             </span>
           )}
           {product.capacity && (
-            <span className="px-3 py-1 bg-white/10 rounded-full text-sm text-white/70">
+            <span className="px-3 py-1 bg-raised rounded-full text-sm text-muted">
               {product.capacity}
             </span>
           )}
@@ -162,7 +162,7 @@ function ProductDetailContent({ productId, titleId, onBackToCatalog }) {
             className={`px-3 py-1 rounded-full text-sm font-medium ${
               inStock
                 ? "bg-green-500/20 text-green-400"
-                : "bg-red-500/20 text-red-400"
+                : "bg-raised text-muted"
             }`}
           >
             {inStock ? "En Stock" : "Sin Stock"}
@@ -174,13 +174,13 @@ function ProductDetailContent({ productId, titleId, onBackToCatalog }) {
           {canSeeWholesalePrice(role) && product.precioMayorista ? (
             <div className="flex items-baseline gap-4">
               <div>
-                <p className="text-white/50 text-xs mb-1">Por Menor</p>
+                <p className="text-muted text-xs mb-1">Por Menor</p>
                 <div className="text-3xl font-bold text-white">
                   {formatPrice(product.price)}
                 </div>
               </div>
               <div>
-                <p className="text-green-400/70 text-xs mb-1">Mayorista</p>
+                <p className="text-green-400 text-xs mb-1">Mayorista</p>
                 <div className="text-2xl font-bold text-green-400">
                   {formatPrice(product.precioMayorista)}
                 </div>
@@ -194,7 +194,7 @@ function ProductDetailContent({ productId, titleId, onBackToCatalog }) {
         </div>
 
         {product.description && (
-          <div className="text-white/60 mb-8 flex-grow">
+          <div className="text-muted mb-8 flex-grow">
             <h3 className="text-lg font-semibold text-white mb-2">Descripción</h3>
             <p className="whitespace-pre-line">{product.description}</p>
           </div>
@@ -207,11 +207,11 @@ function ProductDetailContent({ productId, titleId, onBackToCatalog }) {
               type="button"
               onClick={handleAddToCart}
               disabled={isAddingToCart}
-              className="flex-1 flex items-center justify-center gap-2 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold py-3 px-6 rounded-xl transition-colors disabled:opacity-50"
+              className="flex-1 flex items-center justify-center gap-2 bg-accent hover:bg-accent-hover text-on-accent font-semibold py-3 px-6 rounded-lg transition-colors disabled:opacity-50"
             >
               {isAddingToCart ? (
                 <>
-                  <span className="w-5 h-5 border-2 border-gray-900/30 border-t-gray-900 rounded-full animate-spin" />
+                  <span className="w-5 h-5 border-2 border-on-accent/30 border-t-on-accent rounded-full animate-spin" />
                   Agregando...
                 </>
               ) : (
@@ -225,7 +225,7 @@ function ProductDetailContent({ productId, titleId, onBackToCatalog }) {
             <button
               type="button"
               disabled
-              className="flex-1 flex items-center justify-center gap-2 bg-gray-600 text-gray-400 font-semibold py-3 px-6 rounded-xl cursor-not-allowed"
+              className="flex-1 flex items-center justify-center gap-2 bg-line-strong text-muted font-semibold py-3 px-6 rounded-lg cursor-not-allowed"
             >
               Sin Stock
             </button>
@@ -242,21 +242,21 @@ function ProductDetailSkeleton({ titleId }) {
       <h2 id={titleId} className="sr-only">
         Cargando producto...
       </h2>
-      <div className="bg-gray-800 aspect-square md:aspect-auto md:min-h-[24rem]" />
+      <div className="bg-raised aspect-square md:aspect-auto md:min-h-[24rem]" />
       <div className="p-6 sm:p-8 space-y-4">
-        <div className="h-4 w-24 bg-white/10 rounded" />
-        <div className="h-8 w-3/4 bg-white/10 rounded" />
+        <div className="h-4 w-24 bg-raised rounded" />
+        <div className="h-8 w-3/4 bg-raised rounded" />
         <div className="flex gap-2">
-          <div className="h-6 w-20 bg-white/10 rounded-full" />
-          <div className="h-6 w-16 bg-white/10 rounded-full" />
+          <div className="h-6 w-20 bg-raised rounded-full" />
+          <div className="h-6 w-16 bg-raised rounded-full" />
         </div>
-        <div className="h-10 w-40 bg-white/10 rounded" />
+        <div className="h-10 w-40 bg-raised rounded" />
         <div className="space-y-2 pt-4">
-          <div className="h-3 w-full bg-white/10 rounded" />
-          <div className="h-3 w-5/6 bg-white/10 rounded" />
-          <div className="h-3 w-2/3 bg-white/10 rounded" />
+          <div className="h-3 w-full bg-raised rounded" />
+          <div className="h-3 w-5/6 bg-raised rounded" />
+          <div className="h-3 w-2/3 bg-raised rounded" />
         </div>
-        <div className="h-12 w-full bg-white/10 rounded-xl" />
+        <div className="h-12 w-full bg-raised rounded-xl" />
       </div>
     </div>
   );

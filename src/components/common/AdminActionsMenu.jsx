@@ -8,33 +8,33 @@ const defaultActions = [
     key: "export",
     label: "Exportar",
     icon: Export,
-    color: "bg-blue-600 hover:bg-blue-500",
+    color: "bg-raised hover:bg-line border border-line-strong text-fg",
   },
   {
     key: "import",
     label: "Importar",
     icon: Import,
-    color: "bg-green-600 hover:bg-green-500",
+    color: "bg-raised hover:bg-line border border-line-strong text-fg",
   },
   {
     key: "new",
     label: "Nuevo",
     icon: Plus,
-    color: "bg-yellow-500 hover:bg-yellow-400",
+    color: "bg-accent hover:bg-accent-hover text-on-accent",
     href: "/adm/productos/create",
   },
   {
     key: "users",
     label: "Usuarios",
     icon: Users,
-    color: "bg-purple-600 hover:bg-purple-500",
+    color: "bg-raised hover:bg-line border border-line-strong text-fg",
     href: "/adm/usuarios",
   },
   {
     key: "taxonomy",
     label: "Marcas y Categorías",
     icon: Tag,
-    color: "bg-teal-600 hover:bg-teal-500",
+    color: "bg-raised hover:bg-line border border-line-strong text-fg",
     href: "/adm/taxonomia",
   },
 ];
@@ -85,7 +85,7 @@ function AdminActionsMenu({ actions = defaultActions, onExport, onImport }) {
               <Link
                 key={action.key}
                 to={action.href}
-                className={`px-4 py-2.5 ${action.color} text-white font-medium rounded-xl transition-colors flex items-center gap-2`}
+                className={`px-4 py-2.5 ${action.color} font-medium rounded-lg transition-colors flex items-center gap-2`}
               >
                 <Icon className="w-5 h-5" />
                 {action.label}
@@ -96,7 +96,7 @@ function AdminActionsMenu({ actions = defaultActions, onExport, onImport }) {
             <button
               key={action.key}
               onClick={() => handler && handler()}
-              className={`px-4 py-2.5 ${action.color} text-white font-medium rounded-xl transition-colors flex items-center gap-2`}
+              className={`px-4 py-2.5 ${action.color} font-medium rounded-lg transition-colors flex items-center gap-2`}
             >
               <Icon className="w-5 h-5" />
               {action.label}
@@ -115,7 +115,7 @@ function AdminActionsMenu({ actions = defaultActions, onExport, onImport }) {
               <Link
                 key={action.key}
                 to={action.href}
-                className={`px-4 py-2.5 ${action.color} text-white font-medium rounded-xl transition-colors flex items-center gap-2`}
+                className={`px-4 py-2.5 ${action.color} font-medium rounded-lg transition-colors flex items-center gap-2`}
               >
                 <Icon className="w-5 h-5" />
                 {action.label}
@@ -126,7 +126,7 @@ function AdminActionsMenu({ actions = defaultActions, onExport, onImport }) {
             <button
               key={action.key}
               onClick={() => handler && handler()}
-              className={`px-4 py-2.5 ${action.color} text-white font-medium rounded-xl transition-colors flex items-center gap-2`}
+              className={`px-4 py-2.5 ${action.color} font-medium rounded-lg transition-colors flex items-center gap-2`}
             >
               <Icon className="w-5 h-5" />
               {action.label}
@@ -137,7 +137,7 @@ function AdminActionsMenu({ actions = defaultActions, onExport, onImport }) {
         <div className="relative">
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="px-4 py-2.5 bg-gray-600 hover:bg-gray-500 text-white font-medium rounded-xl transition-colors flex items-center gap-2"
+            className="px-4 py-2.5 bg-raised hover:bg-line border border-line-strong text-fg font-medium rounded-lg transition-colors flex items-center gap-2"
           >
             <span>Más</span>
             <svg
@@ -155,7 +155,7 @@ function AdminActionsMenu({ actions = defaultActions, onExport, onImport }) {
             </svg>
           </button>
           {isOpen && (
-            <div className="absolute right-0 mt-2 w-48 bg-gray-800 border border-white/10 rounded-xl shadow-lg z-50 overflow-hidden">
+            <div className="absolute right-0 mt-2 w-48 bg-surface border border-line rounded-xl shadow-lg z-50 overflow-hidden">
               {actions.slice(2).map((action) => {
                 const Icon = action.icon;
                 const handler = getActionHandler(action.key);
@@ -165,7 +165,7 @@ function AdminActionsMenu({ actions = defaultActions, onExport, onImport }) {
                       key={action.key}
                       to={action.href}
                       onClick={() => setIsOpen(false)}
-                      className="flex items-center gap-2 px-4 py-2.5 text-white/80 hover:bg-white/10 hover:text-white transition-colors"
+                      className="flex items-center gap-2 px-4 py-2.5 text-muted hover:bg-raised hover:text-fg transition-colors"
                     >
                       <Icon className="w-4 h-4" />
                       {action.label}
@@ -176,7 +176,7 @@ function AdminActionsMenu({ actions = defaultActions, onExport, onImport }) {
                   <button
                     key={action.key}
                     onClick={() => handler && handler()}
-                    className="flex items-center gap-2 px-4 py-2.5 text-white/80 hover:bg-white/10 hover:text-white transition-colors w-full"
+                    className="flex items-center gap-2 px-4 py-2.5 text-muted hover:bg-raised hover:text-fg transition-colors w-full"
                   >
                     <Icon className="w-4 h-4" />
                     {action.label}
@@ -192,7 +192,7 @@ function AdminActionsMenu({ actions = defaultActions, onExport, onImport }) {
       <div className="md:hidden relative">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="px-4 py-2.5 bg-gray-600 hover:bg-gray-500 text-white font-medium rounded-xl transition-colors flex items-center gap-2"
+          className="px-4 py-2.5 bg-raised hover:bg-line border border-line-strong text-fg font-medium rounded-lg transition-colors flex items-center gap-2"
         >
           <span>Más</span>
           <svg
@@ -210,7 +210,7 @@ function AdminActionsMenu({ actions = defaultActions, onExport, onImport }) {
           </svg>
         </button>
         {isOpen && (
-          <div className="absolute right-0 mt-2 w-48 bg-gray-800 border border-white/10 rounded-xl shadow-lg z-50 overflow-hidden">
+          <div className="absolute right-0 mt-2 w-48 bg-surface border border-line rounded-xl shadow-lg z-50 overflow-hidden">
             {actions.map((action) => {
               const Icon = action.icon;
               const handler = getActionHandler(action.key);
@@ -220,7 +220,7 @@ function AdminActionsMenu({ actions = defaultActions, onExport, onImport }) {
                     key={action.key}
                     to={action.href}
                     onClick={() => setIsOpen(false)}
-                    className="flex items-center gap-2 px-4 py-2.5 text-white/80 hover:bg-white/10 hover:text-white transition-colors"
+                    className="flex items-center gap-2 px-4 py-2.5 text-muted hover:bg-raised hover:text-fg transition-colors"
                   >
                     <Icon className="w-4 h-4" />
                     {action.label}
@@ -231,7 +231,7 @@ function AdminActionsMenu({ actions = defaultActions, onExport, onImport }) {
                 <button
                   key={action.key}
                   onClick={() => handler && handler()}
-                  className="flex items-center gap-2 px-4 py-2.5 text-white/80 hover:bg-white/10 hover:text-white transition-colors w-full"
+                  className="flex items-center gap-2 px-4 py-2.5 text-muted hover:bg-raised hover:text-fg transition-colors w-full"
                 >
                   <Icon className="w-4 h-4" />
                   {action.label}

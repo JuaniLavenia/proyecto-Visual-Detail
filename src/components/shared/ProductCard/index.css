@@ -1,15 +1,16 @@
 .product-card {
-  background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .product-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(234, 179, 8, 0.3);
-  box-shadow: 0 12px 40px rgba(234, 179, 8, 0.1);
+  transform: translateY(-2px);
+  border-color: var(--color-line-strong);
 }
 
 .product-card-image {
@@ -17,7 +18,7 @@
   width: 100%;
   aspect-ratio: 1;
   overflow: hidden;
-  background: #0f0f1a;
+  background: var(--color-raised);
 }
 
 .product-card-image img {
@@ -28,7 +29,7 @@
 }
 
 .product-card:hover .product-card-image img {
-  transform: scale(1.08);
+  transform: scale(1.05);
 }
 
 .product-card-badge {
@@ -38,50 +39,43 @@
   padding: 4px 10px;
   font-size: 0.7rem;
   font-weight: 600;
-  border-radius: 20px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  border-radius: 6px;
+  background: var(--color-canvas);
 }
 
 .product-card-badge.in-stock {
-  background: rgba(34, 197, 94, 0.2);
-  color: #22c55e;
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #4ade80;
 }
 
 .product-card-badge.out-of-stock {
-  background: rgba(239, 68, 68, 0.2);
-  color: #ef4444;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--color-muted);
 }
 
 .product-card-favorite {
   position: absolute;
   top: 12px;
   right: 12px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 40px;
+  height: 40px;
+  border-radius: 0.5rem;
+  background: rgb(11 13 16 / 0.7);
+  border: 1px solid var(--color-line);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
-  color: white;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+  color: var(--color-fg);
 }
 
 .product-card-favorite:hover {
-  background: rgba(239, 68, 68, 0.3);
-  border-color: rgba(239, 68, 68, 0.5);
-  color: #ef4444;
-  transform: scale(1.1);
+  background: var(--color-raised);
 }
 
 .product-card-favorite.active {
-  background: rgba(239, 68, 68, 0.3);
-  color: #ef4444;
+  color: var(--color-accent);
 }
 
 .product-card-body {
@@ -92,15 +86,16 @@
   font-size: 0.7rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  color: rgba(234, 179, 8, 0.8);
+  letter-spacing: 1.5px;
+  color: var(--color-muted);
   margin-bottom: 0.25rem;
 }
 
 .product-card-title {
+  font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 600;
-  color: white;
+  color: var(--color-fg);
   margin-bottom: 0.5rem;
   line-height: 1.3;
   display: -webkit-box;
@@ -121,35 +116,26 @@
 }
 
 .product-card-title-button:focus-visible {
-  outline: 2px solid rgb(234 179 8);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   border-radius: 2px;
 }
 
-.product-card-category {
+.product-card-category,
+.product-card-capacity {
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--color-muted);
+}
+
+.product-card-category {
   margin-bottom: 0.25rem;
 }
 
-.product-card-capacity {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.5);
-}
-
 .product-card-price {
-  font-size: 1.25rem;
+  font-family: var(--font-display);
   font-weight: 700;
-  color: #eab308;
+  color: var(--color-fg);
   margin: 0.75rem 0;
-}
-
-.product-card-price span {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.5);
-  /* text-decoration: line-through; */
-  font-weight: 400;
-  margin-left: 8px;
 }
 
 .product-card-actions {
@@ -160,12 +146,15 @@
 
 .product-card-btn {
   flex: 1;
+  min-height: 44px;
   padding: 0.6rem 1rem;
   border-radius: 0.5rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -173,42 +162,51 @@
 }
 
 .product-card-btn-primary {
-  background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
-  color: #1a1a2e;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   border: none;
 }
 
 .product-card-btn-primary:hover {
-  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 15px rgba(234, 179, 8, 0.3);
+  background: var(--color-accent-hover);
 }
 
 .product-card-btn-primary:disabled {
-  background: #374151;
-  color: #9ca3af;
+  background: var(--color-raised);
+  color: var(--color-muted);
   cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
 }
 
 .product-card-btn-secondary {
+  flex: 0 0 auto;
+  width: 44px;
+  padding: 0;
   background: transparent;
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-fg);
+  border: 1px solid var(--color-line-strong);
 }
 
 .product-card-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: var(--color-raised);
 }
 
 /* Skeleton Loading */
 .skeleton {
-  background: linear-gradient(90deg, #1a1a2e 25%, #2a2a4e 50%, #1a1a2e 75%);
+  background: linear-gradient(
+    90deg,
+    var(--color-raised) 25%,
+    var(--color-line) 50%,
+    var(--color-raised) 75%
+  );
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
 }
 
 @keyframes shimmer {
@@ -248,19 +246,20 @@
 .empty-state {
   text-align: center;
   padding: 3rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--color-muted);
 }
 
 .empty-state-icon {
-  font-size: 4rem;
+  display: flex;
+  justify-content: center;
   margin-bottom: 1rem;
-  opacity: 0.5;
+  color: var(--color-line-strong);
 }
 
 .empty-state-title {
   font-size: 1.25rem;
-  font-weight: 600;
-  color: white;
+  font-weight: 700;
+  color: var(--color-fg);
   margin-bottom: 0.5rem;
 }
 

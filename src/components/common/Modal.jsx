@@ -123,14 +123,14 @@ function Modal({ onClose, labelledBy, children }) {
         aria-labelledby={labelledBy}
         tabIndex={-1}
         onKeyDown={handleKeyDown}
-        className="relative flex h-full w-full flex-col overflow-hidden bg-gray-900 shadow-2xl outline-none sm:h-auto sm:max-h-[90vh] sm:max-w-4xl sm:rounded-2xl sm:border sm:border-white/10"
+        className="relative flex h-full w-full flex-col overflow-hidden bg-surface shadow-2xl outline-none sm:h-auto sm:max-h-[90vh] sm:max-w-4xl sm:rounded-2xl sm:border sm:border-line"
       >
         <button
           ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label="Cerrar"
-          className="absolute top-3 right-3 z-10 rounded-full bg-gray-950/80 p-2 text-white/80 backdrop-blur transition-colors hover:bg-gray-950 hover:text-yellow-400 focus-visible:outline-2 focus-visible:outline-yellow-400"
+          className="absolute top-3 right-3 z-10 rounded-full bg-canvas/80 p-2 text-fg backdrop-blur transition-colors hover:bg-canvas hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
         >
           <Close className="h-5 w-5" />
         </button>

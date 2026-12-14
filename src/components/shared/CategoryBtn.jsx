@@ -9,11 +9,11 @@ function FilterButton({ children, active, onClick, icon }) {
     <button
       type="button"
       className={`
-        px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200
+        min-h-11 px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200
         ${
           active
-            ? "bg-yellow-500 text-gray-900 shadow-lg shadow-yellow-500/20"
-            : "bg-white/5 text-white/70 border border-white/10 hover:bg-white/10 hover:border-white/20"
+            ? "bg-fg text-canvas border border-fg"
+            : "bg-raised text-muted border border-line hover:bg-line hover:border-line-strong"
         }
       `}
       onClick={onClick}
@@ -29,7 +29,7 @@ function FilterButton({ children, active, onClick, icon }) {
 function FilterSection({ title, items, activeItem, onItemClick, icon }) {
   return (
     <div className="mb-6">
-      <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
+      <h3 className="text-sm font-semibold text-muted uppercase tracking-wider mb-3 flex items-center gap-2">
         {icon}
         {title}
       </h3>
@@ -89,30 +89,30 @@ function Filters({
           max-h-[1000px] opacity-100
         `}
       >
-        <div className="bg-gray-900/50 backdrop-blur-sm p-5">
+        <div className="bg-surface/50 backdrop-blur-sm p-5">
           {/* Active Filters Display */}
           {hasActiveFilters && (
-            <div className="mb-5 pb-5 border-b border-white/10">
+            <div className="mb-5 pb-5 border-b border-line">
               <div className="flex flex-wrap gap-2">
                 {activeCategory && (
-                  <span className="inline-flex items-center gap-1 px-3 py-1 bg-yellow-500/20 text-yellow-400 text-sm rounded-full">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 bg-accent/20 text-accent text-sm rounded-full">
                     <Circle className="w-4 h-4" />
                     {activeCategoryLabel}
                     <button
                       onClick={() => handleCategoryClick(null)}
-                      className="ml-1 hover:text-white"
+                      className="ml-1 hover:text-fg"
                     >
                       ×
                     </button>
                   </span>
                 )}
                 {activeBrand && (
-                  <span className="inline-flex items-center gap-1 px-3 py-1 bg-blue-500/20 text-blue-400 text-sm rounded-full">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 bg-raised border border-line-strong text-fg text-sm rounded-full">
                     <Category className="w-4 h-4" />
                     {activeBrandLabel}
                     <button
                       onClick={() => handleBrandClick(null)}
-                      className="ml-1 hover:text-white"
+                      className="ml-1 hover:text-fg"
                     >
                       ×
                     </button>

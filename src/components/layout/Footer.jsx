@@ -15,7 +15,7 @@ function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-gradient-to-b from-gray-950 to-gray-900 border-t border-white/5">
+    <footer className="w-full bg-surface border-t border-line">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
@@ -28,7 +28,7 @@ function Footer() {
                 className="h-12 lg:h-14"
               />
             </Link>
-            <p className="text-white/50 text-sm leading-relaxed mb-4">
+            <p className="text-muted text-sm leading-relaxed mb-4">
               Tu tienda de confianza para productos de detallado automotriz.
               Calidad premium para tu vehículo.
             </p>
@@ -38,7 +38,7 @@ function Footer() {
                 href="https://www.instagram.com/visualdetailing_/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center text-white/60 hover:bg-yellow-500/20 hover:text-yellow-400 transition-colors"
+                className="w-11 h-11 border border-line rounded-lg flex items-center justify-center text-muted hover:bg-raised hover:text-fg transition-colors"
               >
                 <Instagram className="w-5 h-5" />
               </a>
@@ -47,7 +47,7 @@ function Footer() {
                 href="https://www.facebook.com/visualdetailin"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center text-white/60 hover:bg-blue-500/20 hover:text-blue-400 transition-colors"
+                className="w-11 h-11 border border-line rounded-lg flex items-center justify-center text-muted hover:bg-raised hover:text-fg transition-colors"
               >
                 <Facebook className="w-5 h-5" />
               </a>
@@ -56,7 +56,7 @@ function Footer() {
                 href="https://wa.me/+543812026631"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center text-white/60 hover:bg-green-500/20 hover:text-green-400 transition-colors"
+                className="w-11 h-11 border border-line rounded-lg flex items-center justify-center text-muted hover:bg-raised hover:text-fg transition-colors"
               >
                 <WhatsApp className="w-5 h-5" />
               </a>
@@ -65,12 +65,12 @@ function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-lg text-white font-semibold mb-4">Navegación</h4>
+            <h4 className="font-display text-lg text-fg font-bold mb-4">Navegación</h4>
             <ul className="space-y-3">
               <li>
                 <Link
                   to="/"
-                  className="text-white/50 hover:text-yellow-400 transition-colors text-sm"
+                  className="text-muted hover:text-fg transition-colors text-sm"
                 >
                   Inicio
                 </Link>
@@ -78,7 +78,7 @@ function Footer() {
               <li>
                 <Link
                   to="/productos"
-                  className="text-white/50 hover:text-yellow-400 transition-colors text-sm"
+                  className="text-muted hover:text-fg transition-colors text-sm"
                 >
                   Productos
                 </Link>
@@ -86,7 +86,7 @@ function Footer() {
               <li>
                 <Link
                   to="/favoritos"
-                  className="text-white/50 hover:text-yellow-400 transition-colors text-sm"
+                  className="text-muted hover:text-fg transition-colors text-sm"
                 >
                   Favoritos
                 </Link>
@@ -94,7 +94,7 @@ function Footer() {
               <li>
                 <Link
                   to="/contactanos"
-                  className="text-white/50 hover:text-yellow-400 transition-colors text-sm"
+                  className="text-muted hover:text-fg transition-colors text-sm"
                 >
                   Contacto
                 </Link>
@@ -104,13 +104,13 @@ function Footer() {
 
           {/* Categories */}
           <div>
-            <h4 className="text-lg text-white font-semibold mb-4">Categorías</h4>
+            <h4 className="font-display text-lg text-fg font-bold mb-4">Categorías</h4>
             <ul className="space-y-3">
               {FOOTER_CATEGORIES.map((name) => (
                 <li key={name}>
                   <Link
                     to={`/productos?category=${slugify(name)}`}
-                    className="text-white/50 hover:text-yellow-400 transition-colors text-sm"
+                    className="text-muted hover:text-fg transition-colors text-sm"
                   >
                     {name}
                   </Link>
@@ -121,28 +121,28 @@ function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="text-lg text-white font-semibold mb-4">Contacto</h4>
+            <h4 className="font-display text-lg text-fg font-bold mb-4">Contacto</h4>
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
-                <Location className="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" />
-                <span className="text-white/50 text-sm">
+                <Location className="w-5 h-5 text-muted flex-shrink-0 mt-0.5" />
+                <span className="text-muted text-sm">
                   Tucumán, Argentina
                 </span>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="w-5 h-5 text-yellow-400 flex-shrink-0" />
+                <Mail className="w-5 h-5 text-muted flex-shrink-0" />
                 <a
                   href="mailto:visualdetailing@gmail.com"
-                  className="text-white/50 hover:text-yellow-400 transition-colors text-sm"
+                  className="text-muted hover:text-fg transition-colors text-sm"
                 >
                   visualdetailing@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="w-5 h-5 text-yellow-400 flex-shrink-0" />
+                <Phone className="w-5 h-5 text-muted flex-shrink-0" />
                 <a
                   href="tel:+543812026631"
-                  className="text-white/50 hover:text-yellow-400 transition-colors text-sm"
+                  className="text-muted hover:text-fg transition-colors text-sm"
                 >
                   +54 381 202 6631
                 </a>
@@ -153,16 +153,16 @@ function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-white/5">
+      <div className="border-t border-line">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-white/30 text-sm">
+            <p className="text-muted text-sm">
               © {currentYear}{" "}
-              <span className="text-white/50">Visual Detailing</span>. Todos los
+              <span className="text-fg">Visual Detailing</span>. Todos los
               derechos reservados.
             </p>
             <div className="flex items-center gap-6">
-              <span className="text-white/30 text-sm flex items-center gap-2">
+              <span className="text-muted text-sm flex items-center gap-2">
                 <CreditCard className="w-4 h-4" />
                 Todos los medios de pago
               </span>

@@ -20,10 +20,28 @@
 }
 
 @layer base {
+  /* The site is dark-only: let browser UI (form controls, pickers,
+     scrollbars) render dark and pick up the accent. The scrollbar thumb
+     keeps >= 3:1 against the track. */
+  :root {
+    color-scheme: dark;
+    accent-color: var(--color-accent);
+    --scrollbar-thumb: #5c636e;
+    --scrollbar-track: var(--color-canvas);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
   /* Match the pages' dark background so overscroll and short pages never
-     show a light strip. */
+     show a light strip. font-size-adjust keeps the fallback font the same
+     visual size while Inter / Space Grotesk load. */
   body {
     @apply bg-canvas text-fg;
+    font-size-adjust: from-font;
   }
 
   h1,
@@ -41,6 +59,20 @@
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+}
+
+/* Scrollbar colours for browsers without scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
   }
 }
 

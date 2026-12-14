@@ -14,8 +14,8 @@ Design reference: canvas https://claude.ai/artifact/Vnu8WfRv8C9JF7rnvGUiue (artb
 ## Tasks
 | ID | Specs | Route | Status | Commit |
 |---|---|---|---|---|
-| T1 Foundation: tokens, fonts, base (index.css, index.html, Home swiper/scrollbar) | S2 S3 S4 | inline | done (build ok) | see git log |
-| T2 Header + Footer (Header.css → tokens/Tailwind, badges) | S2 S4 S5 S6 | inline | todo | |
+| T1 Foundation: tokens, fonts, base (index.css, index.html, Home swiper/scrollbar) | S2 S3 S4 | inline | done (build ok) | 4ddf263 |
+| T2 Header + Footer (Header.css → tokens/Tailwind, badges) | S2 S4 S5 S6 | inline | done (build ok) | next commit |
 | T3 Shared: ProductCard, ProductDetailContent, CategoryBtn, common/* | S2 S4 S6 | inline | todo | |
 | T4 Store pages: Home, Products, Cart(+fields), Favorites, Auth, Profile, Contact, Location | S1 S2 S4 S6 | tbd | todo | |
 | T5 Admin pages | S1 S2 S4 S6 | tbd | todo | |
@@ -27,3 +27,6 @@ Design reference: canvas https://claude.ai/artifact/Vnu8WfRv8C9JF7rnvGUiue (artb
 - L2 (2026-12-14, user, scope question): "Todo el sitio (Recommended)".
 - L3 Analysis (diagnosis artboard): 3 coexisting palettes; Rubik 300 only; yellow used for every role; red for counters; ProductCard navy gradient; header magic offsets; mixed radii; body `text-gray-900` on `bg-gray-950`. ~40 JSX files carry hard-coded gray/yellow/red/blue/green classes; admin files are the heaviest.
 - L4 Route note: T4–T6 may run as parallel writers (disjoint dirs, each several files) after T1 lands; decided when T3 closes.
+- L5 (2026-12-14, user): "por las dudas estas usando la skill modern-web-guidance?" → it was not loaded; loaded and applied from here on. Base gains `color-scheme: dark`, `accent-color`, `::selection`, standard `scrollbar-color` (thumb `#5c636e`, ≥3:1) with `@supports not` WebKit fallback, `font-size-adjust: from-font` (guides: browser-ui-theming, customize-scrollbar-color-and-thickness, visually-stable-font-fallbacks).
+- L6 Finding: `Header.css` was imported nowhere (dead since the Tailwind header); the "magic offsets" in L3 never applied. File removed. S5 badges now anchor to their buttons in Header.jsx.
+- L7 Build warning `button&` nested rule comes from `swiper/modules/pagination.css` (dependency), not from this change.

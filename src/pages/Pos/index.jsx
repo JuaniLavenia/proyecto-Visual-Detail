@@ -104,22 +104,22 @@ export default function PosPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
-      <header className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-white/10 bg-gray-900">
+    <div className="min-h-screen bg-canvas text-fg">
+      <header className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-line bg-surface">
         <div>
-          <p className="text-sm text-white/60">Modo venta</p>
+          <p className="text-sm text-muted">Modo venta</p>
           <p className="text-lg font-semibold">{sucursal?.nombre || "Visual Detail"}</p>
         </div>
         <div className="flex items-center gap-3">
           {vendedor && sellerToken && (
             <>
-              <span className="text-white/80">
-                Atiende: <strong className="text-white">{vendedor.nombre}</strong>
+              <span className="text-fg">
+                Atiende: <strong className="text-fg">{vendedor.nombre}</strong>
               </span>
               <button
                 type="button"
                 onClick={clearSeller}
-                className="min-h-12 px-4 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20"
+                className="min-h-12 px-4 rounded-lg bg-raised border border-line-strong hover:bg-line"
               >
                 Cambiar vendedor
               </button>
@@ -128,7 +128,7 @@ export default function PosPage() {
           <button
             type="button"
             onClick={handleLogout}
-            className="min-h-12 px-4 rounded-xl text-white/80 hover:text-white hover:bg-white/10"
+            className="min-h-12 px-4 rounded-lg text-fg hover:text-fg hover:bg-raised"
           >
             Cerrar sesión
           </button>
@@ -168,21 +168,21 @@ export default function PosPage() {
             <h1 id="pos-who" className="text-3xl font-bold mb-6 text-center">
               ¿Quién atiende?
             </h1>
-            {loading && <p className="text-center text-white/70">Cargando vendedores...</p>}
+            {loading && <p className="text-center text-muted">Cargando vendedores...</p>}
             {!loading && loadError && (
               <div role="alert" className="text-center">
                 <p className="text-red-400 mb-4">{loadError}</p>
                 <button
                   type="button"
                   onClick={loadSellers}
-                  className="min-h-12 px-6 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20"
+                  className="min-h-12 px-6 rounded-lg bg-raised border border-line-strong hover:bg-line"
                 >
                   Reintentar
                 </button>
               </div>
             )}
             {!loading && !loadError && sellers.length === 0 && (
-              <p className="text-center text-white/70">
+              <p className="text-center text-muted">
                 Todavía no hay vendedores. Pedile al administrador que los cargue en el panel.
               </p>
             )}
@@ -193,7 +193,7 @@ export default function PosPage() {
                     <button
                       type="button"
                       onClick={() => setChoosing(seller)}
-                      className="w-full min-h-24 px-6 rounded-2xl text-2xl font-semibold bg-gray-900 border border-white/10 hover:bg-gray-800 focus-visible:outline-3 focus-visible:outline-blue-400"
+                      className="w-full min-h-24 px-6 rounded-xl text-2xl font-semibold bg-surface border border-line hover:bg-line focus-visible:outline-3 focus-visible:outline-accent"
                     >
                       {seller.nombre}
                     </button>

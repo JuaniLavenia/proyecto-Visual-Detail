@@ -7,7 +7,7 @@ const SEARCH_DELAY_MS = 300;
 const MIN_SEARCH_LENGTH = 2;
 
 const BUTTON =
-  "min-h-12 px-4 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20";
+  "min-h-12 px-4 rounded-lg bg-raised border border-line-strong hover:bg-line";
 
 /**
  * Who the sale is for: consumidor final by default, a registered client
@@ -59,25 +59,25 @@ export default function ClientPicker({ sellerToken, cliente, onChange, onSellerR
 
   return (
     <section aria-labelledby={`${searchId}-title`} className="mb-5">
-      <h3 id={`${searchId}-title`} className="text-white/80 mb-2">
+      <h3 id={`${searchId}-title`} className="text-fg mb-2">
         Cliente
       </h3>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/5 border border-white/10 px-3 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-raised border border-line px-3 py-2">
         <p>
           {cliente ? (
             <>
               <span className="font-medium">{cliente.name || "Sin nombre"}</span>{" "}
               <span
                 className={`ml-1 px-2 py-0.5 rounded-full text-xs ${
-                  cliente.role === "mayorista" ? "bg-amber-500/20 text-amber-300" : "bg-white/10 text-white/70"
+                  cliente.role === "mayorista" ? "bg-amber-500/15 text-amber-400" : "bg-raised text-muted"
                 }`}
               >
                 {roleLabel(cliente.role)}
               </span>
             </>
           ) : (
-            <span className="text-white/70">Consumidor final</span>
+            <span className="text-muted">Consumidor final</span>
           )}
         </p>
         <div className="flex gap-2">
@@ -95,7 +95,7 @@ export default function ClientPicker({ sellerToken, cliente, onChange, onSellerR
       {open && (
         <div className="mt-3">
           <search>
-            <label htmlFor={searchId} className="block text-white/70 mb-1">
+            <label htmlFor={searchId} className="block text-muted mb-1">
               Buscar por nombre, email o teléfono
             </label>
             <input
@@ -113,10 +113,10 @@ export default function ClientPicker({ sellerToken, cliente, onChange, onSellerR
                 if (e.key === "Enter" && !e.nativeEvent.isComposing) e.preventDefault();
               }}
               aria-describedby={`${searchId}-status`}
-              className="w-full min-h-12 px-4 rounded-xl bg-gray-800 border border-white/30 focus-visible:outline-3 focus-visible:outline-blue-400"
+              className="w-full min-h-12 px-4 rounded-lg bg-raised border border-line-strong focus-visible:outline-3 focus-visible:outline-accent"
             />
           </search>
-          <p id={`${searchId}-status`} role="status" className="min-h-6 mt-1 text-sm text-white/60">
+          <p id={`${searchId}-status`} role="status" className="min-h-6 mt-1 text-sm text-muted">
             {status}
           </p>
           <ul className="space-y-2">
@@ -125,11 +125,11 @@ export default function ClientPicker({ sellerToken, cliente, onChange, onSellerR
                 <button
                   type="button"
                   onClick={() => choose(result)}
-                  className="w-full min-h-12 px-4 py-2 flex items-center justify-between gap-3 text-left rounded-xl bg-gray-800 border border-white/10 hover:bg-gray-700"
+                  className="w-full min-h-12 px-4 py-2 flex items-center justify-between gap-3 text-left rounded-lg bg-raised border border-line hover:bg-line"
                 >
                   <span>
                     <span className="block font-medium">{result.name || "Sin nombre"}</span>
-                    {result.phone && <span className="block text-sm text-white/60">{result.phone}</span>}
+                    {result.phone && <span className="block text-sm text-muted">{result.phone}</span>}
                   </span>
                   <span className="text-sm">{roleLabel(result.role)}</span>
                 </button>

@@ -68,7 +68,7 @@ export default function Deliveries({ ordersApi, refreshKey, onApiError }) {
   if (!loaded || (deliveries.length === 0 && !loadError)) return null;
 
   return (
-    <section aria-labelledby={titleId} className="mb-8 rounded-2xl bg-gray-900 border border-sky-400/40 p-4">
+    <section aria-labelledby={titleId} className="mb-8 rounded-xl bg-surface border border-line p-4">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
         <h2 id={titleId} className="text-xl font-semibold">
           Envíos pendientes ({deliveries.length})
@@ -76,7 +76,7 @@ export default function Deliveries({ ordersApi, refreshKey, onApiError }) {
         <button
           type="button"
           onClick={load}
-          className="min-h-12 px-4 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20"
+          className="min-h-12 px-4 rounded-lg bg-raised border border-line-strong hover:bg-line"
         >
           Actualizar
         </button>
@@ -90,34 +90,34 @@ export default function Deliveries({ ordersApi, refreshKey, onApiError }) {
 
       <ul className="grid gap-3 sm:grid-cols-2">
         {deliveries.map((delivery) => (
-          <li key={delivery._id} className="rounded-xl bg-gray-800 border border-white/10 p-4 flex flex-col gap-2">
+          <li key={delivery._id} className="rounded-xl bg-raised border border-line p-4 flex flex-col gap-2">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="text-lg font-semibold">
                 {delivery.origen === "web" ? `Pedido web #${delivery.numeroPedido}` : `Venta #${delivery.numeroVenta}`}
                 {" · "}
                 {delivery.clienteNombre || "Consumidor final"}
               </p>
-              <p className="text-white/70">
+              <p className="text-muted">
                 Hecho <time dateTime={new Date(delivery.fecha).toISOString()}>{orderAge(delivery.fecha, now)}</time>
               </p>
             </div>
             <p>
-              <span className="text-white/60">Entregar en: </span>
+              <span className="text-muted">Entregar en: </span>
               <strong className="font-semibold">{formatAddress(delivery.direccion)}</strong>
             </p>
             {delivery.telefono && (
-              <a href={`tel:${delivery.telefono}`} className="text-blue-300 underline w-fit">
+              <a href={`tel:${delivery.telefono}`} className="text-fg underline w-fit">
                 {delivery.telefono}
               </a>
             )}
-            <ul className="text-white/80">
+            <ul className="text-fg">
               {delivery.productos.map((producto, index) => (
                 <li key={index}>
                   {producto.cantidad} x {producto.nombre}
                 </li>
               ))}
             </ul>
-            <p className="text-white/70">
+            <p className="text-muted">
               {delivery.costoEnvio > 0 ? `Envío: ${formatPrice(delivery.costoEnvio)} · ` : "Sin cargo de envío · "}
               Pago: {paymentLabel(delivery.medioPago)}
             </p>
@@ -130,7 +130,7 @@ export default function Deliveries({ ordersApi, refreshKey, onApiError }) {
                     type="button"
                     onClick={() => setConfirming(null)}
                     disabled={saving === delivery._id}
-                    className="min-h-12 px-4 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20 disabled:opacity-50"
+                    className="min-h-12 px-4 rounded-lg bg-raised border border-line-strong hover:bg-line disabled:opacity-50"
                   >
                     Todavía no
                   </button>
@@ -138,7 +138,7 @@ export default function Deliveries({ ordersApi, refreshKey, onApiError }) {
                     type="button"
                     onClick={() => handleDelivered(delivery)}
                     disabled={saving === delivery._id}
-                    className="min-h-12 px-5 rounded-xl font-semibold bg-green-600 hover:bg-green-500 disabled:opacity-50"
+                    className="min-h-12 px-5 rounded-lg font-semibold bg-green-700 hover:bg-green-600 text-white disabled:opacity-50"
                   >
                     {saving === delivery._id ? "Guardando..." : "Sí, se entregó"}
                   </button>
@@ -150,7 +150,7 @@ export default function Deliveries({ ordersApi, refreshKey, onApiError }) {
                     setConfirming(delivery._id);
                     setActionError({ id: null, message: "" });
                   }}
-                  className="min-h-12 px-5 rounded-xl font-semibold bg-blue-600 hover:bg-blue-500"
+                  className="min-h-12 px-5 rounded-lg font-semibold bg-raised hover:bg-line border border-line-strong"
                 >
                   Marcar entregado
                 </button>

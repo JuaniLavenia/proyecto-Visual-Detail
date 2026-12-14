@@ -5,7 +5,7 @@ import { clientRoleLabel as roleLabel, createClient } from "../../lib/pos-api";
 
 const EMPTY = { name: "", phone: "", email: "" };
 const FIELD =
-  "w-full min-h-12 px-4 rounded-xl bg-gray-800 border border-white/30 focus-visible:outline-3 focus-visible:outline-blue-400";
+  "w-full min-h-12 px-4 rounded-lg bg-raised border border-line-strong focus-visible:outline-3 focus-visible:outline-accent";
 
 /**
  * Native modal <dialog> to register a new client at the store. The client
@@ -89,7 +89,7 @@ export default function NewClientDialog({ open, sellerToken, onClose, onSelected
 
   const field = (name, label, props) => (
     <div>
-      <label htmlFor={`${fieldId}-${name}`} className="block text-white/80 mb-1">
+      <label htmlFor={`${fieldId}-${name}`} className="block text-fg mb-1">
         {label}
       </label>
       <input
@@ -117,7 +117,7 @@ export default function NewClientDialog({ open, sellerToken, onClose, onSelected
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={onClose}
-      className="m-auto p-0 rounded-2xl border border-white/10 bg-gray-900 text-white max-w-md w-full shadow-2xl backdrop:bg-black/70"
+      className="m-auto p-0 rounded-xl border border-line bg-surface text-fg max-w-md w-full shadow-2xl backdrop:bg-black/70"
     >
       <div className="p-6">
         <h2 id={titleId} className="text-xl font-bold mb-4">
@@ -134,7 +134,7 @@ export default function NewClientDialog({ open, sellerToken, onClose, onSelected
             <button
               type="button"
               onClick={() => onSelected(created.cliente)}
-              className="w-full min-h-12 rounded-xl font-semibold bg-blue-600 hover:bg-blue-500"
+              className="w-full min-h-12 rounded-lg font-semibold bg-accent hover:bg-accent-hover text-on-accent"
             >
               Usar en esta venta
             </button>
@@ -144,7 +144,7 @@ export default function NewClientDialog({ open, sellerToken, onClose, onSelected
             {field("name", "Nombre y apellido", { ref: firstFieldRef, type: "text", maxLength: 80, autoCapitalize: "words" })}
             {field("phone", "Teléfono", { type: "tel", inputMode: "tel" })}
             {field("email", "Email", { type: "email", autoCapitalize: "none", spellCheck: "false" })}
-            <p className="text-sm text-white/60">
+            <p className="text-sm text-muted">
               Se registra como minorista. Solo un administrador puede pasarlo a mayorista.
             </p>
 
@@ -156,7 +156,7 @@ export default function NewClientDialog({ open, sellerToken, onClose, onSelected
                 <button
                   type="button"
                   onClick={() => onSelected(existing)}
-                  className="mt-2 min-h-12 px-4 rounded-xl font-semibold bg-amber-500 text-gray-950 hover:bg-amber-400"
+                  className="mt-2 min-h-12 px-4 rounded-lg font-semibold bg-accent hover:bg-accent-hover text-on-accent"
                 >
                   Usar ese cliente
                 </button>
@@ -170,14 +170,14 @@ export default function NewClientDialog({ open, sellerToken, onClose, onSelected
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
-                className="flex-1 min-h-12 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20"
+                className="flex-1 min-h-12 rounded-lg bg-raised border border-line-strong hover:bg-line"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex-1 min-h-12 rounded-xl font-semibold bg-blue-600 hover:bg-blue-500 disabled:opacity-50"
+                className="flex-1 min-h-12 rounded-lg font-semibold bg-accent hover:bg-accent-hover text-on-accent disabled:opacity-50"
               >
                 {submitting ? "Registrando..." : "Registrar"}
               </button>

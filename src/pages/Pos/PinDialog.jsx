@@ -56,13 +56,13 @@ export default function PinDialog({ vendedor, onSelected, onClose }) {
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={onClose}
-      className="pos-dialog [scrollbar-color:var(--color-gray-500)_transparent] m-auto p-0 rounded-2xl border border-white/10 bg-gray-900 text-white max-w-sm w-full shadow-2xl backdrop:bg-black/70"
+      className="pos-dialog [scrollbar-color:var(--color-muted)_transparent] m-auto p-0 rounded-xl border border-line bg-surface text-fg max-w-sm w-full shadow-2xl backdrop:bg-black/70"
     >
       <form onSubmit={handleSubmit} className="p-6" noValidate>
         <h1 id={titleId} className="text-2xl font-bold mb-1">
           {vendedor?.nombre}
         </h1>
-        <label htmlFor={`${titleId}-pin`} className="block text-white/70 mb-4">
+        <label htmlFor={`${titleId}-pin`} className="block text-muted mb-4">
           Ingresá tu PIN (4 a 6 números)
         </label>
         <input
@@ -84,7 +84,7 @@ export default function PinDialog({ vendedor, onSelected, onClose }) {
           }}
           aria-invalid={error ? "true" : undefined}
           aria-describedby={errorId}
-          className="w-full min-h-14 px-4 text-center text-3xl tracking-[0.5em] rounded-xl bg-gray-800 border border-white/30 focus-visible:outline-3 focus-visible:outline-blue-400"
+          className="w-full min-h-14 px-4 text-center text-3xl tracking-[0.5em] rounded-lg bg-raised border border-line-strong focus-visible:outline-3 focus-visible:outline-accent"
         />
         <p id={errorId} role="alert" className="min-h-6 mt-3 text-red-400">
           {error}
@@ -93,14 +93,14 @@ export default function PinDialog({ vendedor, onSelected, onClose }) {
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            className="flex-1 min-h-12 px-4 rounded-xl bg-white/10 border border-white/20 hover:bg-white/20"
+            className="flex-1 min-h-12 px-4 rounded-lg bg-raised border border-line-strong hover:bg-line"
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={submitting}
-            className="flex-1 min-h-12 px-4 rounded-xl font-semibold bg-blue-600 hover:bg-blue-500 disabled:opacity-50"
+            className="flex-1 min-h-12 px-4 rounded-lg font-semibold bg-accent hover:bg-accent-hover text-on-accent disabled:opacity-50"
           >
             {submitting ? "Verificando..." : "Entrar"}
           </button>

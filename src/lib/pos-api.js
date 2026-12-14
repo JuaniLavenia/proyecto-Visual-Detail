@@ -81,6 +81,18 @@ export async function updateSeller(id, changes) {
   return res.data?.data;
 }
 
+/** "Soy yo": links the seller to the admin making the call (one seller per admin) */
+export async function linkSellerToMe(id) {
+  const res = await api.put(`/api/vendedores/${encodeURIComponent(id)}/soy-yo`);
+  return res.data?.data;
+}
+
+/** Unlinks the admin's own seller */
+export async function unlinkSellerFromMe(id) {
+  const res = await api.delete(`/api/vendedores/${encodeURIComponent(id)}/soy-yo`);
+  return res.data?.data;
+}
+
 // ---------- sales (store account + active seller) ----------
 
 // Payment methods of v1, in the order the screen shows them
@@ -126,66 +138,59 @@ export async function createSale(sellerToken, { lineas, medioPago, clienteId, en
   return res.data?.data;
 }
 
-// ---------- web orders ----------
+// ---------- web orders and deliveries ----------
 
 /**
- * Pending web orders to hand over at this store, oldest first:
- * [{ _id, numeroPedido, fecha, clienteNombre, telefono, productos: [{ nombre, cantidad, precio }], total,
- *   tipoEntrega: "retiro" | "envio", direccionEnvio }].
- * Only the main store gets them (web orders reserve stock there).
+ * The web order and delivery calls, bound to who acts: the store account with
+ * its active seller (sales mode) or the admin with their linked seller. Both
+ * get the same answers; only the base path and the headers change.
+ *
+ * - listWebOrders(): pending web orders to hand over, oldest first:
+ *   [{ _id, numeroPedido, fecha, clienteNombre, telefono, productos: [{ nombre, cantidad, precio }],
+ *      total, tipoEntrega: "retiro" | "envio", direccionEnvio }]. Only the main store gets them.
+ * - closeWebOrder(pedidoId, medioPago, costoEnvio): the order becomes Completado and a sale with
+ *   its prices records the payment (no stock moves: the order reserved it). For an "envio" order
+ *   the sale is a pending delivery and `costoEnvio` (manual, default 0) is added to its total.
+ *   Rejects with ORDER_NOT_PENDING, ORDER_CHANGED or ORDER_NOT_CLOSABLE (409).
+ * - listDeliveries(): pending deliveries, oldest first: [{ _id, numeroVenta, fecha,
+ *   origen: "local" | "web", numeroPedido, clienteNombre, telefono, direccion,
+ *   productos: [{ nombre, cantidad }], costoEnvio, total, medioPago }].
+ * - markDelivered(ventaId): marks a delivery as delivered, once. Rejects with
+ *   DELIVERY_ALREADY_DONE (409) or DELIVERY_NOT_FOUND (404).
+ *
+ * Who-acts problems reject with SELLER_REQUIRED (sales mode) or
+ * ADMIN_SELLER_REQUIRED (admin), both 403.
  */
-export async function listWebOrders(sellerToken) {
-  const res = await api.get("/api/pos/pedidos", withSeller(sellerToken));
-  return res.data?.data || [];
-}
+const ordersApiFor = (base, options) => ({
+  async listWebOrders() {
+    const res = await api.get(`${base}/pedidos`, options);
+    return res.data?.data || [];
+  },
+  async closeWebOrder(pedidoId, medioPago, costoEnvio) {
+    const body = { medioPago, ...(typeof costoEnvio === "number" && { costoEnvio }) };
+    const res = rejectValidationError(
+      await api.post(`${base}/pedidos/${encodeURIComponent(pedidoId)}/cerrar`, body, {
+        ...ACCEPT_VALIDATION_ERRORS,
+        ...options,
+      }),
+    );
+    return res.data?.data;
+  },
+  async listDeliveries() {
+    const res = await api.get(`${base}/envios`, options);
+    return res.data?.data || [];
+  },
+  async markDelivered(ventaId) {
+    const res = await api.post(`${base}/envios/${encodeURIComponent(ventaId)}/entregado`, {}, options);
+    return res.data?.data;
+  },
+});
 
-/**
- * Closes a web order at the store: it becomes Completado and a sale with
- * the order's prices records the payment. Stock is not taken again (the
- * order already reserved it). Resolves to the sale. For an "envio" order the
- * sale is a pending delivery and `costoEnvio` (manual, default 0) is added
- * to its total. Rejects with code
- * ORDER_NOT_PENDING, ORDER_CHANGED or ORDER_NOT_CLOSABLE (409), or
- * SELLER_REQUIRED (403).
- */
-export async function closeWebOrder(sellerToken, pedidoId, medioPago, costoEnvio) {
-  const body = { medioPago, ...(typeof costoEnvio === "number" && { costoEnvio }) };
-  const res = rejectValidationError(
-    await api.post(`/api/pos/pedidos/${encodeURIComponent(pedidoId)}/cerrar`, body, {
-      ...ACCEPT_VALIDATION_ERRORS,
-      ...withSeller(sellerToken),
-    }),
-  );
-  return res.data?.data;
-}
+/** Sales mode: the store account acting as its active seller */
+export const storeOrdersApi = (sellerToken) => ordersApiFor("/api/pos", withSeller(sellerToken));
 
-// ---------- deliveries ----------
-
-/**
- * Pending deliveries of this store, oldest first, for web orders closed at
- * the store and counter sales "para enviar":
- * [{ _id, numeroVenta, fecha, origen: "local" | "web", numeroPedido,
- *    clienteNombre, telefono, direccion, productos: [{ nombre, cantidad }],
- *    costoEnvio, total, medioPago }].
- */
-export async function listDeliveries(sellerToken) {
-  const res = await api.get("/api/pos/envios", withSeller(sellerToken));
-  return res.data?.data || [];
-}
-
-/**
- * Marks a pending delivery as delivered, once. Rejects with
- * DELIVERY_ALREADY_DONE (409, someone else marked it), DELIVERY_NOT_FOUND
- * (404) or SELLER_REQUIRED (403).
- */
-export async function markDelivered(sellerToken, ventaId) {
-  const res = await api.post(
-    `/api/pos/envios/${encodeURIComponent(ventaId)}/entregado`,
-    {},
-    withSeller(sellerToken),
-  );
-  return res.data?.data;
-}
+/** Admin: the admin acting as the seller linked to their user ("Soy yo") */
+export const adminOrdersApi = ordersApiFor("/api/pos-admin", {});
 
 // ---------- clients ----------
 
